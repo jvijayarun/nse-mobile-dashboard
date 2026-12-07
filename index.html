@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>NSE Mobile Desk · Cash-Equity & DDC-Fly</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>NSE Mobile Desk</h1>
+          <p class="subtitle" id="lastUpdatedText">Loading snapshot...</p>
+        </div>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" type="button" title="Reload JSON snapshot">
+        ↻ Sync
+      </button>
+    </div>
+
+    <nav class="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="equity" type="button" role="tab" aria-selected="true">
+        📈 Cash-Equity <span class="tab-sub">Option 2</span>
+      </button>
+      <button class="tab-btn" data-tab="ddcfly" type="button" role="tab" aria-selected="false">
+        🦋 DDC-Fly <span class="tab-sub">Daily Trades</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: CASH-EQUITY SCANNER ==================== -->
+    <section id="tab-equity" class="tab-panel active">
+      <div class="regime-strip" id="regimeStrip"></div>
+
+      <div class="hero-card" id="opt2Hero"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Option 2 · Top-15 Momentum Picks</h2>
+            <p class="card-meta" id="opt2Meta">Friday 3:00 PM IST entries vs latest close</p>
+          </div>
+          <input type="search" id="eqSearch" class="search-input" placeholder="Filter symbol..." />
+        </div>
+
+        <div id="opt2MobileList" class="picks-mobile-list"></div>
+
+        <div class="table-wrap desktop-only">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Symbol</th>
+                <th class="num">Rec @ Fri 3 PM</th>
+                <th class="num">Latest Close</th>
+                <th class="num">MTM ₹ / %</th>
+                <th class="num">Score</th>
+                <th class="num">20D / 60D / 120D</th>
+              </tr>
+            </thead>
+            <tbody id="opt2TableBody"></tbody>
+            <tfoot id="opt2TableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Option 3 · Half-1 Mom60 &amp; Half-2 Dip-Buy</h2>
+            <p class="card-meta">50% Mom60 Top-10 + 50% Uptrend 2-Day Pullback (&le; -4%)</p>
+          </div>
+        </div>
+        <div id="opt3Content"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Option 2 Historical Backtest</h2>
+            <p class="card-meta">Weekly Friday close rebalance · NIFTY 50-DMA &amp; Gold fallback</p>
+          </div>
+          <div class="pill-group" id="btHorizonGroup">
+            <button class="pill active" data-horizon="10m" type="button">10M</button>
+            <button class="pill" data-horizon="3y" type="button">3Y</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="btKpis"></div>
+        <div class="chart-box" id="btChartBox"></div>
+
+        <div class="sub-tabs" id="btSubTabs">
+          <button class="sub-tab active" data-sub="monthly" type="button">Month-on-Month</button>
+          <button class="sub-tab" data-sub="weekly" type="button">Recent Weeks (26)</button>
+        </div>
+        <div id="btTableContainer" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DDC-FLY TRADES ==================== -->
+    <section id="tab-ddcfly" class="tab-panel">
+      <div class="kpi-grid" id="ddcSummaryKpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Latest Index Sessions &amp; Email Alerts</h2>
+            <p class="card-meta">Live / most recent NIFTY &amp; SENSEX DDC-Fly positions</p>
+          </div>
+        </div>
+        <div class="ddc-cards-grid" id="ddcLatestCards"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>DDC-Fly Cumulative P&amp;L Curve</h2>
+            <p class="card-meta" id="ddcCurveMeta">Session-by-session equity trajectory</p>
+          </div>
+        </div>
+        <div class="chart-box" id="ddcChartBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Daily DDC-Fly Trade Ledger</h2>
+            <p class="card-meta">Tap any session to view 4-leg strikes &amp; daily email alert text</p>
+          </div>
+          <div class="pill-group" id="ddcFilterGroup">
+            <button class="pill active" data-idx="ALL" type="button">All</button>
+            <button class="pill" data-idx="NIFTY" type="button">NIFTY</button>
+            <button class="pill" data-idx="SENSEX" type="button">SENSEX</button>
+          </div>
+        </div>
+        <div id="ddcHistoryList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Synced via GitHub Actions &bull; Static mobile mirror &bull; Zero secrets stored</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

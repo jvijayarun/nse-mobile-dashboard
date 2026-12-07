@@ -1,0 +1,507 @@
+const state = {
+  data: null,
+  horizon: "10m",
+  btSub: "monthly",
+  ddcFilter: "ALL",
+  search: "",
+};
+
+function fmtRs(val, showSign = false) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+  const num = Number(val);
+  const absStr = Math.round(Math.abs(num)).toLocaleString("en-IN");
+  if (num < 0) return `-₹${absStr}`;
+  if (showSign && num > 0) return `+₹${absStr}`;
+  return `₹${absStr}`;
+}
+
+function fmtRsExact(val, showSign = false) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+  const num = Number(val);
+  const absStr = Math.abs(num).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (num < 0) return `-₹${absStr}`;
+  if (showSign && num > 0) return `+₹${absStr}`;
+  return `₹${absStr}`;
+}
+
+function fmtPct(val, showSign = true) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+  const num = Number(val);
+  const s = Math.abs(num).toFixed(2);
+  if (num < 0) return `-${s}%`;
+  if (showSign && num > 0) return `+${s}%`;
+  return `${s}%`;
+}
+
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const parts = String(iso).split("-");
+  if (parts.length !== 3) return iso;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const m = months[Number(parts[1]) - 1] || parts[1];
+  return `${parts[2]}-${m}-${parts[0]}`;
+}
+
+function signCls(val) {
+  const n = Number(val || 0);
+  if (n > 0) return "pos";
+  if (n < 0) return "neg";
+  return "";
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderLineChart(container, seriesList, height = 175) {
+  if (!seriesList.length || !seriesList[0].points.length) {
+    container.innerHTML = `<div class="muted" style="font-size:0.8rem;padding:12px 0;">Not enough data points yet.</div>`;
+    return;
+  }
+  const w = 640;
+  const h = height;
+  const padL = 52;
+  const padR = 14;
+  const padT = 14;
+  const padB = 26;
+  const allVals = seriesList.flatMap((s) => s.points.map((p) => p.y));
+  let minY = Math.min(...allVals);
+  let maxY = Math.max(...allVals);
+  if (Math.abs(maxY - minY) < 1e-6) {
+    minY -= 1;
+    maxY += 1;
+  }
+  const padY = (maxY - minY) * 0.08;
+  minY -= padY;
+  maxY += padY;
+
+  const nPts = seriesList[0].points.length;
+  const xPos = (idx) => padL + (nPts <= 1 ? 0 : (idx / (nPts - 1)) * (w - padL - padR));
+  const yPos = (val) => padT + ((maxY - val) / (maxY - minY)) * (h - padT - padB);
+
+  let gridSvg = "";
+  for (let i = 0; i <= 3; i++) {
+    const val = minY + ((maxY - minY) * i) / 3;
+    const y = yPos(val).toFixed(1);
+    gridSvg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#233048" stroke-dasharray="3 3" />`;
+    gridSvg += `<text x="${padL - 6}" y="${Number(y) + 3}" fill="#8b9bb4" font-size="10" text-anchor="end">${fmtRs(val, val < 0)}</text>`;
+  }
+
+  const zeroY = minY < 0 && maxY > 0 ? `<line x1="${padL}" y1="${yPos(0).toFixed(1)}" x2="${w - padR}" y2="${yPos(0).toFixed(1)}" stroke="#475569" stroke-width="1" />` : "";
+
+  const pathsSvg = seriesList.map((s) => {
+    const d = s.points
+      .map((p, idx) => `${idx === 0 ? "M" : "L"}${xPos(idx).toFixed(1)},${yPos(p.y).toFixed(1)}`)
+      .join(" ");
+    return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.2}" stroke-linejoin="round" />`;
+  }).join("");
+
+  const firstLabel = fmtDate(seriesList[0].points[0].x);
+  const lastLabel = fmtDate(seriesList[0].points[nPts - 1].x);
+  const legendHtml = seriesList.map((s) => `<span><i class="legend-dot" style="background:${s.color}"></i>${esc(s.label)}</span>`).join("");
+
+  container.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+      ${gridSvg}
+      ${zeroY}
+      ${pathsSvg}
+      <text x="${padL}" y="${h - 6}" fill="#8b9bb4" font-size="10">${esc(firstLabel)}</text>
+      <text x="${w - padR}" y="${h - 6}" fill="#8b9bb4" font-size="10" text-anchor="end">${esc(lastLabel)}</text>
+    </svg>
+    <div class="chart-legend">${legendHtml}</div>
+  `;
+}
+
+function renderEquityTab() {
+  const eq = state.data.equity || {};
+  const reg = eq.regime || {};
+  const opt2 = eq.option2 || {};
+  const opt3 = eq.option3 || {};
+
+  // Regime strip
+  document.getElementById("regimeStrip").innerHTML = `
+    <div class="chip"><span class="muted">As Of:</span> <strong class="mono">${esc(fmtDate(reg.as_of_date))}</strong></div>
+    <div class="chip">
+      <span>NIFTY ${esc((reg.nifty_close || 0).toLocaleString("en-IN"))}</span>
+      <span class="badge ${reg.nifty_above_50dma ? "badge-green" : "badge-red"}">${reg.nifty_above_50dma ? "> 50-DMA" : "< 50-DMA"}</span>
+    </div>
+    <div class="chip">
+      <span>GOLD ${esc(reg.gold_close)}</span>
+      <span class="badge ${reg.gold_above_100dma ? "badge-green" : "badge-amber"}">${reg.gold_above_100dma ? "> 100-DMA" : "< 100-DMA"}</span>
+    </div>
+    <div class="chip">
+      <span>Opt 2:</span>
+      <span class="badge ${opt2.regime === "STOCKS" ? "badge-green" : "badge-amber"}">${esc(opt2.regime || "—")}</span>
+    </div>
+  `;
+
+  // Hero portfolio MTM card
+  const mtmCls = signCls(opt2.total_mtm_rs);
+  document.getElementById("opt2Hero").innerHTML = `
+    <div>
+      <div class="hero-stat-label">Option 2 MTM (₹1L Model)</div>
+      <div class="hero-stat-val num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} <span style="font-size:0.86rem;">(${fmtPct(opt2.total_mtm_pct)})</span></div>
+      <div class="hero-stat-sub">Allocated: ${fmtRs(opt2.total_alloc_rs)}</div>
+    </div>
+    <div>
+      <div class="hero-stat-label">Recommended Entry</div>
+      <div class="hero-stat-val mono" style="font-size:0.98rem;">${esc(fmtDate(opt2.rec_date))}</div>
+      <div class="hero-stat-sub">3:00 PM IST Fri Close-Window</div>
+    </div>
+    <div>
+      <div class="hero-stat-label">Scheduled Exit / Rebalance</div>
+      <div class="hero-stat-val mono" style="font-size:0.98rem;">${esc(fmtDate(opt2.next_rebalance_date))}</div>
+      <div class="hero-stat-sub">Hold 7D till Fri 3:00 PM</div>
+    </div>
+    <div>
+      <div class="hero-stat-label">Holdings Active</div>
+      <div class="hero-stat-val num">${(opt2.picks || []).length} Positions</div>
+      <div class="hero-stat-sub">${esc(opt2.allocation_pct_each || 6.67)}% equal-weight</div>
+    </div>
+  `;
+
+  document.getElementById("opt2Meta").textContent =
+    `Initiated ${fmtDate(opt2.rec_date)} @ 3:00 PM IST · Latest close ${fmtDate(reg.as_of_date)}`;
+
+  const q = state.search.trim().toUpperCase();
+  const picks = (opt2.picks || []).filter((p) => !q || p.symbol.toUpperCase().includes(q));
+
+  // Mobile cards list
+  const mobEl = document.getElementById("opt2MobileList");
+  if (!picks.length) {
+    mobEl.innerHTML = `<div class="muted" style="padding:10px 0;">No matching Option 2 positions.</div>`;
+  } else {
+    mobEl.innerHTML =
+      picks.map((p) => `
+        <div class="pick-row-card" onclick="this.classList.toggle('open')">
+          <div class="pick-row-top">
+            <div>
+              <div class="pick-sym-wrap">
+                <span class="pick-rank mono">#${p.rank}</span>
+                <span class="pick-sym">${esc(p.symbol)}</span>
+                <span class="badge badge-blue">${fmtPct(p.score_pct)}</span>
+              </div>
+              <div class="pick-prices num">
+                Rec ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}
+              </div>
+            </div>
+            <div class="pick-mtm-col num">
+              <div class="pick-mtm-rs ${signCls(p.mtm_rs)}">${fmtRs(p.mtm_rs, true)}</div>
+              <div class="pick-mtm-pct ${signCls(p.mtm_pct)}">${fmtPct(p.mtm_pct)}</div>
+            </div>
+          </div>
+          <div class="pick-extra num">
+            <span>20D: ${fmtPct(p.r20_pct)}</span>
+            <span>60D: ${fmtPct(p.r60_pct)}</span>
+            <span>120D: ${fmtPct(p.r120_pct)}</span>
+            <span>Alloc: ${fmtRs(p.alloc_rs)}</span>
+          </div>
+        </div>
+      `).join("") +
+      `
+      <div class="mobile-total-bar num">
+        <span>Total Option 2 P&amp;L (${picks.length} stocks)</span>
+        <span class="${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</span>
+      </div>`;
+  }
+
+  // Desktop table
+  document.getElementById("opt2TableBody").innerHTML = picks.map((p) => `
+    <tr>
+      <td class="mono muted">${p.rank}</td>
+      <td><strong>${esc(p.symbol)}</strong></td>
+      <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))})</span></td>
+      <td class="num">₹${esc(p.close)}</td>
+      <td class="num ${signCls(p.mtm_rs)}"><strong>${fmtRs(p.mtm_rs, true)}</strong> <span style="font-size:0.74rem;">(${fmtPct(p.mtm_pct)})</span></td>
+      <td class="num pos">${fmtPct(p.score_pct)}</td>
+      <td class="num muted">${fmtPct(p.r20_pct)} / ${fmtPct(p.r60_pct)} / ${fmtPct(p.r120_pct)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("opt2TableFoot").innerHTML = `
+    <tr>
+      <td colspan="2">Total Portfolio P&amp;L (${fmtRs(opt2.total_alloc_rs)})</td>
+      <td class="num" colspan="2">Entry: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM</td>
+      <td class="num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</td>
+      <td colspan="2"></td>
+    </tr>
+  `;
+
+  // Option 3 summary
+  const m3 = (opt3.momentum_half || {});
+  const d3 = (opt3.dip_buy_half || {});
+  const m3Html = (m3.picks || []).length
+    ? m3.picks.slice(0, 6).map((p, i) => `
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #233048;font-size:0.79rem;">
+          <span><span class="muted">#${i + 1}</span> <strong>${esc(p.symbol)}</strong></span>
+          <span class="num">₹${esc(p.close)} · <strong class="pos">${fmtPct(p.r60_pct)}</strong></span>
+        </div>
+      `).join("")
+    : `<div class="muted" style="font-size:0.8rem;">Regime: ${esc(m3.regime || "CASH")}</div>`;
+
+  const d3Html = (d3.candidates || []).length
+    ? d3.candidates.map((c, i) => `
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #233048;font-size:0.79rem;">
+          <span><span class="muted">#${i + 1}</span> <strong>${esc(c.symbol)}</strong> <span class="muted">(200D ₹${esc(c.sma200)})</span></span>
+          <span class="num">₹${esc(c.close)} · <strong class="neg">${fmtPct(c.ret_2d_pct)}</strong></span>
+        </div>
+      `).join("")
+    : `<div class="muted" style="font-size:0.8rem;">No Top-150 uptrend stocks hit &le; -4% 2-day dip today.</div>`;
+
+  document.getElementById("opt3Content").innerHTML = `
+    <div class="opt3-grid">
+      <div class="mini-card">
+        <h3>Half 1 · Mom60 Top Picks <span class="badge ${m3.regime === "STOCKS" ? "badge-green" : "badge-amber"}">${esc(m3.regime || "—")}</span></h3>
+        ${m3Html}
+      </div>
+      <div class="mini-card">
+        <h3>Half 2 · 2-Day Dip-Buy <span class="badge badge-blue">${(d3.candidates || []).length} Signals</span></h3>
+        ${d3Html}
+      </div>
+    </div>
+  `;
+
+  renderBacktestSection();
+}
+
+function renderBacktestSection() {
+  const bts = (state.data.equity || {}).backtests || {};
+  const bt = bts[state.horizon];
+  const kpiEl = document.getElementById("btKpis");
+  const chartEl = document.getElementById("btChartBox");
+  const tblEl = document.getElementById("btTableContainer");
+
+  if (!bt) {
+    kpiEl.innerHTML = "";
+    chartEl.innerHTML = `<div class="muted" style="font-size:0.8rem;">Backtest snapshot unavailable.</div>`;
+    tblEl.innerHTML = "";
+    return;
+  }
+
+  const k = bt.kpis || {};
+  kpiEl.innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">Total Return</div><div class="kpi-val num ${signCls(k.total_return_pct)}">${fmtPct(k.total_return_pct)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">CAGR</div><div class="kpi-val num ${signCls(k.cagr_pct)}">${fmtPct(k.cagr_pct)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Max Drawdown</div><div class="kpi-val num neg">${fmtPct(k.max_dd_pct, false)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Win Weeks</div><div class="kpi-val num">${esc(k.win_weeks_pct)}%</div></div>
+  `;
+
+  const curve = bt.equity_curve || [];
+  renderLineChart(chartEl, [
+    { label: `Option 2 (${fmtRs(k.final_capital_rs)})`, color: "#10b981", width: 2.4, points: curve.map((c) => ({ x: c.date, y: c.strategy })) },
+    { label: `NIFTY 50 (${fmtPct(k.nifty_return_pct)})`, color: "#64748b", width: 1.6, points: curve.map((c) => ({ x: c.date, y: c.nifty })) },
+  ]);
+
+  if (state.btSub === "monthly") {
+    const rows = bt.monthly || [];
+    tblEl.innerHTML = `
+      <table class="data-table">
+        <thead><tr><th>Month</th><th class="num">Strategy</th><th class="num">NIFTY</th><th class="num">Alpha</th><th>Regime</th></tr></thead>
+        <tbody>
+          ${rows.map((r) => `
+            <tr>
+              <td class="mono">${esc(r.month)}</td>
+              <td class="num ${signCls(r.ret_pct)}"><strong>${fmtPct(r.ret_pct)}</strong></td>
+              <td class="num ${signCls(r.nifty_pct)}">${fmtPct(r.nifty_pct)}</td>
+              <td class="num ${signCls(r.alpha_pct)}">${fmtPct(r.alpha_pct)}</td>
+              <td><span class="badge ${r.main_regime === "STOCKS" ? "badge-green" : "badge-amber"}">${esc(r.main_regime)}</span></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  } else {
+    const rows = bt.weekly || [];
+    tblEl.innerHTML = `
+      <table class="data-table">
+        <thead><tr><th>Entry &rarr; Exit</th><th>Regime</th><th>Top Symbols</th><th class="num">Return</th><th class="num">Equity</th></tr></thead>
+        <tbody>
+          ${rows.map((r) => `
+            <tr>
+              <td class="mono" style="font-size:0.73rem;">${esc(fmtDate(r.entry_date))} &rarr; ${esc(fmtDate(r.exit_date))}</td>
+              <td><span class="badge ${r.regime === "STOCKS" ? "badge-green" : "badge-amber"}">${esc(r.regime)}</span></td>
+              <td class="muted" style="font-size:0.74rem;">${esc((r.top_symbols || []).join(", "))}</td>
+              <td class="num ${signCls(r.ret_pct)}"><strong>${fmtPct(r.ret_pct)}</strong></td>
+              <td class="num">${fmtRs(r.equity_rs)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+function buildSynthesizedLedger(s) {
+  if (s.ai_summary || s.raw_summary) {
+    return `${s.ai_summary ? s.ai_summary + "\n\n" : ""}${s.raw_summary || ""}`.trim();
+  }
+  const legsTxt = (s.legs || [])
+    .map((l) => `  • ${l.side} ${l.strike} ${l.type} | Qty ${l.qty} | Entry ₹${l.entry}`)
+    .join("\n");
+  return [
+    `Strategy: DDC-Fly (${s.index} ${s.dte_mode} | ${s.lots || 1} Lot)`,
+    `Date: ${fmtDate(s.date)} | Initial ATM: ${s.initial_atm} | Status: ${s.status}`,
+    `Rolls Done: ${s.rolls_done}/${s.max_rolls} (CE: ${s.ce_rolls}, PE: ${s.pe_rolls})${s.trail_locked ? " [PROFIT LOCKED]" : ""}`,
+    `Net P&L: ${fmtRsExact(s.net_pnl, true)} | Peak MTM: ${s.peak_mtm !== null ? fmtRsExact(s.peak_mtm, true) : "—"}`,
+    legsTxt ? `Legs:\n${legsTxt}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+function renderDdcFlyTab() {
+  const ddc = state.data.ddc_fly || {};
+  const sum = ddc.summary || {};
+
+  document.getElementById("ddcSummaryKpis").innerHTML = `
+    <div class="kpi-box"><div class="kpi-label">Total Net P&amp;L</div><div class="kpi-val num ${signCls(sum.total_net_pnl)}">${fmtRsExact(sum.total_net_pnl, true)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Latest (${esc(fmtDate(sum.latest_date))})</div><div class="kpi-val num ${signCls(sum.latest_net_pnl)}">${fmtRsExact(sum.latest_net_pnl, true)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Win Rate (${sum.win_sessions || 0}/${sum.total_sessions || 0})</div><div class="kpi-val num">${esc(sum.win_rate_pct || 0)}%</div></div>
+    <div class="kpi-box"><div class="kpi-label">NIFTY / SENSEX</div><div class="kpi-val num" style="font-size:0.84rem;"><span class="${signCls(sum.nifty_pnl)}">${fmtRs(sum.nifty_pnl, true)}</span> / <span class="${signCls(sum.sensex_pnl)}">${fmtRs(sum.sensex_pnl, true)}</span></div></div>
+  `;
+
+  const latestMap = ddc.latest_by_index || {};
+  const cards = ["NIFTY", "SENSEX"].map((idxName) => latestMap[idxName]).filter(Boolean);
+  document.getElementById("ddcLatestCards").innerHTML = cards.map((s) => {
+    const statusBadge = s.status === "ACTIVE" ? "badge-green" : "badge-blue";
+    const lockBadge = s.trail_locked ? `<span class="badge badge-amber">PROFIT LOCKED</span>` : "";
+    return `
+      <div class="ddc-session-card">
+        <div class="ddc-top-bar">
+          <div>
+            <div class="ddc-title">${esc(s.index)} ${esc(s.dte_mode)} <span class="badge ${statusBadge}">${esc(s.status)}</span> ${lockBadge}</div>
+            <div class="ddc-meta-line">${esc(fmtDate(s.date))} &bull; ATM ${esc(s.initial_atm)} &bull; ${esc(s.lots)} Lot (${esc(s.qty)} qty)</div>
+            ${s.spot ? `<div class="ddc-meta-line">Spot: <strong>${esc(s.spot.toLocaleString("en-IN"))}</strong> (${esc(s.feed_time || "Latest")})</div>` : ""}
+          </div>
+          <div class="ddc-pnl-hero num">
+            <div class="ddc-net-val ${signCls(s.net_pnl)}">${fmtRsExact(s.net_pnl, true)}</div>
+            <div class="ddc-meta-line">Peak: ${s.peak_mtm !== null ? fmtRsExact(s.peak_mtm, true) : "—"}</div>
+          </div>
+        </div>
+
+        <div class="ddc-stats-row num">
+          <div><div class="muted">Realized</div><strong>${fmtRsExact(s.realized_pnl, true)}</strong></div>
+          <div><div class="muted">Unrealized</div><strong>${fmtRsExact(s.unrealized_pnl, true)}</strong></div>
+          <div><div class="muted">Shifts</div><strong>${s.rolls_done}/${s.max_rolls} (C:${s.ce_rolls} P:${s.pe_rolls})</strong></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Side</th><th>Strike</th><th>Type</th><th class="num">Qty</th><th class="num">Entry ₹</th></tr></thead>
+            <tbody>
+              ${(s.legs || []).map((l) => `
+                <tr>
+                  <td><span class="badge ${l.side === "BUY" ? "badge-green" : "badge-red"}">${esc(l.side)}</span></td>
+                  <td class="mono"><strong>${esc(l.strike)}</strong></td>
+                  <td>${esc(l.type)}</td>
+                  <td class="num">${esc(l.qty)}</td>
+                  <td class="num">₹${esc(l.entry)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="email-box">
+          <div class="email-box-title">${s.email_subject ? esc(s.email_subject) : "Daily DDC-Fly Email Ledger"}</div>
+          ${esc(buildSynthesizedLedger(s))}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const curve = ddc.equity_curve || [];
+  renderLineChart(
+    document.getElementById("ddcChartBox"),
+    [{ label: `Cumulative DDC-Fly P&L (${fmtRsExact(sum.total_net_pnl, true)})`, color: "#38bdf8", width: 2.5, points: curve.map((c) => ({ x: c.date, y: c.cum_pnl })) }],
+    165
+  );
+
+  const sessions = (ddc.sessions || []).filter((s) => state.ddcFilter === "ALL" || s.index === state.ddcFilter);
+  document.getElementById("ddcHistoryList").innerHTML = sessions.map((s) => `
+    <div class="history-item" onclick="this.classList.toggle('open')">
+      <div class="history-head">
+        <div>
+          <strong class="mono">${esc(fmtDate(s.date))}</strong> &bull;
+          <strong>${esc(s.index)}</strong> <span class="muted">${esc(s.dte_mode)}</span>
+          <span class="badge ${s.status === "ACTIVE" ? "badge-green" : "badge-blue"}">${esc(s.status)}</span>
+          <div class="ddc-meta-line">ATM ${esc(s.initial_atm)} &bull; ${esc(s.lots)} Lot &bull; Rolls ${s.rolls_done}/${s.max_rolls}</div>
+        </div>
+        <div class="num" style="text-align:right;">
+          <strong class="${signCls(s.net_pnl)}">${fmtRsExact(s.net_pnl, true)}</strong>
+          <div class="ddc-meta-line">Cum: ${fmtRs(s.cum_pnl, true)}</div>
+        </div>
+      </div>
+      <div class="history-body">
+        <div class="email-box" style="margin-top:0;">${esc(buildSynthesizedLedger(s))}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function loadDashboard() {
+  const btn = document.getElementById("refreshBtn");
+  btn.textContent = "Syncing...";
+  try {
+    const resp = await fetch(`data/dashboard.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    state.data = await resp.json();
+    document.getElementById("lastUpdatedText").textContent = `Updated: ${state.data.generated_at_ist || "Just now"}`;
+    renderEquityTab();
+    renderDdcFlyTab();
+  } catch (err) {
+    document.getElementById("lastUpdatedText").textContent = `Failed to load snapshot: ${err.message}`;
+  } finally {
+    btn.textContent = "↻ Sync";
+  }
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+document.getElementById("eqSearch").addEventListener("input", (e) => {
+  state.search = e.target.value;
+  if (state.data) renderEquityTab();
+});
+
+document.querySelectorAll("#btHorizonGroup .pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#btHorizonGroup .pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.horizon = btn.dataset.horizon;
+    if (state.data) renderBacktestSection();
+  });
+});
+
+document.querySelectorAll("#btSubTabs .sub-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#btSubTabs .sub-tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.btSub = btn.dataset.sub;
+    if (state.data) renderBacktestSection();
+  });
+});
+
+document.querySelectorAll("#ddcFilterGroup .pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#ddcFilterGroup .pill").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.ddcFilter = btn.dataset.idx;
+    if (state.data) renderDdcFlyTab();
+  });
+});
+
+document.getElementById("refreshBtn").addEventListener("click", loadDashboard);
+loadDashboard();
