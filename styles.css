@@ -590,6 +590,57 @@ body {
   gap: 8px;
 }
 
+.history-head .num {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.roll-section {
+  margin-top: 10px;
+  background: rgba(8, 13, 24, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px;
+}
+
+.roll-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 7px;
+}
+
+.roll-item {
+  border-top: 1px dashed var(--border);
+  padding: 7px 0;
+  font-size: 0.76rem;
+}
+
+.roll-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.roll-item:last-of-type {
+  padding-bottom: 0;
+}
+
+.roll-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.roll-legs-row {
+  color: var(--muted);
+  font-size: 0.73rem;
+  margin-top: 2px;
+}
+
 .history-body {
   display: none;
   margin-top: 10px;

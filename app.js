@@ -351,94 +351,146 @@ function buildSynthesizedLedger(s) {
   ].filter(Boolean).join("\n");
 }
 
+function renderRollDetailsHtml(s) {
+  const rolls = s.roll_history || [];
+  if (!rolls.length) {
+    if ((s.rolls_done || 0) === 0) return "";
+    return `<div class="roll-section"><div class="roll-section-title">Roll Details (${s.rolls_done}/${s.max_rolls})</div><div class="muted" style="font-size:0.75rem;">${s.rolls_done} paired roll(s) executed (CE:${s.ce_rolls}, PE:${s.pe_rolls}).</div></div>`;
+  }
+  return `
+    <div class="roll-section">
+      <div class="roll-section-title">Roll Timeline (${rolls.length}/${s.max_rolls || rolls.length} Shifts)</div>
+      ${rolls.map((r) => {
+        const legsText = (r.legs_moved || []).map((m) => {
+          const exitPart = m.exit_ltp !== undefined ? ` exit ₹${m.exit_ltp}` : "";
+          const pnlPart = m.booked_pnl !== undefined ? ` (${fmtRsExact(m.booked_pnl, true)})` : "";
+          return `${m.type}: ${m.from}&rarr;${m.to} @ ₹${m.new_entry}${exitPart}${pnlPart}`;
+        }).join(" · ");
+        const dirBadge = String(r.action || "").includes("UP") ? "badge-green" : (String(r.action || "").includes("DOWN") ? "badge-amber" : "badge-blue");
+        return `
+          <div class="roll-item">
+            <div class="roll-item-head">
+              <div>
+                <span class="badge ${dirBadge}">#${esc(r.roll_no)} ${esc(r.action || "ROLL")}</span>
+                <span class="mono muted" style="font-size:0.72rem;">${esc(r.time_ist || "")}</span>
+              </div>
+              <div class="num" style="white-space:nowrap;">
+                <strong class="${signCls(r.net_booked_pnl)}">${fmtRsExact(r.net_booked_pnl, true)}</strong>
+              </div>
+            </div>
+            <div><strong>${esc(r.details || "")}</strong>${r.spot ? ` <span class="muted">(Spot ${esc(r.spot.toLocaleString("en-IN"))})</span>` : ""}</div>
+            ${legsText ? `<div class="roll-legs-row num">${legsText} &bull; Realized: ${fmtRsExact(r.realized_after, true)}</div>` : ""}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
 function renderDdcFlyTab() {
   const ddc = state.data.ddc_fly || {};
   const sum = ddc.summary || {};
 
   document.getElementById("ddcSummaryKpis").innerHTML = `
-    <div class="kpi-box"><div class="kpi-label">Total Net P&amp;L</div><div class="kpi-val num ${signCls(sum.total_net_pnl)}">${fmtRsExact(sum.total_net_pnl, true)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">Net P&amp;L (From 07-Dec)</div><div class="kpi-val num ${signCls(sum.total_net_pnl)}">${fmtRsExact(sum.total_net_pnl, true)}</div></div>
     <div class="kpi-box"><div class="kpi-label">Latest (${esc(fmtDate(sum.latest_date))})</div><div class="kpi-val num ${signCls(sum.latest_net_pnl)}">${fmtRsExact(sum.latest_net_pnl, true)}</div></div>
     <div class="kpi-box"><div class="kpi-label">Win Rate (${sum.win_sessions || 0}/${sum.total_sessions || 0})</div><div class="kpi-val num">${esc(sum.win_rate_pct || 0)}%</div></div>
-    <div class="kpi-box"><div class="kpi-label">NIFTY / SENSEX</div><div class="kpi-val num" style="font-size:0.84rem;"><span class="${signCls(sum.nifty_pnl)}">${fmtRs(sum.nifty_pnl, true)}</span> / <span class="${signCls(sum.sensex_pnl)}">${fmtRs(sum.sensex_pnl, true)}</span></div></div>
+    <div class="kpi-box"><div class="kpi-label">NIFTY / SENSEX</div><div class="kpi-val num" style="font-size:0.84rem;"><span class="${signCls(sum.nifty_pnl)}">${fmtRs(sum.nifty_pnl, true)}</span> / <span class="${signCls(sum.sensex_pnl)}">${sum.sensex_pnl ? fmtRs(sum.sensex_pnl, true) : "—"}</span></div></div>
   `;
 
   const latestMap = ddc.latest_by_index || {};
   const cards = ["NIFTY", "SENSEX"].map((idxName) => latestMap[idxName]).filter(Boolean);
-  document.getElementById("ddcLatestCards").innerHTML = cards.map((s) => {
-    const statusBadge = s.status === "ACTIVE" ? "badge-green" : "badge-blue";
-    const lockBadge = s.trail_locked ? `<span class="badge badge-amber">PROFIT LOCKED</span>` : "";
-    return `
-      <div class="ddc-session-card">
-        <div class="ddc-top-bar">
-          <div>
-            <div class="ddc-title">${esc(s.index)} ${esc(s.dte_mode)} <span class="badge ${statusBadge}">${esc(s.status)}</span> ${lockBadge}</div>
-            <div class="ddc-meta-line">${esc(fmtDate(s.date))} &bull; ATM ${esc(s.initial_atm)} &bull; ${esc(s.lots)} Lot (${esc(s.qty)} qty)</div>
-            ${s.spot ? `<div class="ddc-meta-line">Spot: <strong>${esc(s.spot.toLocaleString("en-IN"))}</strong> (${esc(s.feed_time || "Latest")})</div>` : ""}
+  document.getElementById("ddcLatestCards").innerHTML = cards.length
+    ? cards.map((s) => {
+        const statusBadge = s.status === "ACTIVE" ? "badge-green" : "badge-blue";
+        const lockBadge = s.trail_locked ? `<span class="badge badge-amber">PROFIT LOCKED</span>` : "";
+        const windowMeta = s.entry_time_ist ? ` &bull; ${esc(s.entry_time_ist)}${s.exit_time_ist ? " &rarr; " + esc(s.exit_time_ist) : ""}` : "";
+        return `
+          <div class="ddc-session-card">
+            <div class="ddc-top-bar">
+              <div>
+                <div class="ddc-title">${esc(s.index)} ${esc(s.dte_mode)} <span class="badge ${statusBadge}">${esc(s.status)}</span> ${lockBadge}</div>
+                <div class="ddc-meta-line">${esc(fmtDate(s.date))} &bull; ATM ${esc(s.initial_atm)} &bull; ${esc(s.lots)} Lot (${esc(s.qty)} qty)${windowMeta}</div>
+                ${s.spot ? `<div class="ddc-meta-line">Spot: <strong>${esc(s.spot.toLocaleString("en-IN"))}</strong> (${esc(s.feed_time || "Latest")})</div>` : ""}
+              </div>
+              <div class="ddc-pnl-hero num">
+                <div class="ddc-net-val ${signCls(s.net_pnl)}">${fmtRsExact(s.net_pnl, true)}</div>
+                <div class="ddc-meta-line">Peak: ${s.peak_mtm !== null ? fmtRsExact(s.peak_mtm, true) : "—"}</div>
+              </div>
+            </div>
+
+            <div class="ddc-stats-row num">
+              <div><div class="muted">Realized</div><strong>${fmtRsExact(s.realized_pnl, true)}</strong></div>
+              <div><div class="muted">Unrealized</div><strong>${fmtRsExact(s.unrealized_pnl, true)}</strong></div>
+              <div><div class="muted">Shifts</div><strong>${s.rolls_done}/${s.max_rolls} (C:${s.ce_rolls} P:${s.pe_rolls})</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Side</th><th>Strike</th><th>Type</th><th class="num">Qty</th><th class="num">Entry ₹</th></tr></thead>
+                <tbody>
+                  ${(s.legs || []).map((l) => `
+                    <tr>
+                      <td><span class="badge ${l.side === "BUY" ? "badge-green" : "badge-red"}">${esc(l.side)}</span></td>
+                      <td class="mono"><strong>${esc(l.strike)}</strong></td>
+                      <td>${esc(l.type)}</td>
+                      <td class="num">${esc(l.qty)}</td>
+                      <td class="num">₹${esc(l.entry)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            ${renderRollDetailsHtml(s)}
+
+            <div class="email-box">
+              <div class="email-box-title">${s.email_subject ? esc(s.email_subject) : "Daily DDC-Fly Email Ledger"}</div>
+              ${esc(buildSynthesizedLedger(s))}
+            </div>
           </div>
-          <div class="ddc-pnl-hero num">
-            <div class="ddc-net-val ${signCls(s.net_pnl)}">${fmtRsExact(s.net_pnl, true)}</div>
-            <div class="ddc-meta-line">Peak: ${s.peak_mtm !== null ? fmtRsExact(s.peak_mtm, true) : "—"}</div>
-          </div>
-        </div>
-
-        <div class="ddc-stats-row num">
-          <div><div class="muted">Realized</div><strong>${fmtRsExact(s.realized_pnl, true)}</strong></div>
-          <div><div class="muted">Unrealized</div><strong>${fmtRsExact(s.unrealized_pnl, true)}</strong></div>
-          <div><div class="muted">Shifts</div><strong>${s.rolls_done}/${s.max_rolls} (C:${s.ce_rolls} P:${s.pe_rolls})</strong></div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Side</th><th>Strike</th><th>Type</th><th class="num">Qty</th><th class="num">Entry ₹</th></tr></thead>
-            <tbody>
-              ${(s.legs || []).map((l) => `
-                <tr>
-                  <td><span class="badge ${l.side === "BUY" ? "badge-green" : "badge-red"}">${esc(l.side)}</span></td>
-                  <td class="mono"><strong>${esc(l.strike)}</strong></td>
-                  <td>${esc(l.type)}</td>
-                  <td class="num">${esc(l.qty)}</td>
-                  <td class="num">₹${esc(l.entry)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="email-box">
-          <div class="email-box-title">${s.email_subject ? esc(s.email_subject) : "Daily DDC-Fly Email Ledger"}</div>
-          ${esc(buildSynthesizedLedger(s))}
-        </div>
-      </div>
-    `;
-  }).join("");
+        `;
+      }).join("")
+    : `<div class="muted" style="font-size:0.84rem;">No DDC-Fly sessions recorded from 07-Dec-2026 onward yet.</div>`;
 
   const curve = ddc.equity_curve || [];
-  renderLineChart(
-    document.getElementById("ddcChartBox"),
-    [{ label: `Cumulative DDC-Fly P&L (${fmtRsExact(sum.total_net_pnl, true)})`, color: "#38bdf8", width: 2.5, points: curve.map((c) => ({ x: c.date, y: c.cum_pnl })) }],
-    165
-  );
+  const curveEl = document.getElementById("ddcChartBox");
+  if (curve.length <= 1) {
+    const onlyPt = curve[0];
+    curveEl.innerHTML = onlyPt
+      ? `<div style="font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;"><span>Started <strong>${esc(fmtDate(onlyPt.date))}</strong> (${esc(onlyPt.index)}) &bull; Multi-day curve plots from Day 2 onward</span><strong class="num ${signCls(onlyPt.cum_pnl)}">${fmtRsExact(onlyPt.cum_pnl, true)}</strong></div>`
+      : `<div class="muted" style="font-size:0.8rem;">No curve data yet.</div>`;
+  } else {
+    renderLineChart(
+      curveEl,
+      [{ label: `Cumulative DDC-Fly P&L (${fmtRsExact(sum.total_net_pnl, true)})`, color: "#38bdf8", width: 2.5, points: curve.map((c) => ({ x: c.date, y: c.cum_pnl })) }],
+      165
+    );
+  }
 
   const sessions = (ddc.sessions || []).filter((s) => state.ddcFilter === "ALL" || s.index === state.ddcFilter);
-  document.getElementById("ddcHistoryList").innerHTML = sessions.map((s) => `
-    <div class="history-item" onclick="this.classList.toggle('open')">
-      <div class="history-head">
-        <div>
-          <strong class="mono">${esc(fmtDate(s.date))}</strong> &bull;
-          <strong>${esc(s.index)}</strong> <span class="muted">${esc(s.dte_mode)}</span>
-          <span class="badge ${s.status === "ACTIVE" ? "badge-green" : "badge-blue"}">${esc(s.status)}</span>
-          <div class="ddc-meta-line">ATM ${esc(s.initial_atm)} &bull; ${esc(s.lots)} Lot &bull; Rolls ${s.rolls_done}/${s.max_rolls}</div>
+  document.getElementById("ddcHistoryList").innerHTML = sessions.length
+    ? sessions.map((s, idx) => `
+        <div class="history-item ${idx === 0 ? "open" : ""}" onclick="this.classList.toggle('open')">
+          <div class="history-head">
+            <div>
+              <strong class="mono">${esc(fmtDate(s.date))}</strong> &bull;
+              <strong>${esc(s.index)}</strong> <span class="muted">${esc(s.dte_mode)}</span>
+              <span class="badge ${s.status === "ACTIVE" ? "badge-green" : "badge-blue"}">${esc(s.status)}</span>
+              <div class="ddc-meta-line">ATM ${esc(s.initial_atm)} &bull; ${esc(s.lots)} Lot &bull; Rolls ${s.rolls_done}/${s.max_rolls}</div>
+            </div>
+            <div class="num" style="text-align:right;">
+              <strong class="${signCls(s.net_pnl)}">${fmtRsExact(s.net_pnl, true)}</strong>
+              <div class="ddc-meta-line">Cum: ${fmtRs(s.cum_pnl, true)}</div>
+            </div>
+          </div>
+          <div class="history-body">
+            ${renderRollDetailsHtml(s)}
+            <div class="email-box">${esc(buildSynthesizedLedger(s))}</div>
+          </div>
         </div>
-        <div class="num" style="text-align:right;">
-          <strong class="${signCls(s.net_pnl)}">${fmtRsExact(s.net_pnl, true)}</strong>
-          <div class="ddc-meta-line">Cum: ${fmtRs(s.cum_pnl, true)}</div>
-        </div>
-      </div>
-      <div class="history-body">
-        <div class="email-box" style="margin-top:0;">${esc(buildSynthesizedLedger(s))}</div>
-      </div>
-    </div>
-  `).join("");
+      `).join("")
+    : `<div class="muted" style="font-size:0.82rem;padding:8px 0;">No ${esc(state.ddcFilter)} DDC-Fly sessions recorded from 07-Dec-2026 onward yet.</div>`;
 }
 
 async function loadDashboard() {

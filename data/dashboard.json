@@ -1,8 +1,8 @@
 {
-  "generated_at_ist": "2026-12-07 22:19:41 IST",
+  "generated_at_ist": "2026-12-07 22:43:32 IST",
   "equity": {
     "as_of_date": "2026-12-07",
-    "generated_at_ist": "2026-12-07 22:19:45 IST",
+    "generated_at_ist": "2026-12-07 22:43:38 IST",
     "loaded_symbols": 148,
     "regime": {
       "as_of_date": "2026-12-07",
@@ -2329,13 +2329,13 @@
   },
   "ddc_fly": {
     "summary": {
-      "total_sessions": 10,
-      "win_sessions": 3,
-      "loss_sessions": 6,
-      "win_rate_pct": 30.0,
-      "total_net_pnl": -61741.25,
-      "nifty_pnl": -24131.25,
-      "sensex_pnl": -37610.0,
+      "total_sessions": 1,
+      "win_sessions": 1,
+      "loss_sessions": 0,
+      "win_rate_pct": 100.0,
+      "total_net_pnl": 1667.25,
+      "nifty_pnl": 1667.25,
+      "sensex_pnl": 0,
       "latest_date": "2026-12-07",
       "latest_net_pnl": 1667.25
     },
@@ -2362,10 +2362,12 @@
       "feed_time": "",
       "source": "",
       "updated_at_ist": "",
-      "email_subject": "",
+      "email_subject": "DDC-Fly NIFTY (1-DTE) CLOSED [PROFIT LOCKED] | Net: Rs +1,667",
       "action_alert": "",
       "ai_summary": "",
-      "raw_summary": "",
+      "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot)\nEntry: 09:21 AM IST (ATM 25800) | Closed: 10:42 AM IST [PROFIT LOCKED]\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: CLOSED\nFinal Realized P&L: Rs +1,667.25 | Peak MTM: Rs +1,667.25",
+      "entry_time_ist": "09:21 AM IST",
+      "exit_time_ist": "10:42 AM IST",
       "leg_reports": [],
       "legs": [
         {
@@ -2397,7 +2399,78 @@
           "entry": 117.0
         }
       ],
-      "cum_pnl": -61741.25
+      "roll_history": [
+        {
+          "roll_no": 1,
+          "time_ist": "09:28 AM IST",
+          "action": "PAIRED SHIFT DOWN",
+          "details": "25800 -> 25750 Paired Straddle Shift",
+          "trigger": "Initial 25800 PE (\u20b9118.65) / CE (\u20b9119.85) shifted to 25750 straddle",
+          "legs_moved": [
+            {
+              "type": "PE",
+              "from": 25800,
+              "to": 25750,
+              "new_entry": 107.3
+            },
+            {
+              "type": "CE",
+              "from": 25800,
+              "to": 25750,
+              "new_entry": 125.35
+            }
+          ],
+          "net_booked_pnl": 396.5,
+          "realized_after": 396.5
+        },
+        {
+          "roll_no": 2,
+          "time_ist": "09:35 AM IST",
+          "action": "PAIRED SHIFT UP",
+          "details": "25750 -> 25800 Paired Straddle Shift",
+          "trigger": "25750 PE (\u20b9107.30) / CE (\u20b9125.35) shifted back to 25800 straddle",
+          "legs_moved": [
+            {
+              "type": "CE",
+              "from": 25750,
+              "to": 25800,
+              "new_entry": 115.4
+            },
+            {
+              "type": "PE",
+              "from": 25750,
+              "to": 25800,
+              "new_entry": 112.5
+            }
+          ],
+          "net_booked_pnl": -100.75,
+          "realized_after": 295.75
+        },
+        {
+          "roll_no": 3,
+          "time_ist": "10:00 AM IST",
+          "action": "PAIRED SHIFT DOWN",
+          "details": "25800 -> 25750 Paired Straddle Shift",
+          "trigger": "25800 PE (\u20b9112.50) / CE (\u20b9115.40) shifted to 25750 straddle",
+          "legs_moved": [
+            {
+              "type": "PE",
+              "from": 25800,
+              "to": 25750,
+              "new_entry": 101.3
+            },
+            {
+              "type": "CE",
+              "from": 25800,
+              "to": 25750,
+              "new_entry": 117.0
+            }
+          ],
+          "net_booked_pnl": 640.25,
+          "realized_after": 936.0
+        }
+      ],
+      "cum_pnl": 1667.25
     },
     "latest_by_index": {
       "NIFTY": {
@@ -2423,10 +2496,12 @@
         "feed_time": "",
         "source": "",
         "updated_at_ist": "",
-        "email_subject": "",
+        "email_subject": "DDC-Fly NIFTY (1-DTE) CLOSED [PROFIT LOCKED] | Net: Rs +1,667",
         "action_alert": "",
         "ai_summary": "",
-        "raw_summary": "",
+        "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot)\nEntry: 09:21 AM IST (ATM 25800) | Closed: 10:42 AM IST [PROFIT LOCKED]\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: CLOSED\nFinal Realized P&L: Rs +1,667.25 | Peak MTM: Rs +1,667.25",
+        "entry_time_ist": "09:21 AM IST",
+        "exit_time_ist": "10:42 AM IST",
         "leg_reports": [],
         "legs": [
           {
@@ -2458,129 +2533,86 @@
             "entry": 117.0
           }
         ],
-        "cum_pnl": -61741.25
-      },
-      "SENSEX": {
-        "date": "2026-12-03",
-        "index": "SENSEX",
-        "dte_mode": "0-DTE",
-        "initial_atm": 84000,
-        "capital": 1000000,
-        "lot_size": 20,
-        "lots": 1,
-        "qty": 20,
-        "realized_pnl": -3521.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -3521.0,
-        "peak_mtm": 573.0,
-        "trail_locked": false,
-        "rolls_done": 3,
-        "max_rolls": 3,
-        "ce_rolls": 3,
-        "pe_rolls": 3,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
+        "roll_history": [
           {
-            "strike": 82800,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 20,
-            "entry": 12.95
+            "roll_no": 1,
+            "time_ist": "09:28 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "details": "25800 -> 25750 Paired Straddle Shift",
+            "trigger": "Initial 25800 PE (\u20b9118.65) / CE (\u20b9119.85) shifted to 25750 straddle",
+            "legs_moved": [
+              {
+                "type": "PE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 107.3
+              },
+              {
+                "type": "CE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 125.35
+              }
+            ],
+            "net_booked_pnl": 396.5,
+            "realized_after": 396.5
           },
           {
-            "strike": 85200,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 20,
-            "entry": 9.85
+            "roll_no": 2,
+            "time_ist": "09:35 AM IST",
+            "action": "PAIRED SHIFT UP",
+            "details": "25750 -> 25800 Paired Straddle Shift",
+            "trigger": "25750 PE (\u20b9107.30) / CE (\u20b9125.35) shifted back to 25800 straddle",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 25750,
+                "to": 25800,
+                "new_entry": 115.4
+              },
+              {
+                "type": "PE",
+                "from": 25750,
+                "to": 25800,
+                "new_entry": 112.5
+              }
+            ],
+            "net_booked_pnl": -100.75,
+            "realized_after": 295.75
           },
           {
-            "strike": 83700,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 20,
-            "entry": 269.15
-          },
-          {
-            "strike": 83700,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 20,
-            "entry": 216.0
+            "roll_no": 3,
+            "time_ist": "10:00 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "details": "25800 -> 25750 Paired Straddle Shift",
+            "trigger": "25800 PE (\u20b9112.50) / CE (\u20b9115.40) shifted to 25750 straddle",
+            "legs_moved": [
+              {
+                "type": "PE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 101.3
+              },
+              {
+                "type": "CE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 117.0
+              }
+            ],
+            "net_booked_pnl": 640.25,
+            "realized_after": 936.0
           }
         ],
-        "cum_pnl": -63408.5
+        "cum_pnl": 1667.25
       }
     },
     "equity_curve": [
       {
-        "date": "2026-11-23",
-        "index": "NIFTY",
-        "net_pnl": -18915.0,
-        "cum_pnl": -18915.0
-      },
-      {
-        "date": "2026-11-24",
-        "index": "NIFTY",
-        "net_pnl": 0.0,
-        "cum_pnl": -18915.0
-      },
-      {
-        "date": "2026-11-25",
-        "index": "SENSEX",
-        "net_pnl": -7935.0,
-        "cum_pnl": -26850.0
-      },
-      {
-        "date": "2026-11-26",
-        "index": "SENSEX",
-        "net_pnl": -18483.0,
-        "cum_pnl": -45333.0
-      },
-      {
-        "date": "2026-11-27",
-        "index": "NIFTY",
-        "net_pnl": 1413.75,
-        "cum_pnl": -43919.25
-      },
-      {
-        "date": "2026-11-30",
-        "index": "NIFTY",
-        "net_pnl": 429.0,
-        "cum_pnl": -43490.25
-      },
-      {
-        "date": "2026-12-01",
-        "index": "NIFTY",
-        "net_pnl": -8726.25,
-        "cum_pnl": -52216.5
-      },
-      {
-        "date": "2026-12-02",
-        "index": "SENSEX",
-        "net_pnl": -7671.0,
-        "cum_pnl": -59887.5
-      },
-      {
-        "date": "2026-12-03",
-        "index": "SENSEX",
-        "net_pnl": -3521.0,
-        "cum_pnl": -63408.5
-      },
-      {
         "date": "2026-12-07",
         "index": "NIFTY",
         "net_pnl": 1667.25,
-        "cum_pnl": -61741.25
+        "cum_pnl": 1667.25
       }
     ],
     "sessions": [
@@ -2607,10 +2639,12 @@
         "feed_time": "",
         "source": "",
         "updated_at_ist": "",
-        "email_subject": "",
+        "email_subject": "DDC-Fly NIFTY (1-DTE) CLOSED [PROFIT LOCKED] | Net: Rs +1,667",
         "action_alert": "",
         "ai_summary": "",
-        "raw_summary": "",
+        "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot)\nEntry: 09:21 AM IST (ATM 25800) | Closed: 10:42 AM IST [PROFIT LOCKED]\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: CLOSED\nFinal Realized P&L: Rs +1,667.25 | Peak MTM: Rs +1,667.25",
+        "entry_time_ist": "09:21 AM IST",
+        "exit_time_ist": "10:42 AM IST",
         "leg_reports": [],
         "legs": [
           {
@@ -2642,512 +2676,78 @@
             "entry": 117.0
           }
         ],
-        "cum_pnl": -61741.25
-      },
-      {
-        "date": "2026-12-03",
-        "index": "SENSEX",
-        "dte_mode": "0-DTE",
-        "initial_atm": 84000,
-        "capital": 1000000,
-        "lot_size": 20,
-        "lots": 1,
-        "qty": 20,
-        "realized_pnl": -3521.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -3521.0,
-        "peak_mtm": 573.0,
-        "trail_locked": false,
-        "rolls_done": 3,
-        "max_rolls": 3,
-        "ce_rolls": 3,
-        "pe_rolls": 3,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
+        "roll_history": [
           {
-            "strike": 82800,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 20,
-            "entry": 12.95
+            "roll_no": 1,
+            "time_ist": "09:28 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "details": "25800 -> 25750 Paired Straddle Shift",
+            "trigger": "Initial 25800 PE (\u20b9118.65) / CE (\u20b9119.85) shifted to 25750 straddle",
+            "legs_moved": [
+              {
+                "type": "PE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 107.3
+              },
+              {
+                "type": "CE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 125.35
+              }
+            ],
+            "net_booked_pnl": 396.5,
+            "realized_after": 396.5
           },
           {
-            "strike": 85200,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 20,
-            "entry": 9.85
+            "roll_no": 2,
+            "time_ist": "09:35 AM IST",
+            "action": "PAIRED SHIFT UP",
+            "details": "25750 -> 25800 Paired Straddle Shift",
+            "trigger": "25750 PE (\u20b9107.30) / CE (\u20b9125.35) shifted back to 25800 straddle",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 25750,
+                "to": 25800,
+                "new_entry": 115.4
+              },
+              {
+                "type": "PE",
+                "from": 25750,
+                "to": 25800,
+                "new_entry": 112.5
+              }
+            ],
+            "net_booked_pnl": -100.75,
+            "realized_after": 295.75
           },
           {
-            "strike": 83700,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 20,
-            "entry": 269.15
-          },
-          {
-            "strike": 83700,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 20,
-            "entry": 216.0
+            "roll_no": 3,
+            "time_ist": "10:00 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "details": "25800 -> 25750 Paired Straddle Shift",
+            "trigger": "25800 PE (\u20b9112.50) / CE (\u20b9115.40) shifted to 25750 straddle",
+            "legs_moved": [
+              {
+                "type": "PE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 101.3
+              },
+              {
+                "type": "CE",
+                "from": 25800,
+                "to": 25750,
+                "new_entry": 117.0
+              }
+            ],
+            "net_booked_pnl": 640.25,
+            "realized_after": 936.0
           }
         ],
-        "cum_pnl": -63408.5
-      },
-      {
-        "date": "2026-12-02",
-        "index": "SENSEX",
-        "dte_mode": "1-DTE",
-        "initial_atm": 83700,
-        "capital": 1000000,
-        "lot_size": 20,
-        "lots": 3,
-        "qty": 60,
-        "realized_pnl": -7671.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -7671.0,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 5,
-        "max_rolls": 6,
-        "ce_rolls": 3,
-        "pe_rolls": 3,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 81900,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 60,
-            "entry": 24.2
-          },
-          {
-            "strike": 85500,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 60,
-            "entry": 33.2
-          }
-        ],
-        "cum_pnl": -59887.5
-      },
-      {
-        "date": "2026-12-01",
-        "index": "NIFTY",
-        "dte_mode": "0-DTE",
-        "initial_atm": 25950,
-        "capital": 1000000,
-        "lot_size": 65,
-        "lots": 3,
-        "qty": 195,
-        "realized_pnl": -8726.25,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -8726.25,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 6,
-        "max_rolls": 6,
-        "ce_rolls": 4,
-        "pe_rolls": 3,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 25500,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 2.2
-          },
-          {
-            "strike": 26400,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 3.0
-          }
-        ],
-        "cum_pnl": -52216.5
-      },
-      {
-        "date": "2026-11-30",
-        "index": "NIFTY",
-        "dte_mode": "1-DTE",
-        "initial_atm": 25800,
-        "capital": 1000000,
-        "lot_size": 65,
-        "lots": 3,
-        "qty": 195,
-        "realized_pnl": 429.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": 429.0,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 6,
-        "max_rolls": 6,
-        "ce_rolls": 3,
-        "pe_rolls": 3,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 25100,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 3.35
-          },
-          {
-            "strike": 26500,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 4.35
-          },
-          {
-            "strike": 25950,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 85.7
-          },
-          {
-            "strike": 26100,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 60.2
-          }
-        ],
-        "cum_pnl": -43490.25
-      },
-      {
-        "date": "2026-11-27",
-        "index": "NIFTY",
-        "dte_mode": "2-DTE",
-        "initial_atm": 25750,
-        "capital": 1000000,
-        "lot_size": 65,
-        "lots": 3,
-        "qty": 195,
-        "realized_pnl": 1413.75,
-        "unrealized_pnl": 0.0,
-        "net_pnl": 1413.75,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 3,
-        "max_rolls": 6,
-        "ce_rolls": 1,
-        "pe_rolls": 2,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 25050,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 9.9
-          },
-          {
-            "strike": 26450,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 10.1
-          },
-          {
-            "strike": 25550,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 107.3
-          },
-          {
-            "strike": 25650,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 118.1
-          }
-        ],
-        "cum_pnl": -43919.25
-      },
-      {
-        "date": "2026-11-26",
-        "index": "SENSEX",
-        "dte_mode": "0-DTE",
-        "initial_atm": 84500,
-        "capital": 1000000,
-        "lot_size": 20,
-        "lots": 3,
-        "qty": 60,
-        "realized_pnl": -18483.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -18483.0,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 6,
-        "max_rolls": 6,
-        "ce_rolls": 5,
-        "pe_rolls": 3,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 83300,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 60,
-            "entry": 14.15
-          },
-          {
-            "strike": 85700,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 60,
-            "entry": 8.95
-          },
-          {
-            "strike": 84000,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 60,
-            "entry": 85.05
-          }
-        ],
-        "cum_pnl": -45333.0
-      },
-      {
-        "date": "2026-11-25",
-        "index": "SENSEX",
-        "dte_mode": "1-DTE",
-        "initial_atm": 83900,
-        "capital": 1000000,
-        "lot_size": 20,
-        "lots": 3,
-        "qty": 60,
-        "realized_pnl": -7935.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -7935.0,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 2,
-        "max_rolls": 6,
-        "ce_rolls": 2,
-        "pe_rolls": 0,
-        "status": "ACTIVE",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 82100,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 60,
-            "entry": 39.15
-          },
-          {
-            "strike": 85700,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 60,
-            "entry": 30.65
-          },
-          {
-            "strike": 83900,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 60,
-            "entry": 438.35
-          },
-          {
-            "strike": 84300,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 60,
-            "entry": 388.5
-          }
-        ],
-        "cum_pnl": -26850.0
-      },
-      {
-        "date": "2026-11-24",
-        "index": "NIFTY",
-        "dte_mode": "0-DTE",
-        "initial_atm": 24200,
-        "capital": 1000000,
-        "lot_size": 65,
-        "lots": 3,
-        "qty": 195,
-        "realized_pnl": 0.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": 0.0,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 1,
-        "max_rolls": 6,
-        "ce_rolls": 1,
-        "pe_rolls": 0,
-        "status": "ACTIVE",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 23750,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 17.65
-          },
-          {
-            "strike": 24650,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 22.3
-          },
-          {
-            "strike": 24200,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 136.0
-          },
-          {
-            "strike": 24300,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 101.7
-          }
-        ],
-        "cum_pnl": -18915.0
-      },
-      {
-        "date": "2026-11-23",
-        "index": "NIFTY",
-        "dte_mode": "1-DTE",
-        "initial_atm": 25450,
-        "capital": 1000000,
-        "lot_size": 65,
-        "lots": 3,
-        "qty": 195,
-        "realized_pnl": -18915.0,
-        "unrealized_pnl": 0.0,
-        "net_pnl": -18915.0,
-        "peak_mtm": null,
-        "trail_locked": false,
-        "rolls_done": 1,
-        "max_rolls": 6,
-        "ce_rolls": 1,
-        "pe_rolls": 0,
-        "status": "CLOSED",
-        "spot": null,
-        "feed_time": "",
-        "source": "",
-        "updated_at_ist": "",
-        "email_subject": "",
-        "action_alert": "",
-        "ai_summary": "",
-        "raw_summary": "",
-        "leg_reports": [],
-        "legs": [
-          {
-            "strike": 24750,
-            "type": "PE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 34.0
-          },
-          {
-            "strike": 26150,
-            "type": "CE",
-            "side": "BUY",
-            "qty": 195,
-            "entry": 70.0
-          },
-          {
-            "strike": 25450,
-            "type": "PE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 202.0
-          },
-          {
-            "strike": 25550,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 195,
-            "entry": 906.0
-          }
-        ],
-        "cum_pnl": -18915.0
+        "cum_pnl": 1667.25
       }
     ]
   }
