@@ -515,21 +515,23 @@ const RAW_SNAPSHOT_URL = "https://raw.githubusercontent.com/jvijayarun/nse-mobil
 
 async function fetchUncachedSnapshot() {
   const bust = `t=${Date.now()}`;
-  const urls = [`${RAW_SNAPSHOT_URL}?${bust}`, `data/dashboard.json?${bust}`];
-  let lastErr = null;
-  for (const url of urls) {
-    try {
+  const urls = [`data/dashboard.json?${bust}`, `${RAW_SNAPSHOT_URL}?${bust}`];
+  const results = await Promise.allSettled(
+    urls.map(async (url) => {
       const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) {
-        lastErr = new Error(`HTTP ${resp.status}`);
-        continue;
-      }
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       return await resp.json();
-    } catch (err) {
-      lastErr = err;
-    }
+    })
+  );
+  const candidates = results
+    .filter((r) => r.status === "fulfilled" && r.value && typeof r.value === "object")
+    .map((r) => r.value);
+  if (!candidates.length) {
+    const firstErr = results.find((r) => r.status === "rejected");
+    throw (firstErr && firstErr.reason) || new Error("Unable to fetch snapshot");
   }
-  throw lastErr || new Error("Unable to fetch snapshot");
+  candidates.sort((a, b) => String(b.generated_at_ist || "").localeCompare(String(a.generated_at_ist || "")));
+  return candidates[0];
 }
 
 async function loadDashboard() {
