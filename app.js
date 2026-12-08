@@ -123,8 +123,10 @@ function renderEquityTab() {
   const opt3 = eq.option3 || {};
 
   // Regime strip
+  const mktTimeShort = eq.market_time_ist ? eq.market_time_ist.replace(/^\d{2}-[A-Za-z]{3}-\d{4}\s+/, "") : "";
   document.getElementById("regimeStrip").innerHTML = `
-    <div class="chip"><span class="muted">As Of:</span> <strong class="mono">${esc(fmtDate(reg.as_of_date))}</strong></div>
+    <div class="chip"><span class="muted">As Of:</span> <strong class="mono">${esc(fmtDate(reg.as_of_date))}${mktTimeShort ? ` @ ${esc(mktTimeShort)}` : ""}</strong></div>
+    ${eq.fetched_at_ist ? `<div class="chip"><span class="muted">Fetched:</span> <strong class="mono">${esc(eq.fetched_at_ist)}</strong></div>` : ""}
     <div class="chip">
       <span>NIFTY ${esc((reg.nifty_close || 0).toLocaleString("en-IN"))}</span>
       <span class="badge ${reg.nifty_above_50dma ? "badge-green" : "badge-red"}">${reg.nifty_above_50dma ? "> 50-DMA" : "< 50-DMA"}</span>
@@ -164,8 +166,10 @@ function renderEquityTab() {
     </div>
   `;
 
+  const latestPriceStamp = eq.market_time_ist || fmtDate(reg.as_of_date);
+  const fetchedStamp = eq.fetched_at_ist || eq.generated_at_ist || "";
   document.getElementById("opt2Meta").textContent =
-    `Initiated ${fmtDate(opt2.rec_date)} @ 3:00 PM IST · Latest close ${fmtDate(reg.as_of_date)}`;
+    `Initiated ${fmtDate(opt2.rec_date)} @ 3:00 PM IST · Latest price: ${latestPriceStamp}${fetchedStamp ? ` · Fetched: ${fetchedStamp}` : ""}`;
 
   const q = state.search.trim().toUpperCase();
   const picks = (opt2.picks || []).filter((p) => !q || p.symbol.toUpperCase().includes(q));
@@ -186,7 +190,7 @@ function renderEquityTab() {
                 <span class="badge badge-blue">${fmtPct(p.score_pct)}</span>
               </div>
               <div class="pick-prices num">
-                Rec ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}
+                Rec ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}${p.price_time_ist ? ` <span style="opacity:0.75;">(${esc(p.price_time_ist)} IST)</span>` : ""}
               </div>
             </div>
             <div class="pick-mtm-col num">
@@ -215,7 +219,7 @@ function renderEquityTab() {
       <td class="mono muted">${p.rank}</td>
       <td><strong>${esc(p.symbol)}</strong></td>
       <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))})</span></td>
-      <td class="num">₹${esc(p.close)}</td>
+      <td class="num">₹${esc(p.close)}${p.price_time_ist ? ` <span class="muted" style="font-size:0.71rem;">(${esc(p.price_time_ist)})</span>` : ""}</td>
       <td class="num ${signCls(p.mtm_rs)}"><strong>${fmtRs(p.mtm_rs, true)}</strong> <span style="font-size:0.74rem;">(${fmtPct(p.mtm_pct)})</span></td>
       <td class="num pos">${fmtPct(p.score_pct)}</td>
       <td class="num muted">${fmtPct(p.r20_pct)} / ${fmtPct(p.r60_pct)} / ${fmtPct(p.r120_pct)}</td>
