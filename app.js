@@ -426,20 +426,34 @@ function renderDdcFlyTab() {
             </div>
 
             <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Side</th><th>Strike</th><th>Type</th><th class="num">Qty</th><th class="num">Entry ₹</th></tr></thead>
-                <tbody>
-                  ${(s.legs || []).map((l) => `
-                    <tr>
-                      <td><span class="badge ${l.side === "BUY" ? "badge-green" : "badge-red"}">${esc(l.side)}</span></td>
-                      <td class="mono"><strong>${esc(l.strike)}</strong></td>
-                      <td>${esc(l.type)}</td>
-                      <td class="num">${esc(l.qty)}</td>
-                      <td class="num">₹${esc(l.entry)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
+              ${(() => {
+                const hasLiveLtp = (s.legs || []).some((l) => l.ltp !== null && l.ltp !== undefined);
+                return `
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Side</th><th>Strike</th><th>Type</th><th class="num">Qty</th><th class="num">Entry ₹</th>
+                        ${hasLiveLtp ? '<th class="num">LTP ₹</th><th class="num">Leg MTM ₹</th>' : ""}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${(s.legs || []).map((l) => `
+                        <tr>
+                          <td><span class="badge ${l.side === "BUY" ? "badge-green" : "badge-red"}">${esc(l.side)}</span></td>
+                          <td class="mono"><strong>${esc(l.strike)}</strong></td>
+                          <td>${esc(l.type)}</td>
+                          <td class="num">${esc(l.qty)}</td>
+                          <td class="num">₹${esc(l.entry)}</td>
+                          ${hasLiveLtp ? `
+                            <td class="num">${l.ltp !== null && l.ltp !== undefined ? `₹${esc(l.ltp)}` : "—"}</td>
+                            <td class="num ${signCls(l.mtm)}"><strong>${l.mtm !== null && l.mtm !== undefined ? fmtRsExact(l.mtm, true) : "—"}</strong></td>
+                          ` : ""}
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                `;
+              })()}
             </div>
 
             ${renderRollDetailsHtml(s)}
@@ -493,14 +507,35 @@ function renderDdcFlyTab() {
     : `<div class="muted" style="font-size:0.82rem;padding:8px 0;">No ${esc(state.ddcFilter)} DDC-Fly sessions recorded from 07-Dec-2026 onward yet.</div>`;
 }
 
+const RAW_SNAPSHOT_URL = "https://raw.githubusercontent.com/jvijayarun/nse-mobile-dashboard/main/data/dashboard.json";
+
+async function fetchUncachedSnapshot() {
+  const bust = `t=${Date.now()}`;
+  const urls = [`${RAW_SNAPSHOT_URL}?${bust}`, `data/dashboard.json?${bust}`];
+  let lastErr = null;
+  for (const url of urls) {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) {
+        lastErr = new Error(`HTTP ${resp.status}`);
+        continue;
+      }
+      return await resp.json();
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Unable to fetch snapshot");
+}
+
 async function loadDashboard() {
   const btn = document.getElementById("refreshBtn");
   btn.textContent = "Syncing...";
   try {
-    const resp = await fetch(`data/dashboard.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    state.data = await resp.json();
-    document.getElementById("lastUpdatedText").textContent = `Updated: ${state.data.generated_at_ist || "Just now"}`;
+    state.data = await fetchUncachedSnapshot();
+    const ddcLatest = ((state.data.ddc_fly || {}).latest_overall || {});
+    const feedStamp = ddcLatest.updated_at_ist || state.data.generated_at_ist || "Just now";
+    document.getElementById("lastUpdatedText").textContent = `Updated: ${feedStamp}`;
     renderEquityTab();
     renderDdcFlyTab();
   } catch (err) {
@@ -556,4 +591,10 @@ document.querySelectorAll("#ddcFilterGroup .pill").forEach((btn) => {
 });
 
 document.getElementById("refreshBtn").addEventListener("click", loadDashboard);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadDashboard();
+});
+setInterval(() => {
+  if (!document.hidden) loadDashboard();
+}, 60000);
 loadDashboard();
