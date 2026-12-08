@@ -533,9 +533,15 @@ async function loadDashboard() {
   btn.textContent = "Syncing...";
   try {
     state.data = await fetchUncachedSnapshot();
-    const ddcLatest = ((state.data.ddc_fly || {}).latest_overall || {});
-    const feedStamp = ddcLatest.updated_at_ist || state.data.generated_at_ist || "Just now";
-    document.getElementById("lastUpdatedText").textContent = `Updated: ${feedStamp}`;
+    const syncStamp = state.data.generated_at_ist || (state.data.equity || {}).generated_at_ist || "Just now";
+    const checkedIst = new Date().toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    });
+    document.getElementById("lastUpdatedText").textContent = `Synced: ${syncStamp} · Checked ${checkedIst} IST`;
     renderEquityTab();
     renderDdcFlyTab();
   } catch (err) {
