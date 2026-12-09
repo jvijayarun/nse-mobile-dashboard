@@ -547,9 +547,14 @@ function renderIndexTicker() {
     const pct = Number(idx.change_pct || 0);
     const cls = chg > 0 ? "pos" : (chg < 0 ? "neg" : "muted");
     const arrow = chg > 0 ? "▲" : (chg < 0 ? "▼" : "•");
-    const ptsStr = `${chg >= 0 ? "+" : "-"}${Math.abs(chg).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const prefix = idx.prefix || "";
+    const unit = idx.unit || "";
+    const isBullion = Boolean(unit);
+    const chgDigits = isBullion && Number.isInteger(chg) ? 0 : 2;
+    const pxDigits = isBullion && Number.isInteger(Number(idx.price || 0)) ? 0 : 2;
+    const ptsStr = `${chg >= 0 ? "+" : "-"}${prefix}${Math.abs(chg).toLocaleString("en-IN", { minimumFractionDigits: chgDigits, maximumFractionDigits: chgDigits })}`;
     const pctStr = `${pct >= 0 ? "+" : "-"}${Math.abs(pct).toFixed(2)}%`;
-    const priceStr = Number(idx.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const priceStr = `${prefix}${Number(idx.price || 0).toLocaleString("en-IN", { minimumFractionDigits: pxDigits, maximumFractionDigits: pxDigits })}${unit}`;
     return `
       <span class="ticker-item num">
         <span class="ticker-name">${esc(idx.name)}</span>
