@@ -534,6 +534,35 @@ async function fetchUncachedSnapshot() {
   return candidates[0];
 }
 
+function renderIndexTicker() {
+  const track = document.getElementById("indexTickerTrack");
+  if (!track) return;
+  const indices = state.data.indices || [];
+  if (!indices.length) {
+    track.innerHTML = `<span class="ticker-item muted" style="padding:0 14px;">Market indices unavailable</span>`;
+    return;
+  }
+  const renderOnce = () => indices.map((idx, i) => {
+    const chg = Number(idx.change || 0);
+    const pct = Number(idx.change_pct || 0);
+    const cls = chg > 0 ? "pos" : (chg < 0 ? "neg" : "muted");
+    const arrow = chg > 0 ? "▲" : (chg < 0 ? "▼" : "•");
+    const ptsStr = `${chg >= 0 ? "+" : "-"}${Math.abs(chg).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const pctStr = `${pct >= 0 ? "+" : "-"}${Math.abs(pct).toFixed(2)}%`;
+    const priceStr = Number(idx.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `
+      <span class="ticker-item num">
+        <span class="ticker-name">${esc(idx.name)}</span>
+        <span class="ticker-price">${esc(priceStr)}</span>
+        <span class="ticker-delta ${cls}">${arrow} (${esc(ptsStr)} / ${esc(pctStr)})</span>
+      </span>
+      ${i < indices.length - 1 ? '<span class="ticker-sep">|</span>' : '<span class="ticker-sep">&bull;</span>'}
+    `;
+  }).join("");
+  const html = renderOnce();
+  track.innerHTML = `<div class="ticker-group">${html}</div><div class="ticker-group" aria-hidden="true">${html}</div>`;
+}
+
 async function loadDashboard() {
   const btn = document.getElementById("refreshBtn");
   btn.textContent = "Syncing...";
@@ -548,6 +577,7 @@ async function loadDashboard() {
       hour12: true,
     });
     document.getElementById("lastUpdatedText").textContent = `Synced: ${syncStamp} · Checked ${checkedIst} IST`;
+    renderIndexTicker();
     renderEquityTab();
     renderDdcFlyTab();
   } catch (err) {

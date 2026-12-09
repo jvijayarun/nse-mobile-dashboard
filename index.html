@@ -6,10 +6,15 @@
   <meta name="theme-color" content="#0a0f1c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>NSE Mobile Desk · Cash-Equity & DDC-Fly</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="app-header">
+    <div class="index-ticker-wrap" aria-label="Live market indices">
+      <div class="index-ticker-track" id="indexTickerTrack">
+        <span class="ticker-item muted">Loading NIFTY 50 · BANK NIFTY · SENSEX...</span>
+      </div>
+    </div>
     <div class="header-top">
       <div class="brand">
         <span class="brand-dot"></span>
@@ -147,6 +152,6 @@
     <span>Synced via GitHub Actions &bull; Static mobile mirror &bull; Zero secrets stored</span>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

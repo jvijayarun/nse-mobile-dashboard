@@ -39,7 +39,67 @@ body {
 .warn { color: var(--amber); }
 .muted { color: var(--muted); }
 
-/* Header */
+/* Header & Live Index Ticker */
+.index-ticker-wrap {
+  width: calc(100% + 28px);
+  overflow: hidden;
+  background: #050912;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0;
+  margin: -12px -14px 10px;
+}
+
+.index-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: tickerScroll 24s linear infinite;
+}
+
+.index-ticker-wrap:hover .index-ticker-track,
+.index-ticker-wrap:active .index-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.ticker-name {
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+
+.ticker-price {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ticker-delta {
+  font-weight: 600;
+}
+
+.ticker-sep {
+  color: var(--border);
+}
+
 .app-header {
   position: sticky;
   top: 0;
