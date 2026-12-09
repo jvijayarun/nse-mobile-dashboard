@@ -218,7 +218,8 @@ function renderEquityTab() {
     <tr>
       <td class="mono muted">${p.rank}</td>
       <td><strong>${esc(p.symbol)}</strong></td>
-      <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))})</span></td>
+      <td class="num">₹${esc(p.fri_close ?? p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))})</span></td>
+      <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(3 PM)</span></td>
       <td class="num">₹${esc(p.close)}${p.price_time_ist ? ` <span class="muted" style="font-size:0.71rem;">(${esc(p.price_time_ist)})</span>` : ""}</td>
       <td class="num ${signCls(p.mtm_rs)}"><strong>${fmtRs(p.mtm_rs, true)}</strong> <span style="font-size:0.74rem;">(${fmtPct(p.mtm_pct)})</span></td>
       <td class="num pos">${fmtPct(p.score_pct)}</td>
@@ -229,10 +230,60 @@ function renderEquityTab() {
   document.getElementById("opt2TableFoot").innerHTML = `
     <tr>
       <td colspan="2">Total Portfolio P&amp;L (${fmtRs(opt2.total_alloc_rs)})</td>
-      <td class="num" colspan="2">Entry: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM</td>
+      <td class="num" colspan="3">Initiated: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM</td>
       <td class="num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</td>
       <td colspan="2"></td>
     </tr>
+  `;
+
+  // ₹50,000 Buffer Mid-Week Momentum Alerts
+  const buf = eq.buffer_alerts || { buffer_capital_rs: 50000, slot_rs: 10000, new_entries: [], exit_watches: [] };
+  const bufBuys = buf.new_entries || [];
+  const bufSells = buf.exit_watches || [];
+  document.getElementById("bufferMeta").textContent =
+    `${fmtRs(buf.buffer_capital_rs)} buffer (${fmtRs(buf.slot_rs)}/slot) · vs ${fmtDate(buf.baseline_date || opt2.rec_date)} Friday baseline · 3 PM alerts`;
+
+  const bufBuyHtml = bufBuys.length
+    ? bufBuys.map((b) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #233048;font-size:0.79rem;gap:8px;">
+          <div>
+            <span class="badge badge-green">BUY</span> <strong>${esc(b.symbol)}</strong>
+            <div class="muted" style="font-size:0.72rem;">Rank ${b.fri_rank ? `#${b.fri_rank}` : "Out"} &rarr; <strong>#${b.live_rank}</strong> · Score ${fmtPct(b.score_pct)}</div>
+          </div>
+          <div class="num" style="text-align:right;">
+            <strong>₹${esc(b.close)}</strong>
+            <div class="muted" style="font-size:0.72rem;">${esc(b.qty)} qty (${fmtRs(b.alloc_rs)})</div>
+          </div>
+        </div>
+      `).join("")
+    : `<div class="muted" style="font-size:0.8rem;">No new mid-week Top-15 breakouts today.</div>`;
+
+  const bufSellHtml = bufSells.length
+    ? bufSells.map((s) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #233048;font-size:0.79rem;gap:8px;">
+          <div>
+            <span class="badge badge-red">SELL / WATCH</span> <strong>${esc(s.symbol)}</strong>
+            <div class="muted" style="font-size:0.72rem;">Rank #${s.fri_rank} &rarr; ${s.live_rank ? `#${s.live_rank}` : "Out"} · Init ₹${esc(s.initiated_price)}</div>
+          </div>
+          <div class="num" style="text-align:right;">
+            <strong>₹${esc(s.close)}</strong>
+            <div class="${signCls(s.mtm_pct)}" style="font-size:0.72rem;">${fmtRs(s.mtm_rs, true)} (${fmtPct(s.mtm_pct)})</div>
+          </div>
+        </div>
+      `).join("")
+    : `<div class="muted" style="font-size:0.8rem;">All Friday Top-15 holdings still remain inside Top-15.</div>`;
+
+  document.getElementById("bufferContent").innerHTML = `
+    <div class="opt3-grid">
+      <div class="mini-card">
+        <h3>Mid-Week BUY (Deploy Buffer) <span class="badge badge-green">${bufBuys.length} Signal${bufBuys.length === 1 ? "" : "s"}</span></h3>
+        ${bufBuyHtml}
+      </div>
+      <div class="mini-card">
+        <h3>Faded Out of Top-15 (Sell / Rotate) <span class="badge badge-red">${bufSells.length} Watch</span></h3>
+        ${bufSellHtml}
+      </div>
+    </div>
   `;
 
   // Option 3 summary

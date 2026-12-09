@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a0f1c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>NSE Mobile Desk · Cash-Equity & DDC-Fly</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="app-header">
@@ -58,11 +58,12 @@
 
         <div class="table-wrap desktop-only">
           <table class="data-table">
-            <thead>
+              <thead>
               <tr>
                 <th>#</th>
                 <th>Symbol</th>
-                <th class="num">Rec @ Fri 3 PM</th>
+                <th class="num">Rec Price (Fri)</th>
+                <th class="num">Initiated (Fri 3 PM)</th>
                 <th class="num">Latest Close</th>
                 <th class="num">MTM ₹ / %</th>
                 <th class="num">Score</th>
@@ -73,6 +74,16 @@
             <tfoot id="opt2TableFoot"></tfoot>
           </table>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>&#9889; ₹50,000 Buffer &middot; Mid-Week Momentum (3 PM)</h2>
+            <p class="card-meta" id="bufferMeta">New Top-15 breakouts &amp; faded holdings vs Friday baseline</p>
+          </div>
+        </div>
+        <div id="bufferContent"></div>
       </div>
 
       <div class="card">
@@ -152,6 +163,6 @@
     <span>Synced via GitHub Actions &bull; Static mobile mirror &bull; Zero secrets stored</span>
   </footer>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
