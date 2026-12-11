@@ -1,29 +1,29 @@
 {
-  "generated_at_ist": "2026-12-11 15:07:43 IST",
+  "generated_at_ist": "2026-12-11 15:14:40 IST",
   "indices": [
     {
       "name": "NIFTY 50",
-      "price": 25914.05,
+      "price": 25911.05,
       "prev_close": 25719.45,
-      "change": 194.6,
-      "change_pct": 0.76,
-      "time_ist": "11-Dec 03:07 PM"
+      "change": 191.6,
+      "change_pct": 0.74,
+      "time_ist": "11-Dec 03:14 PM"
     },
     {
       "name": "BANK NIFTY",
-      "price": 64459.2,
+      "price": 64478.1,
       "prev_close": 63869.55,
-      "change": 589.65,
-      "change_pct": 0.92,
-      "time_ist": "11-Dec 03:07 PM"
+      "change": 608.55,
+      "change_pct": 0.95,
+      "time_ist": "11-Dec 03:14 PM"
     },
     {
       "name": "SENSEX",
-      "price": 84641.46,
+      "price": 84595.97,
       "prev_close": 83839.77,
-      "change": 801.69,
-      "change_pct": 0.96,
-      "time_ist": "11-Dec 02:52 PM"
+      "change": 756.2,
+      "change_pct": 0.9,
+      "time_ist": "11-Dec 02:59 PM"
     },
     {
       "name": "GOLD 24K (CHN/g)",
@@ -58,18 +58,18 @@
   ],
   "equity": {
     "as_of_date": "2026-12-11",
-    "market_time_ist": "11-Dec-2026 03:07 PM IST",
-    "fetched_at_ist": "11-Dec-2026 03:07:46 PM IST",
-    "generated_at_ist": "2026-12-11 15:07:46 IST",
+    "market_time_ist": "11-Dec-2026 03:14 PM IST",
+    "fetched_at_ist": "11-Dec-2026 03:14:50 PM IST",
+    "generated_at_ist": "2026-12-11 15:14:50 IST",
     "loaded_symbols": 148,
     "regime": {
       "as_of_date": "2026-12-11",
-      "nifty_close": 25914.25,
-      "nifty_sma50": 24187.92,
-      "nifty_sma200": 24008.12,
+      "nifty_close": 25912.05,
+      "nifty_sma50": 24187.88,
+      "nifty_sma200": 24008.11,
       "nifty_above_50dma": true,
       "nifty_above_200dma": true,
-      "gold_close": 104.19,
+      "gold_close": 104.33,
       "gold_sma100": 118.46,
       "gold_above_100dma": false
     },
@@ -79,7 +79,7 @@
       "next_rebalance_date": "2026-12-18",
       "allocation_pct_each": 6.67,
       "total_alloc_rs": 100005.0,
-      "total_mtm_rs": 110.0,
+      "total_mtm_rs": 111.0,
       "total_mtm_pct": 0.11,
       "picks": [
         {
@@ -87,255 +87,255 @@
           "symbol": "CUPID",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 465.4,
+          "fri_close": 466.95,
           "rec_price": 463.5,
-          "close": 465.4,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 466.95,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 27.0,
-          "mtm_pct": 0.41,
-          "score_pct": 69.88,
-          "r20_pct": 20.95,
-          "r60_pct": 66.21,
-          "r120_pct": 175.08
+          "mtm_rs": 50.0,
+          "mtm_pct": 0.74,
+          "score_pct": 70.44,
+          "r20_pct": 21.35,
+          "r60_pct": 66.77,
+          "r120_pct": 175.99
         },
         {
           "rank": 2,
           "symbol": "RATNAVEER",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 475.95,
+          "fri_close": 475.0,
           "rec_price": 475.9,
-          "close": 475.95,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 475.0,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 1.0,
-          "mtm_pct": 0.01,
-          "score_pct": 67.96,
-          "r20_pct": 27.63,
-          "r60_pct": 65.09,
-          "r120_pct": 154.34
+          "mtm_rs": -13.0,
+          "mtm_pct": -0.19,
+          "score_pct": 67.62,
+          "r20_pct": 27.38,
+          "r60_pct": 64.76,
+          "r120_pct": 153.83
         },
         {
           "rank": 3,
           "symbol": "LAURUSLABS",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 2719.8,
+          "fri_close": 2721.8,
           "rec_price": 2720.7,
-          "close": 2719.8,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 2721.8,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -2.0,
-          "mtm_pct": -0.03,
-          "score_pct": 40.32,
-          "r20_pct": 13.33,
-          "r60_pct": 38.13,
-          "r120_pct": 98.7
+          "mtm_rs": 3.0,
+          "mtm_pct": 0.04,
+          "score_pct": 40.43,
+          "r20_pct": 13.41,
+          "r60_pct": 38.23,
+          "r120_pct": 98.85
         },
         {
           "rank": 4,
           "symbol": "DIVISLAB",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 12665.0,
+          "fri_close": 12674.0,
           "rec_price": 12673.0,
-          "close": 12665.0,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 12674.0,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -4.0,
-          "mtm_pct": -0.06,
-          "score_pct": 35.89,
-          "r20_pct": 10.27,
-          "r60_pct": 35.86,
-          "r120_pct": 87.16
+          "mtm_rs": 1.0,
+          "mtm_pct": 0.01,
+          "score_pct": 35.98,
+          "r20_pct": 10.35,
+          "r60_pct": 35.96,
+          "r120_pct": 87.29
         },
         {
           "rank": 5,
-          "symbol": "TFCILTD",
-          "rec_date": "2026-12-11",
-          "rec_time": "15:00 IST",
-          "fri_close": 167.76,
-          "rec_price": 165.7,
-          "close": 167.76,
-          "price_time_ist": "11-Dec 03:07 PM",
-          "alloc_rs": 6667.0,
-          "mtm_rs": 83.0,
-          "mtm_pct": 1.24,
-          "score_pct": 32.76,
-          "r20_pct": 0.74,
-          "r60_pct": 18.57,
-          "r120_pct": 125.18
-        },
-        {
-          "rank": 6,
           "symbol": "ATHERENERG",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 2018.0,
+          "fri_close": 2022.2,
           "rec_price": 2018.3,
-          "close": 2018.0,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 2022.2,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -1.0,
-          "mtm_pct": -0.01,
-          "score_pct": 32.37,
-          "r20_pct": 4.94,
-          "r60_pct": 21.86,
-          "r120_pct": 108.25
+          "mtm_rs": 13.0,
+          "mtm_pct": 0.19,
+          "score_pct": 32.64,
+          "r20_pct": 5.16,
+          "r60_pct": 22.11,
+          "r120_pct": 108.68
+        },
+        {
+          "rank": 6,
+          "symbol": "TFCILTD",
+          "rec_date": "2026-12-11",
+          "rec_time": "15:00 IST",
+          "fri_close": 166.0,
+          "rec_price": 165.7,
+          "close": 166.0,
+          "price_time_ist": "11-Dec 03:14 PM",
+          "alloc_rs": 6667.0,
+          "mtm_rs": 12.0,
+          "mtm_pct": 0.18,
+          "score_pct": 31.37,
+          "r20_pct": -0.31,
+          "r60_pct": 17.32,
+          "r120_pct": 122.82
         },
         {
           "rank": 7,
           "symbol": "ETERNAL",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 406.7,
+          "fri_close": 406.6,
           "rec_price": 406.5,
-          "close": 406.7,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 406.6,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 3.0,
-          "mtm_pct": 0.05,
-          "score_pct": 26.4,
-          "r20_pct": 11.62,
-          "r60_pct": 25.72,
-          "r120_pct": 57.3
+          "mtm_rs": 2.0,
+          "mtm_pct": 0.02,
+          "score_pct": 26.37,
+          "r20_pct": 11.6,
+          "r60_pct": 25.69,
+          "r120_pct": 57.26
         },
         {
           "rank": 8,
           "symbol": "SONACOMS",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 980.2,
+          "fri_close": 983.1,
           "rec_price": 981.05,
-          "close": 980.2,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 983.1,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -6.0,
-          "mtm_pct": -0.09,
-          "score_pct": 24.5,
-          "r20_pct": 5.85,
-          "r60_pct": 24.39,
-          "r120_pct": 62.0
+          "mtm_rs": 14.0,
+          "mtm_pct": 0.21,
+          "score_pct": 24.87,
+          "r20_pct": 6.17,
+          "r60_pct": 24.76,
+          "r120_pct": 62.48
         },
         {
           "rank": 9,
           "symbol": "MCX",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 4093.7,
+          "fri_close": 4094.7,
           "rec_price": 4092.6,
-          "close": 4093.7,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 4094.7,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 2.0,
-          "mtm_pct": 0.03,
-          "score_pct": 24.22,
-          "r20_pct": 12.94,
-          "r60_pct": 24.96,
-          "r120_pct": 45.31
+          "mtm_rs": 3.0,
+          "mtm_pct": 0.05,
+          "score_pct": 24.25,
+          "r20_pct": 12.97,
+          "r60_pct": 24.99,
+          "r120_pct": 45.35
         },
         {
           "rank": 10,
           "symbol": "COFORGE",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 2265.0,
+          "fri_close": 2264.4,
           "rec_price": 2261.3,
-          "close": 2265.0,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 2264.4,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 11.0,
-          "mtm_pct": 0.16,
-          "score_pct": 24.15,
-          "r20_pct": 11.36,
-          "r60_pct": 22.66,
-          "r120_pct": 52.73
+          "mtm_rs": 9.0,
+          "mtm_pct": 0.14,
+          "score_pct": 24.12,
+          "r20_pct": 11.33,
+          "r60_pct": 22.63,
+          "r120_pct": 52.69
         },
         {
           "rank": 11,
           "symbol": "MEESHO",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 265.7,
+          "fri_close": 265.75,
           "rec_price": 264.65,
-          "close": 265.7,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 265.75,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 26.0,
-          "mtm_pct": 0.4,
-          "score_pct": 21.91,
-          "r20_pct": 4.56,
-          "r60_pct": 22.4,
-          "r120_pct": 55.63
+          "mtm_rs": 28.0,
+          "mtm_pct": 0.42,
+          "score_pct": 21.93,
+          "r20_pct": 4.58,
+          "r60_pct": 22.42,
+          "r120_pct": 55.66
         },
         {
           "rank": 12,
           "symbol": "HCLTECH",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 1532.5,
+          "fri_close": 1532.3,
           "rec_price": 1535.5,
-          "close": 1532.5,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 1532.3,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -13.0,
-          "mtm_pct": -0.2,
-          "score_pct": 21.6,
-          "r20_pct": 10.99,
-          "r60_pct": 27.06,
-          "r120_pct": 31.91
+          "mtm_rs": -14.0,
+          "mtm_pct": -0.21,
+          "score_pct": 21.59,
+          "r20_pct": 10.97,
+          "r60_pct": 27.05,
+          "r120_pct": 31.89
         },
         {
           "rank": 13,
           "symbol": "PNB",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 150.28,
+          "fri_close": 150.35,
           "rec_price": 150.46,
-          "close": 150.28,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 150.35,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -8.0,
-          "mtm_pct": -0.12,
-          "score_pct": 21.31,
-          "r20_pct": 5.99,
-          "r60_pct": 28.72,
-          "r120_pct": 37.14
+          "mtm_rs": -5.0,
+          "mtm_pct": -0.07,
+          "score_pct": 21.37,
+          "r20_pct": 6.04,
+          "r60_pct": 28.78,
+          "r120_pct": 37.21
         },
         {
           "rank": 14,
           "symbol": "KALYANKJIL",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 687.4,
+          "fri_close": 689.1,
           "rec_price": 687.5,
-          "close": 687.4,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 689.1,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -1.0,
-          "mtm_pct": -0.01,
-          "score_pct": 20.32,
-          "r20_pct": -3.31,
-          "r60_pct": 14.35,
-          "r120_pct": 79.5
+          "mtm_rs": 16.0,
+          "mtm_pct": 0.23,
+          "score_pct": 20.61,
+          "r20_pct": -3.07,
+          "r60_pct": 14.63,
+          "r120_pct": 79.95
         },
         {
           "rank": 15,
           "symbol": "INDHOTEL",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 920.85,
+          "fri_close": 920.75,
           "rec_price": 921.9,
-          "close": 920.85,
-          "price_time_ist": "11-Dec 03:07 PM",
+          "close": 920.75,
+          "price_time_ist": "11-Dec 03:14 PM",
           "alloc_rs": 6667.0,
           "mtm_rs": -8.0,
-          "mtm_pct": -0.11,
-          "score_pct": 18.95,
-          "r20_pct": 4.4,
-          "r60_pct": 28.16,
-          "r120_pct": 29.62
+          "mtm_pct": -0.12,
+          "score_pct": 18.94,
+          "r20_pct": 4.39,
+          "r60_pct": 28.15,
+          "r120_pct": 29.6
         }
       ]
     },
@@ -355,53 +355,53 @@
         "picks": [
           {
             "symbol": "CUPID",
-            "close": 465.4,
-            "r60_pct": 66.21
+            "close": 466.95,
+            "r60_pct": 66.77
           },
           {
             "symbol": "RATNAVEER",
-            "close": 475.95,
-            "r60_pct": 65.09
+            "close": 475.0,
+            "r60_pct": 64.76
           },
           {
             "symbol": "INDOMIM",
-            "close": 1439.0,
-            "r60_pct": 41.33
+            "close": 1439.2,
+            "r60_pct": 41.35
           },
           {
             "symbol": "LAURUSLABS",
-            "close": 2719.8,
-            "r60_pct": 38.13
+            "close": 2721.8,
+            "r60_pct": 38.23
           },
           {
             "symbol": "DIVISLAB",
-            "close": 12665.0,
-            "r60_pct": 35.86
+            "close": 12674.0,
+            "r60_pct": 35.96
           },
           {
             "symbol": "PNB",
-            "close": 150.28,
-            "r60_pct": 28.72
+            "close": 150.35,
+            "r60_pct": 28.78
           },
           {
             "symbol": "INDHOTEL",
-            "close": 920.85,
-            "r60_pct": 28.16
+            "close": 920.75,
+            "r60_pct": 28.15
           },
           {
             "symbol": "HCLTECH",
-            "close": 1532.5,
-            "r60_pct": 27.06
+            "close": 1532.3,
+            "r60_pct": 27.05
           },
           {
             "symbol": "ETERNAL",
-            "close": 406.7,
-            "r60_pct": 25.72
+            "close": 406.6,
+            "r60_pct": 25.69
           },
           {
             "symbol": "MCX",
-            "close": 4093.7,
-            "r60_pct": 24.96
+            "close": 4094.7,
+            "r60_pct": 24.99
           }
         ]
       },
@@ -411,51 +411,51 @@
         "candidates": [
           {
             "symbol": "PCJEWELLER",
-            "close": 13.89,
+            "close": 13.86,
             "sma200": 11.07,
-            "ret_2d_pct": -10.33
+            "ret_2d_pct": -10.52
           },
           {
             "symbol": "WELCORP",
-            "close": 2204.6,
-            "sma200": 1736.67,
-            "ret_2d_pct": -7.15
+            "close": 2206.9,
+            "sma200": 1736.68,
+            "ret_2d_pct": -7.05
           },
           {
             "symbol": "APARINDS",
-            "close": 14767.0,
-            "sma200": 14215.52,
-            "ret_2d_pct": -6.64
-          },
-          {
-            "symbol": "DRREDDY",
-            "close": 1371.0,
-            "sma200": 1268.45,
-            "ret_2d_pct": -5.06
+            "close": 14786.0,
+            "sma200": 14215.61,
+            "ret_2d_pct": -6.52
           },
           {
             "symbol": "TFCILTD",
-            "close": 167.76,
-            "sma200": 107.9,
-            "ret_2d_pct": -5.04
+            "close": 166.0,
+            "sma200": 107.89,
+            "ret_2d_pct": -6.04
+          },
+          {
+            "symbol": "DRREDDY",
+            "close": 1369.3,
+            "sma200": 1268.44,
+            "ret_2d_pct": -5.17
           },
           {
             "symbol": "HCLTECH",
-            "close": 1532.5,
+            "close": 1532.3,
             "sma200": 1296.05,
-            "ret_2d_pct": -4.49
+            "ret_2d_pct": -4.51
           },
           {
             "symbol": "TDPOWERSYS",
-            "close": 653.2,
+            "close": 653.05,
             "sma200": 615.08,
-            "ret_2d_pct": -4.33
+            "ret_2d_pct": -4.35
           },
           {
             "symbol": "JSWSTEEL",
-            "close": 1302.9,
+            "close": 1301.9,
             "sma200": 1261.9,
-            "ret_2d_pct": -4.1
+            "ret_2d_pct": -4.17
           }
         ]
       }
@@ -463,11 +463,11 @@
     "backtests": {
       "10m": {
         "kpis": {
-          "total_return_pct": -2.78,
-          "nifty_return_pct": 0.86,
-          "final_capital_rs": 97218.0,
-          "net_profit_rs": -2782.0,
-          "cagr_pct": -3.29,
+          "total_return_pct": -2.75,
+          "nifty_return_pct": 0.85,
+          "final_capital_rs": 97255.0,
+          "net_profit_rs": -2745.0,
+          "cagr_pct": -3.25,
           "max_dd_pct": -15.25,
           "win_weeks_pct": 59.1,
           "profitable_months": 6,
@@ -736,17 +736,17 @@
           },
           {
             "date": "2026-12-11",
-            "strategy": 97218.0,
-            "nifty": 100858.0,
-            "dd_pct": -6.94
+            "strategy": 97255.0,
+            "nifty": 100850.0,
+            "dd_pct": -6.91
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 4.56,
-            "nifty_pct": 1.2,
-            "alpha_pct": 3.36,
+            "ret_pct": 4.59,
+            "nifty_pct": 1.19,
+            "alpha_pct": 3.4,
             "weeks": 2,
             "main_regime": "STOCKS"
           },
@@ -842,8 +842,8 @@
               "DIVISLAB",
               "TFCILTD"
             ],
-            "ret_pct": -0.54,
-            "equity_rs": 97218.0
+            "ret_pct": -0.5,
+            "equity_rs": 97255.0
           },
           {
             "entry_date": "2026-11-27",
@@ -1124,11 +1124,11 @@
       },
       "3y": {
         "kpis": {
-          "total_return_pct": 68.55,
-          "nifty_return_pct": 10.27,
-          "final_capital_rs": 168551.0,
-          "net_profit_rs": 68551.0,
-          "cagr_pct": 23.51,
+          "total_return_pct": 68.61,
+          "nifty_return_pct": 10.26,
+          "final_capital_rs": 168615.0,
+          "net_profit_rs": 68615.0,
+          "cagr_pct": 23.53,
           "max_dd_pct": -15.79,
           "win_weeks_pct": 61.2,
           "profitable_months": 20,
@@ -1907,17 +1907,17 @@
           },
           {
             "date": "2026-12-11",
-            "strategy": 168551.0,
-            "nifty": 110268.0,
-            "dd_pct": -7.53
+            "strategy": 168615.0,
+            "nifty": 110259.0,
+            "dd_pct": -7.5
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 4.56,
-            "nifty_pct": 1.2,
-            "alpha_pct": 3.36,
+            "ret_pct": 4.59,
+            "nifty_pct": 1.19,
+            "alpha_pct": 3.4,
             "weeks": 2,
             "main_regime": "STOCKS"
           },
@@ -2173,8 +2173,8 @@
               "DIVISLAB",
               "TFCILTD"
             ],
-            "ret_pct": -0.54,
-            "equity_rs": 168551.0
+            "ret_pct": -0.5,
+            "equity_rs": 168615.0
           },
           {
             "entry_date": "2026-11-27",
