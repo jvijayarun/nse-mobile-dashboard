@@ -168,11 +168,16 @@ function renderEquityTab() {
 
   const latestPriceStamp = eq.market_time_ist || fmtDate(reg.as_of_date);
   const fetchedStamp = eq.fetched_at_ist || eq.generated_at_ist || "";
+  const droppedPrev = opt2.dropped_prev_week && (opt2.dropped_prev_week.symbols || []).length
+    ? ` · Exits vs ${fmtDate(opt2.dropped_prev_week.from_date)} (SELL): ${opt2.dropped_prev_week.symbols.join(", ")}`
+    : "";
   document.getElementById("opt2Meta").textContent =
-    `Initiated ${fmtDate(opt2.rec_date)} @ 3:00 PM IST · Latest price: ${latestPriceStamp}${fetchedStamp ? ` · Fetched: ${fetchedStamp}` : ""}`;
+    `Initiated ${fmtDate(opt2.rec_date)} @ 3:00 PM IST · Latest price: ${latestPriceStamp}${fetchedStamp ? ` · Fetched: ${fetchedStamp}` : ""}${droppedPrev}`;
 
   const q = state.search.trim().toUpperCase();
   const picks = (opt2.picks || []).filter((p) => !q || p.symbol.toUpperCase().includes(q));
+  const keepCnt = picks.filter((p) => (p.action || "KEEP") === "KEEP").length;
+  const sellCnt = picks.filter((p) => p.action === "SELL").length;
 
   // Mobile cards list
   const mobEl = document.getElementById("opt2MobileList");
@@ -180,17 +185,22 @@ function renderEquityTab() {
     mobEl.innerHTML = `<div class="muted" style="padding:10px 0;">No matching Option 2 positions.</div>`;
   } else {
     mobEl.innerHTML =
-      picks.map((p) => `
+      picks.map((p) => {
+        const act = p.action || "KEEP";
+        const actCls = act === "SELL" ? "badge-red" : "badge-green";
+        const actReason = p.action_reason ? `<span class="muted" style="font-size:0.7rem;">${esc(p.action_reason)}</span>` : "";
+        return `
         <div class="pick-row-card" onclick="this.classList.toggle('open')">
           <div class="pick-row-top">
             <div>
               <div class="pick-sym-wrap">
                 <span class="pick-rank mono">#${p.rank}</span>
                 <span class="pick-sym">${esc(p.symbol)}</span>
+                <span class="badge ${actCls}">${esc(act)}</span>
                 <span class="badge badge-blue">${fmtPct(p.score_pct)}</span>
               </div>
               <div class="pick-prices num">
-                Rec ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}${p.price_time_ist ? ` <span style="opacity:0.75;">(${esc(p.price_time_ist)} IST)</span>` : ""}
+                Rec ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}${p.price_time_ist ? ` <span style="opacity:0.75;">(${esc(p.price_time_ist)} IST)</span>` : ""}${actReason ? ` · ${actReason}` : ""}
               </div>
             </div>
             <div class="pick-mtm-col num">
@@ -205,16 +215,20 @@ function renderEquityTab() {
             <span>Alloc: ${fmtRs(p.alloc_rs)}</span>
           </div>
         </div>
-      `).join("") +
+      `;
+      }).join("") +
       `
       <div class="mobile-total-bar num">
-        <span>Total Option 2 P&amp;L (${picks.length} stocks)</span>
+        <span>Total Option 2 P&amp;L (${keepCnt} Keep · ${sellCnt} Sell)</span>
         <span class="${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</span>
       </div>`;
   }
 
   // Desktop table
-  document.getElementById("opt2TableBody").innerHTML = picks.map((p) => `
+  document.getElementById("opt2TableBody").innerHTML = picks.map((p) => {
+    const act = p.action || "KEEP";
+    const actCls = act === "SELL" ? "badge-red" : "badge-green";
+    return `
     <tr>
       <td class="mono muted">${p.rank}</td>
       <td><strong>${esc(p.symbol)}</strong></td>
@@ -222,16 +236,22 @@ function renderEquityTab() {
       <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(3 PM)</span></td>
       <td class="num">₹${esc(p.close)}${p.price_time_ist ? ` <span class="muted" style="font-size:0.71rem;">(${esc(p.price_time_ist)})</span>` : ""}</td>
       <td class="num ${signCls(p.mtm_rs)}"><strong>${fmtRs(p.mtm_rs, true)}</strong> <span style="font-size:0.74rem;">(${fmtPct(p.mtm_pct)})</span></td>
+      <td>
+        <span class="badge ${actCls}">${esc(act)}</span>
+        ${p.action_reason ? `<div class="muted" style="font-size:0.69rem;margin-top:2px;">${esc(p.action_reason)}</div>` : ""}
+      </td>
       <td class="num pos">${fmtPct(p.score_pct)}</td>
       <td class="num muted">${fmtPct(p.r20_pct)} / ${fmtPct(p.r60_pct)} / ${fmtPct(p.r120_pct)}</td>
     </tr>
-  `).join("");
+  `;
+  }).join("");
 
   document.getElementById("opt2TableFoot").innerHTML = `
     <tr>
       <td colspan="2">Total Portfolio P&amp;L (${fmtRs(opt2.total_alloc_rs)})</td>
       <td class="num" colspan="3">Initiated: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM</td>
       <td class="num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</td>
+      <td style="font-size:0.74rem;">${keepCnt} Keep · ${sellCnt} Sell</td>
       <td colspan="2"></td>
     </tr>
   `;
