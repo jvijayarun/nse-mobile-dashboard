@@ -338,8 +338,12 @@ function renderBacktestSection() {
   }
 
   const k = bt.kpis || {};
+  const metaEl = document.getElementById("btMeta");
+  if (metaEl && k.start_date && k.end_date) {
+    metaEl.textContent = `${fmtDate(k.start_date)} → ${fmtDate(k.end_date)} · Cumulative backtest (Fri-close, net 0.25% weekly slippage)`;
+  }
   kpiEl.innerHTML = `
-    <div class="kpi-box"><div class="kpi-label">Total Return</div><div class="kpi-val num ${signCls(k.total_return_pct)}">${fmtPct(k.total_return_pct)}</div></div>
+    <div class="kpi-box"><div class="kpi-label">${esc(state.horizon.toUpperCase())} Cumul. Return</div><div class="kpi-val num ${signCls(k.total_return_pct)}">${fmtPct(k.total_return_pct)}</div></div>
     <div class="kpi-box"><div class="kpi-label">CAGR</div><div class="kpi-val num ${signCls(k.cagr_pct)}">${fmtPct(k.cagr_pct)}</div></div>
     <div class="kpi-box"><div class="kpi-label">Max Drawdown</div><div class="kpi-val num neg">${fmtPct(k.max_dd_pct, false)}</div></div>
     <div class="kpi-box"><div class="kpi-label">Win Weeks</div><div class="kpi-val num">${esc(k.win_weeks_pct)}%</div></div>

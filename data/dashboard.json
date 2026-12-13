@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-11 15:56:38 IST",
+  "generated_at_ist": "2026-12-13 17:02:58 IST",
   "indices": [
     {
       "name": "NIFTY 50",
@@ -19,48 +19,48 @@
     },
     {
       "name": "SENSEX",
-      "price": 84623.56,
+      "price": 84605.19,
       "prev_close": 83839.77,
-      "change": 783.79,
-      "change_pct": 0.93,
-      "time_ist": "11-Dec 03:41 PM"
+      "change": 765.42,
+      "change_pct": 0.91,
+      "time_ist": "11-Dec 03:42 PM"
     },
     {
       "name": "GOLD 24K (CHN/g)",
-      "price": 12851.0,
-      "prev_close": 13118.0,
-      "change": -267.0,
-      "change_pct": -2.04,
-      "prefix": "\u20b9",
-      "unit": "/g",
-      "time_ist": "2026-12-11"
-    },
-    {
-      "name": "GOLD 22K (CHN/g)",
-      "price": 11780.0,
-      "prev_close": 12025.0,
-      "change": -245.0,
-      "change_pct": -2.04,
-      "prefix": "\u20b9",
-      "unit": "/g",
-      "time_ist": "2026-12-11"
-    },
-    {
-      "name": "SILVER (CHN/g)",
-      "price": 175.0,
-      "prev_close": 175.0,
+      "price": 12938.0,
+      "prev_close": 12938.0,
       "change": 0.0,
       "change_pct": 0.0,
       "prefix": "\u20b9",
       "unit": "/g",
-      "time_ist": "2026-12-11"
+      "time_ist": "2026-12-13"
+    },
+    {
+      "name": "GOLD 22K (CHN/g)",
+      "price": 11860.0,
+      "prev_close": 11860.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prefix": "\u20b9",
+      "unit": "/g",
+      "time_ist": "2026-12-13"
+    },
+    {
+      "name": "SILVER (CHN/g)",
+      "price": 170.0,
+      "prev_close": 170.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prefix": "\u20b9",
+      "unit": "/g",
+      "time_ist": "2026-12-13"
     }
   ],
   "equity": {
     "as_of_date": "2026-12-11",
     "market_time_ist": "11-Dec-2026 03:41 PM IST",
-    "fetched_at_ist": "11-Dec-2026 03:56:40 PM IST",
-    "generated_at_ist": "2026-12-11 15:56:40 IST",
+    "fetched_at_ist": "13-Dec-2026 05:03:03 PM IST",
+    "generated_at_ist": "2026-12-13 17:03:03 IST",
     "loaded_symbols": 148,
     "regime": {
       "as_of_date": "2026-12-11",
@@ -69,8 +69,8 @@
       "nifty_sma200": 24008.15,
       "nifty_above_50dma": true,
       "nifty_above_200dma": true,
-      "gold_close": 104.37,
-      "gold_sma100": 118.46,
+      "gold_close": 104.51,
+      "gold_sma100": 118.47,
       "gold_above_100dma": false
     },
     "option2": {
@@ -79,42 +79,42 @@
       "next_rebalance_date": "2026-12-18",
       "allocation_pct_each": 6.67,
       "total_alloc_rs": 100005.0,
-      "total_mtm_rs": 231.0,
-      "total_mtm_pct": 0.23,
+      "total_mtm_rs": 243.0,
+      "total_mtm_pct": 0.24,
       "picks": [
         {
           "rank": 1,
           "symbol": "CUPID",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 465.2,
+          "fri_close": 465.65,
           "rec_price": 463.5,
-          "close": 465.2,
+          "close": 465.65,
           "price_time_ist": "11-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 24.0,
-          "mtm_pct": 0.37,
-          "score_pct": 69.81,
-          "r20_pct": 20.89,
-          "r60_pct": 66.14,
-          "r120_pct": 174.96
+          "mtm_rs": 31.0,
+          "mtm_pct": 0.46,
+          "score_pct": 69.97,
+          "r20_pct": 21.01,
+          "r60_pct": 66.3,
+          "r120_pct": 175.22
         },
         {
           "rank": 2,
           "symbol": "RATNAVEER",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 475.2,
+          "fri_close": 475.0,
           "rec_price": 475.9,
-          "close": 475.2,
+          "close": 475.0,
           "price_time_ist": "11-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -10.0,
-          "mtm_pct": -0.15,
-          "score_pct": 67.69,
-          "r20_pct": 27.43,
-          "r60_pct": 64.83,
-          "r120_pct": 153.94
+          "mtm_rs": -13.0,
+          "mtm_pct": -0.19,
+          "score_pct": 67.62,
+          "r20_pct": 27.38,
+          "r60_pct": 64.76,
+          "r120_pct": 153.83
         },
         {
           "rank": 3,
@@ -172,17 +172,17 @@
           "symbol": "TFCILTD",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
-          "fri_close": 165.64,
+          "fri_close": 165.1,
           "rec_price": 165.7,
-          "close": 165.64,
+          "close": 165.1,
           "price_time_ist": "11-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -2.0,
-          "mtm_pct": -0.04,
-          "score_pct": 31.08,
-          "r20_pct": -0.53,
-          "r60_pct": 17.07,
-          "r120_pct": 122.34
+          "mtm_rs": -24.0,
+          "mtm_pct": -0.36,
+          "score_pct": 30.66,
+          "r20_pct": -0.85,
+          "r60_pct": 16.69,
+          "r120_pct": 121.61
         },
         {
           "rank": 7,
@@ -254,6 +254,23 @@
         },
         {
           "rank": 11,
+          "symbol": "MEESHO",
+          "rec_date": "2026-12-11",
+          "rec_time": "15:00 IST",
+          "fri_close": 266.8,
+          "rec_price": 264.65,
+          "close": 266.8,
+          "price_time_ist": "11-Dec 03:30 PM",
+          "alloc_rs": 6667.0,
+          "mtm_rs": 54.0,
+          "mtm_pct": 0.81,
+          "score_pct": 22.42,
+          "r20_pct": 4.99,
+          "r60_pct": 22.9,
+          "r120_pct": 56.28
+        },
+        {
+          "rank": 12,
           "symbol": "HCLTECH",
           "rec_date": "2026-12-11",
           "rec_time": "15:00 IST",
@@ -268,23 +285,6 @@
           "r20_pct": 11.25,
           "r60_pct": 27.36,
           "r120_pct": 32.22
-        },
-        {
-          "rank": 12,
-          "symbol": "MEESHO",
-          "rec_date": "2026-12-11",
-          "rec_time": "15:00 IST",
-          "fri_close": 265.6,
-          "rec_price": 264.65,
-          "close": 265.6,
-          "price_time_ist": "11-Dec 03:30 PM",
-          "alloc_rs": 6667.0,
-          "mtm_rs": 24.0,
-          "mtm_pct": 0.36,
-          "score_pct": 21.86,
-          "r20_pct": 4.52,
-          "r60_pct": 22.35,
-          "r120_pct": 55.58
         },
         {
           "rank": 13,
@@ -355,18 +355,18 @@
         "picks": [
           {
             "symbol": "CUPID",
-            "close": 465.2,
-            "r60_pct": 66.14
+            "close": 465.65,
+            "r60_pct": 66.3
           },
           {
             "symbol": "RATNAVEER",
-            "close": 475.2,
-            "r60_pct": 64.83
+            "close": 475.0,
+            "r60_pct": 64.76
           },
           {
             "symbol": "INDOMIM",
-            "close": 1439.8,
-            "r60_pct": 41.41
+            "close": 1441.0,
+            "r60_pct": 41.52
           },
           {
             "symbol": "LAURUSLABS",
@@ -411,15 +411,15 @@
         "candidates": [
           {
             "symbol": "PCJEWELLER",
-            "close": 13.86,
+            "close": 14.02,
             "sma200": 11.07,
-            "ret_2d_pct": -10.52
+            "ret_2d_pct": -9.49
           },
           {
             "symbol": "WELCORP",
-            "close": 2202.6,
-            "sma200": 1736.66,
-            "ret_2d_pct": -7.23
+            "close": 2205.0,
+            "sma200": 1736.67,
+            "ret_2d_pct": -7.13
           },
           {
             "symbol": "APARINDS",
@@ -429,9 +429,9 @@
           },
           {
             "symbol": "TFCILTD",
-            "close": 165.64,
-            "sma200": 107.89,
-            "ret_2d_pct": -6.24
+            "close": 165.1,
+            "sma200": 107.88,
+            "ret_2d_pct": -6.55
           },
           {
             "symbol": "DRREDDY",
@@ -446,16 +446,16 @@
             "ret_2d_pct": -4.27
           },
           {
-            "symbol": "TDPOWERSYS",
-            "close": 654.45,
-            "sma200": 615.08,
-            "ret_2d_pct": -4.15
+            "symbol": "APOLLO",
+            "close": 433.5,
+            "sma200": 360.82,
+            "ret_2d_pct": -4.14
           },
           {
-            "symbol": "APOLLO",
-            "close": 433.7,
-            "sma200": 360.82,
-            "ret_2d_pct": -4.09
+            "symbol": "REDINGTON",
+            "close": 310.85,
+            "sma200": 295.27,
+            "ret_2d_pct": -4.06
           }
         ]
       }
@@ -463,11 +463,11 @@
     "backtests": {
       "10m": {
         "kpis": {
-          "total_return_pct": -2.73,
+          "total_return_pct": -2.65,
           "nifty_return_pct": 0.89,
-          "final_capital_rs": 97273.0,
-          "net_profit_rs": -2727.0,
-          "cagr_pct": -3.23,
+          "final_capital_rs": 97346.0,
+          "net_profit_rs": -2654.0,
+          "cagr_pct": -3.14,
           "max_dd_pct": -15.25,
           "win_weeks_pct": 59.1,
           "profitable_months": 6,
@@ -736,17 +736,17 @@
           },
           {
             "date": "2026-12-11",
-            "strategy": 97273.0,
+            "strategy": 97346.0,
             "nifty": 100888.0,
-            "dd_pct": -6.89
+            "dd_pct": -6.82
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 4.61,
+            "ret_pct": 4.69,
             "nifty_pct": 1.23,
-            "alpha_pct": 3.38,
+            "alpha_pct": 3.46,
             "weeks": 2,
             "main_regime": "STOCKS"
           },
@@ -804,7 +804,7 @@
             "nifty_pct": -1.87,
             "alpha_pct": 4.02,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2026-04",
@@ -842,8 +842,8 @@
               "DIVISLAB",
               "TFCILTD"
             ],
-            "ret_pct": -0.48,
-            "equity_rs": 97273.0
+            "ret_pct": -0.41,
+            "equity_rs": 97346.0
           },
           {
             "entry_date": "2026-11-27",
@@ -1124,11 +1124,11 @@
       },
       "3y": {
         "kpis": {
-          "total_return_pct": 68.65,
+          "total_return_pct": 68.77,
           "nifty_return_pct": 10.3,
-          "final_capital_rs": 168645.0,
-          "net_profit_rs": 68645.0,
-          "cagr_pct": 23.54,
+          "final_capital_rs": 168772.0,
+          "net_profit_rs": 68772.0,
+          "cagr_pct": 23.58,
           "max_dd_pct": -15.79,
           "win_weeks_pct": 61.2,
           "profitable_months": 20,
@@ -1907,17 +1907,17 @@
           },
           {
             "date": "2026-12-11",
-            "strategy": 168645.0,
+            "strategy": 168772.0,
             "nifty": 110300.0,
-            "dd_pct": -7.48
+            "dd_pct": -7.41
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 4.61,
+            "ret_pct": 4.69,
             "nifty_pct": 1.23,
-            "alpha_pct": 3.38,
+            "alpha_pct": 3.46,
             "weeks": 2,
             "main_regime": "STOCKS"
           },
@@ -1975,7 +1975,7 @@
             "nifty_pct": -1.87,
             "alpha_pct": 4.02,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2026-04",
@@ -2039,7 +2039,7 @@
             "nifty_pct": 0.93,
             "alpha_pct": 6.48,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2025-08",
@@ -2079,7 +2079,7 @@
             "nifty_pct": 2.21,
             "alpha_pct": -0.63,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2025-03",
@@ -2111,7 +2111,7 @@
             "nifty_pct": -1.32,
             "alpha_pct": 0.56,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2024-11",
@@ -2173,8 +2173,8 @@
               "DIVISLAB",
               "TFCILTD"
             ],
-            "ret_pct": -0.48,
-            "equity_rs": 168645.0
+            "ret_pct": -0.41,
+            "equity_rs": 168772.0
           },
           {
             "entry_date": "2026-11-27",
