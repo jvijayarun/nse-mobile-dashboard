@@ -2,6 +2,7 @@ const state = {
   data: null,
   horizon: "10m",
   btSub: "monthly",
+  opt2Sub: "open",
   ddcFilter: "ALL",
   search: "",
 };
@@ -143,42 +144,51 @@ function renderEquityTab() {
 
   // Hero portfolio MTM card
   const mtmCls = signCls(opt2.total_mtm_rs);
+  const soldSum = opt2.last_week_sold_summary || { count: 0, total_alloc_rs: 0, total_pnl_rs: 0, total_pnl_pct: 0, rebalance_date: opt2.rec_date };
+  const soldCls = signCls(soldSum.total_pnl_rs);
+  const allOpenPicks = opt2.picks || [];
+  const allCarryCnt = allOpenPicks.filter((p) => p.origin === "CARRY").length;
+  const allNewCnt = allOpenPicks.filter((p) => p.origin === "NEW").length;
   document.getElementById("opt2Hero").innerHTML = `
     <div>
-      <div class="hero-stat-label">Option 2 MTM (₹1L Model)</div>
+      <div class="hero-stat-label">Open Holdings MTM (${allOpenPicks.length} Stocks)</div>
       <div class="hero-stat-val num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} <span style="font-size:0.86rem;">(${fmtPct(opt2.total_mtm_pct)})</span></div>
-      <div class="hero-stat-sub">Allocated: ${fmtRs(opt2.total_alloc_rs)}</div>
+      <div class="hero-stat-sub">Original entry basis · ${allCarryCnt} Carry · ${allNewCnt} New</div>
     </div>
     <div>
-      <div class="hero-stat-label">Recommended Entry</div>
-      <div class="hero-stat-val mono" style="font-size:0.98rem;">${esc(fmtDate(opt2.rec_date))}</div>
-      <div class="hero-stat-sub">3:00 PM IST Fri Close-Window</div>
+      <div class="hero-stat-label">Last Week Sold P&amp;L (${soldSum.count} SELL Exits)</div>
+      <div class="hero-stat-val num ${soldCls}">${fmtRs(soldSum.total_pnl_rs, true)} <span style="font-size:0.86rem;">(${fmtPct(soldSum.total_pnl_pct)})</span></div>
+      <div class="hero-stat-sub">Realized ${esc(fmtDate(soldSum.rebalance_date))} · Alloc ${fmtRs(soldSum.total_alloc_rs)}</div>
     </div>
     <div>
-      <div class="hero-stat-label">Scheduled Exit / Rebalance</div>
-      <div class="hero-stat-val mono" style="font-size:0.98rem;">${esc(fmtDate(opt2.next_rebalance_date))}</div>
-      <div class="hero-stat-sub">Hold 7D till Fri 3:00 PM</div>
+      <div class="hero-stat-label">Latest Rebalance / Next</div>
+      <div class="hero-stat-val mono" style="font-size:0.98rem;">${esc(fmtDate(opt2.rec_date))} &rarr; ${esc(fmtDate(opt2.next_rebalance_date))}</div>
+      <div class="hero-stat-sub">Rebalances Fri 3:00 PM IST</div>
     </div>
     <div>
-      <div class="hero-stat-label">Holdings Active</div>
-      <div class="hero-stat-val num">${(opt2.picks || []).length} Positions</div>
-      <div class="hero-stat-sub">${esc(opt2.allocation_pct_each || 6.67)}% equal-weight</div>
+      <div class="hero-stat-label">Active Capital Deployed</div>
+      <div class="hero-stat-val num">${fmtRs(opt2.total_alloc_rs)}</div>
+      <div class="hero-stat-sub">${allOpenPicks.length} positions (${esc(opt2.allocation_pct_each || 6.67)}% each)</div>
     </div>
   `;
 
   const latestPriceStamp = eq.market_time_ist || fmtDate(reg.as_of_date);
   const fetchedStamp = eq.fetched_at_ist || eq.generated_at_ist || "";
-  const droppedPrev = opt2.dropped_prev_week && (opt2.dropped_prev_week.symbols || []).length
-    ? ` · Exits vs ${fmtDate(opt2.dropped_prev_week.from_date)} (SELL): ${opt2.dropped_prev_week.symbols.join(", ")}`
-    : "";
   document.getElementById("opt2Meta").textContent =
-    `Initiated ${fmtDate(opt2.rec_date)} @ 3:00 PM IST · Latest price: ${latestPriceStamp}${fetchedStamp ? ` · Fetched: ${fetchedStamp}` : ""}${droppedPrev}`;
+    `Carry-overs priced from original initiation @ 3 PM · Rebalance ${fmtDate(opt2.rec_date)} · Latest price: ${latestPriceStamp}${fetchedStamp ? ` · Fetched: ${fetchedStamp}` : ""}`;
 
   const q = state.search.trim().toUpperCase();
   const picks = (opt2.picks || []).filter((p) => !q || p.symbol.toUpperCase().includes(q));
+  const soldAll = opt2.sold_stocks || [];
+  const soldFiltered = soldAll.filter((s) => !q || s.symbol.toUpperCase().includes(q));
   const sellCnt = picks.filter((p) => p.action === "SELL").length;
   const carryCnt = picks.filter((p) => p.origin === "CARRY").length;
   const newCnt = picks.filter((p) => p.origin === "NEW").length;
+
+  document.getElementById("opt2OpenTabBtn").textContent = `Open Holdings (${allOpenPicks.length})`;
+  document.getElementById("opt2SoldTabBtn").textContent = `Sold Stocks (${soldAll.length})`;
+  document.getElementById("opt2OpenPane").style.display = state.opt2Sub === "open" ? "block" : "none";
+  document.getElementById("opt2SoldPane").style.display = state.opt2Sub === "sold" ? "block" : "none";
 
   const originBadgeHtml = (p) => {
     const badges = [];
@@ -191,7 +201,7 @@ function renderEquityTab() {
     return badges.join("");
   };
 
-  // Mobile cards list
+  // Mobile cards list (Open Holdings)
   const mobEl = document.getElementById("opt2MobileList");
   if (!picks.length) {
     mobEl.innerHTML = `<div class="muted" style="padding:10px 0;">No matching Option 2 positions.</div>`;
@@ -210,7 +220,7 @@ function renderEquityTab() {
                 <span class="badge badge-blue">${fmtPct(p.score_pct)}</span>
               </div>
               <div class="pick-prices num">
-                Rec ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}${p.price_time_ist ? ` <span style="opacity:0.75;">(${esc(p.price_time_ist)} IST)</span>` : ""}${sellNote ? ` ${sellNote}` : ""}
+                Init ₹${esc(p.rec_price)} (${esc(fmtDate(p.rec_date))}) &rarr; ₹${esc(p.close)}${p.price_time_ist ? ` <span style="opacity:0.75;">(${esc(p.price_time_ist)} IST)</span>` : ""}${sellNote ? ` ${sellNote}` : ""}
               </div>
             </div>
             <div class="pick-mtm-col num">
@@ -229,12 +239,12 @@ function renderEquityTab() {
       }).join("") +
       `
       <div class="mobile-total-bar num">
-        <span>Total Option 2 P&amp;L (${carryCnt} Carry · ${newCnt} New${sellCnt ? ` · ${sellCnt} Sell` : ""})</span>
+        <span>Total Open P&amp;L (${carryCnt} Carry · ${newCnt} New${sellCnt ? ` · ${sellCnt} Sell` : ""})</span>
         <span class="${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</span>
       </div>`;
   }
 
-  // Desktop table
+  // Desktop table (Open Holdings)
   document.getElementById("opt2TableBody").innerHTML = picks.map((p) => `
     <tr>
       <td class="mono muted">${p.rank}</td>
@@ -245,7 +255,7 @@ function renderEquityTab() {
         </div>
       </td>
       <td class="num">₹${esc(p.fri_close ?? p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))})</span></td>
-      <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(3 PM)</span></td>
+      <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))} 3 PM)</span></td>
       <td class="num">₹${esc(p.close)}${p.price_time_ist ? ` <span class="muted" style="font-size:0.71rem;">(${esc(p.price_time_ist)})</span>` : ""}</td>
       <td class="num ${signCls(p.mtm_rs)}"><strong>${fmtRs(p.mtm_rs, true)}</strong> <span style="font-size:0.74rem;">(${fmtPct(p.mtm_pct)})</span></td>
       <td class="num pos">${fmtPct(p.score_pct)}</td>
@@ -255,12 +265,68 @@ function renderEquityTab() {
 
   document.getElementById("opt2TableFoot").innerHTML = `
     <tr>
-      <td colspan="2">Total Portfolio P&amp;L (${fmtRs(opt2.total_alloc_rs)})</td>
-      <td class="num" colspan="3">Initiated: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM · ${carryCnt} Carry · ${newCnt} New${sellCnt ? ` · ${sellCnt} Sell` : ""}</td>
+      <td colspan="2">Total Open Portfolio P&amp;L (${fmtRs(opt2.total_alloc_rs)})</td>
+      <td class="num" colspan="3">${carryCnt} Carry (Orig Init) · ${newCnt} New (${esc(fmtDate(opt2.rec_date))})${sellCnt ? ` · ${sellCnt} Sell` : ""}</td>
       <td class="num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</td>
       <td colspan="2"></td>
     </tr>
   `;
+
+  // Sold Stocks Tab (Realized P&L for recommended SELL exits only)
+  document.getElementById("opt2SoldMeta").textContent =
+    `Last week realized P&L (${fmtDate(soldSum.rebalance_date)}) considers only the ${soldSum.count} recommended SELL exit(s) · Total: ${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)})`;
+  const soldMobEl = document.getElementById("opt2SoldMobileList");
+  if (!soldFiltered.length) {
+    soldMobEl.innerHTML = `<div class="muted" style="padding:10px 0;">No sold exits recorded yet.</div>`;
+    document.getElementById("opt2SoldTableBody").innerHTML = `<tr><td colspan="6" class="muted">No sold exits recorded yet.</td></tr>`;
+    document.getElementById("opt2SoldTableFoot").innerHTML = "";
+  } else {
+    soldMobEl.innerHTML =
+      soldFiltered.map((s, i) => `
+        <div class="pick-row-card">
+          <div class="pick-row-top">
+            <div>
+              <div class="pick-sym-wrap">
+                <span class="pick-rank mono">#${i + 1}</span>
+                <span class="pick-sym">${esc(s.symbol)}</span>
+                <span class="badge badge-red">SOLD</span>
+              </div>
+              <div class="pick-prices num">
+                Init ₹${esc(s.entry_price)} (${esc(fmtDate(s.entry_date))}) &rarr; Sold ₹${esc(s.exit_price)} (${esc(fmtDate(s.exit_date))})
+              </div>
+            </div>
+            <div class="pick-mtm-col num">
+              <div class="pick-mtm-rs ${signCls(s.pnl_rs)}">${fmtRs(s.pnl_rs, true)}</div>
+              <div class="pick-mtm-pct ${signCls(s.pnl_pct)}">${fmtPct(s.pnl_pct)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("") +
+      `
+      <div class="mobile-total-bar num">
+        <span>Last Week Realized P&amp;L (${soldSum.count} Sold Stocks)</span>
+        <span class="${soldCls}">${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)})</span>
+      </div>`;
+
+    document.getElementById("opt2SoldTableBody").innerHTML = soldFiltered.map((s, i) => `
+      <tr>
+        <td class="mono muted">${i + 1}</td>
+        <td><div style="display:flex;align-items:center;gap:6px;"><strong>${esc(s.symbol)}</strong><span class="badge badge-red">SOLD</span></div></td>
+        <td class="num">₹${esc(s.entry_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(s.entry_date))} 3 PM)</span></td>
+        <td class="num">₹${esc(s.exit_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(s.exit_date))} 3 PM)</span></td>
+        <td class="num">${fmtRs(s.alloc_rs)}</td>
+        <td class="num ${signCls(s.pnl_rs)}"><strong>${fmtRs(s.pnl_rs, true)}</strong> <span style="font-size:0.74rem;">(${fmtPct(s.pnl_pct)})</span></td>
+      </tr>
+    `).join("");
+
+    document.getElementById("opt2SoldTableFoot").innerHTML = `
+      <tr>
+        <td colspan="4">Last Week Realized P&amp;L (${soldSum.count} Recommended SELL Stocks on ${esc(fmtDate(soldSum.rebalance_date))})</td>
+        <td class="num">${fmtRs(soldSum.total_alloc_rs)}</td>
+        <td class="num ${soldCls}">${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)})</td>
+      </tr>
+    `;
+  }
 
   // ₹50,000 Buffer Mid-Week Momentum Alerts
   const buf = eq.buffer_alerts || { buffer_capital_rs: 50000, slot_rs: 10000, new_entries: [], exit_watches: [] };
@@ -706,6 +772,15 @@ document.querySelectorAll("#btSubTabs .sub-tab").forEach((btn) => {
     btn.classList.add("active");
     state.btSub = btn.dataset.sub;
     if (state.data) renderBacktestSection();
+  });
+});
+
+document.querySelectorAll("#opt2SubTabs .sub-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#opt2SubTabs .sub-tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.opt2Sub = btn.dataset.opt2sub;
+    if (state.data) renderEquityTab();
   });
 });
 

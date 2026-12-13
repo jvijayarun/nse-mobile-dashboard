@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a0f1c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>NSE Mobile Desk · Cash-Equity & DDC-Fly</title>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="app-header">
@@ -49,30 +49,58 @@
         <div class="card-head">
           <div>
             <h2>Option 2 · Top-15 Momentum Picks</h2>
-            <p class="card-meta" id="opt2Meta">Friday 3:00 PM IST entries vs latest close</p>
+            <p class="card-meta" id="opt2Meta">Original initiation entries vs latest close</p>
           </div>
           <input type="search" id="eqSearch" class="search-input" placeholder="Filter symbol..." />
         </div>
 
-        <div id="opt2MobileList" class="picks-mobile-list"></div>
+        <div class="sub-tabs" id="opt2SubTabs">
+          <button class="sub-tab active" data-opt2sub="open" id="opt2OpenTabBtn" type="button">Open Holdings (15)</button>
+          <button class="sub-tab" data-opt2sub="sold" id="opt2SoldTabBtn" type="button">Sold Stocks · Last Week (0)</button>
+        </div>
 
-        <div class="table-wrap desktop-only">
-          <table class="data-table">
+        <div id="opt2OpenPane">
+          <div id="opt2MobileList" class="picks-mobile-list"></div>
+
+          <div class="table-wrap desktop-only">
+            <table class="data-table">
               <thead>
-              <tr>
-                <th>#</th>
-                <th>Symbol</th>
-                <th class="num">Rec Price (Fri)</th>
-                <th class="num">Initiated (Fri 3 PM)</th>
-                <th class="num">Latest Close</th>
-                <th class="num">MTM ₹ / %</th>
-                <th class="num">Score</th>
-                <th class="num">20D / 60D / 120D</th>
-              </tr>
-            </thead>
-            <tbody id="opt2TableBody"></tbody>
-            <tfoot id="opt2TableFoot"></tfoot>
-          </table>
+                <tr>
+                  <th>#</th>
+                  <th>Symbol</th>
+                  <th class="num">Rec Price (Orig)</th>
+                  <th class="num">Initiated (Orig 3 PM)</th>
+                  <th class="num">Latest Close</th>
+                  <th class="num">MTM ₹ / %</th>
+                  <th class="num">Score</th>
+                  <th class="num">20D / 60D / 120D</th>
+                </tr>
+              </thead>
+              <tbody id="opt2TableBody"></tbody>
+              <tfoot id="opt2TableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div id="opt2SoldPane" style="display:none;">
+          <p class="card-meta" id="opt2SoldMeta" style="margin-bottom:10px;">Realized P&amp;L for recommended SELL exits only</p>
+          <div id="opt2SoldMobileList" class="picks-mobile-list"></div>
+          <div class="table-wrap desktop-only">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Symbol</th>
+                  <th class="num">Initiated (Orig 3 PM)</th>
+                  <th class="num">Sold @ Rebalance (3 PM)</th>
+                  <th class="num">Alloc ₹</th>
+                  <th class="num">Realized P&amp;L ₹ / %</th>
+                </tr>
+              </thead>
+              <tbody id="opt2SoldTableBody"></tbody>
+              <tfoot id="opt2SoldTableFoot"></tfoot>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -163,6 +191,6 @@
     <span>Synced via GitHub Actions &bull; Static mobile mirror &bull; Zero secrets stored</span>
   </footer>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
