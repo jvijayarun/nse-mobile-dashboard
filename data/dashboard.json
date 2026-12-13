@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-13 17:32:51 IST",
+  "generated_at_ist": "2026-12-13 17:54:59 IST",
   "indices": [
     {
       "name": "NIFTY 50",
@@ -59,8 +59,8 @@
   "equity": {
     "as_of_date": "2026-12-11",
     "market_time_ist": "11-Dec-2026 03:41 PM IST",
-    "fetched_at_ist": "13-Dec-2026 05:33:03 PM IST",
-    "generated_at_ist": "2026-12-13 17:33:03 IST",
+    "fetched_at_ist": "13-Dec-2026 05:55:11 PM IST",
+    "generated_at_ist": "2026-12-13 17:55:11 IST",
     "loaded_symbols": 148,
     "regime": {
       "as_of_date": "2026-12-11",
@@ -2530,84 +2530,87 @@
       "win_sessions": 1,
       "loss_sessions": 3,
       "win_rate_pct": 25.0,
-      "total_net_pnl": -146849.8,
+      "total_net_pnl": -3771.2,
       "nifty_pnl": 832.0,
-      "sensex_pnl": -147681.8,
+      "sensex_pnl": -4603.2,
       "latest_date": "2026-12-10",
-      "latest_net_pnl": -147631.8
+      "latest_net_pnl": -4553.2
     },
     "latest_overall": {
       "date": "2026-12-10",
       "index": "SENSEX",
       "dte_mode": "0-DTE",
-      "initial_atm": 73800,
+      "initial_atm": 84600,
       "capital": 1000000,
       "lot_size": 20,
       "lots": 1,
       "qty": 20,
-      "realized_pnl": -147631.8,
+      "realized_pnl": -4553.2,
       "unrealized_pnl": 0.0,
-      "net_pnl": -147631.8,
+      "net_pnl": -4553.2,
       "peak_mtm": 0.0,
       "trail_locked": false,
       "rolls_done": 3,
       "max_rolls": 3,
-      "ce_rolls": 3,
+      "ce_rolls": 7,
       "pe_rolls": 3,
       "status": "CLOSED",
-      "spot": 73805.35,
-      "feed_time": "Exp: 2026-12-10 | 15:35:44 IST",
-      "source": "Groww Live API",
-      "updated_at_ist": "2026-12-10 15:35:42 IST",
-      "email_subject": "DDC-Fly SENSEX (0-DTE) MTM | Spot: 73,805 | Net: Rs -147,632",
-      "action_alert": "",
+      "spot": 83949.47,
+      "feed_time": "Exp: 2026-12-10 | 14:15:00 IST",
+      "source": "BS Reconstructed (Yahoo ^BSESN 1m \u00b7 VIX 14.52%)",
+      "updated_at_ist": "2026-12-10 14:15:00 IST",
+      "email_subject": "ACTION: DDC-FLY 0-DTE EXIT SENSEX | Spot: 83,949 | Net: Rs -4,553 (Reconstructed)",
+      "action_alert": "CIRCUIT BREAKER HIT @ 02:15 PM IST (Reconstructed from ^BSESN 1m Spot 83,949.47 & VIX 14.52%):\nNet MTM Rs -4,553.20 <= Rs -4,200 stop. Position closed safely without stale-strike distortion.",
       "ai_summary": "",
-      "raw_summary": "Strategy: DDC-Fly Paired (SENSEX 0-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 10 Dec 2026, 03:35 PM IST (Feed: Exp: 2026-12-10 | 15:35:44 IST | Spot: 73,805.35)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: CLOSED | Peak: Rs +0\nRealized P&L: Rs -147,631.80 | Unrealized MTM: Rs +0.00 | NET P&L: Rs -147,631.80\n\nDDC-Fly position already closed for today.\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
-      "entry_time_ist": "",
-      "exit_time_ist": "",
+      "raw_summary": "Strategy: DDC-Fly Paired (SENSEX 0-DTE | 1 Lot) | Source: BS Reconstructed (Yahoo ^BSESN 1m \u00b7 VIX 14.52%)\nNote: Original live Groww feed lacked Spot and mis-picked stale 73800 deep-ITM quotes; reconstructed from true ^BSESN 1m spot.\nEntry: 09:21 IST @ Spot 84,573.77 (ATM 84600 | Wings 83400/85800)\nExit: 14:15 IST @ Spot 83,949.47 | Rolls: 3/3 (+ 4 winning trails)\nFinal Net P&L: Rs -4,553.20\n\nBUY  20x 83400 PE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: -0.00 | MTM: Rs +0.00\nBUY  20x 85800 CE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: +0.00 | MTM: Rs +0.00\nSELL 20x 84500 PE | Entry: Rs 131.72 -> LTP: Rs 549.69 | Delta: -1.00 | MTM: Rs -8,359.40\nSELL 20x 84100 CE | Entry: Rs 50.63 -> LTP: Rs 11.53 | Delta: +0.15 | MTM: Rs +782.00\n\nCIRCUIT BREAKER HIT @ 02:15 PM IST (Reconstructed from ^BSESN 1m Spot 83,949.47 & VIX 14.52%):\nNet MTM Rs -4,553.20 <= Rs -4,200 stop. Position closed safely without stale-strike distortion.",
+      "entry_time_ist": "09:21 IST",
+      "exit_time_ist": "14:15 IST",
       "leg_reports": [
-        "DDC-Fly position already closed for today."
+        "BUY  20x 83400 PE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: -0.00 | MTM: Rs +0.00",
+        "BUY  20x 85800 CE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: +0.00 | MTM: Rs +0.00",
+        "SELL 20x 84500 PE | Entry: Rs 131.72 -> LTP: Rs 549.69 | Delta: -1.00 | MTM: Rs -8,359.40",
+        "SELL 20x 84100 CE | Entry: Rs 50.63 -> LTP: Rs 11.53 | Delta: +0.15 | MTM: Rs +782.00"
       ],
       "legs": [
         {
-          "strike": 72600,
+          "strike": 83400,
           "type": "PE",
           "side": "BUY",
           "qty": 20,
-          "entry": 1049.9,
-          "ltp": null,
-          "delta": null,
-          "mtm": null
+          "entry": 0.05,
+          "ltp": 0.05,
+          "delta": -0.0,
+          "mtm": 0.0
         },
         {
-          "strike": 75000,
+          "strike": 85800,
           "type": "CE",
           "side": "BUY",
           "qty": 20,
-          "entry": 9525.29,
-          "ltp": null,
-          "delta": null,
-          "mtm": null
+          "entry": 0.05,
+          "ltp": 0.05,
+          "delta": 0.0,
+          "mtm": 0.0
         },
         {
-          "strike": 74100,
-          "type": "CE",
-          "side": "SELL",
-          "qty": 20,
-          "entry": 1450.6,
-          "ltp": null,
-          "delta": null,
-          "mtm": null
-        },
-        {
-          "strike": 74100,
+          "strike": 84500,
           "type": "PE",
           "side": "SELL",
           "qty": 20,
-          "entry": 1743.0,
-          "ltp": null,
-          "delta": null,
-          "mtm": null
+          "entry": 131.72,
+          "ltp": 549.69,
+          "delta": -1.0,
+          "mtm": -8359.4
+        },
+        {
+          "strike": 84100,
+          "type": "CE",
+          "side": "SELL",
+          "qty": 20,
+          "entry": 50.63,
+          "ltp": 11.53,
+          "delta": 0.15,
+          "mtm": 782.0
         }
       ],
       "roll_history": [
@@ -2615,88 +2618,168 @@
           "roll_no": 1,
           "time_ist": "09:28 AM IST",
           "action": "PAIRED SHIFT UP",
-          "spot": 73805.35,
-          "trigger": "73800 CE @ Rs 1592.00 (Delta 0.51)",
-          "details": "73800 -> 73900 Paired Straddle Shift",
+          "spot": 84742.94,
+          "trigger": "84600 CE @ Rs 215.36 (Delta 0.68)",
+          "details": "84600 -> 84700 Paired Straddle Shift",
           "legs_moved": [
             {
               "type": "CE",
-              "from": 73800,
-              "to": 73900,
-              "exit_ltp": 1592.0,
-              "new_entry": 1543.9,
-              "booked_pnl": 0.0
+              "from": 84600,
+              "to": 84700,
+              "exit_ltp": 215.36,
+              "new_entry": 153.67,
+              "booked_pnl": -1925.4
             },
             {
               "type": "PE",
-              "from": 73800,
-              "to": 73900,
-              "exit_ltp": 1586.65,
-              "new_entry": 0.01,
-              "booked_pnl": 0.0
+              "from": 84600,
+              "to": 84700,
+              "exit_ltp": 68.34,
+              "new_entry": 106.64,
+              "booked_pnl": 1456.4
             }
           ],
-          "net_booked_pnl": 0.0,
-          "realized_after": 0.0
+          "net_booked_pnl": -469.0,
+          "realized_after": -469.0
         },
         {
           "roll_no": 2,
-          "time_ist": "09:35 AM IST",
-          "action": "PAIRED SHIFT UP",
-          "spot": 73805.35,
-          "trigger": "73900 CE @ Rs 1543.90 (Delta 0.36)",
-          "details": "73900 -> 74000 Paired Straddle Shift",
+          "time_ist": "09:42 AM IST",
+          "action": "PAIRED SHIFT DOWN",
+          "spot": 84497.58,
+          "trigger": "84700 PE @ Rs 249.42 (Delta -0.73)",
+          "details": "84700 -> 84600 Paired Straddle Shift",
           "legs_moved": [
             {
-              "type": "CE",
-              "from": 73900,
-              "to": 74000,
-              "exit_ltp": 1543.9,
-              "new_entry": 10525.12,
-              "booked_pnl": 0.0
+              "type": "PE",
+              "from": 84700,
+              "to": 84600,
+              "exit_ltp": 249.42,
+              "new_entry": 181.35,
+              "booked_pnl": -2855.6
             },
             {
-              "type": "PE",
-              "from": 73900,
-              "to": 74000,
-              "exit_ltp": 0.01,
-              "new_entry": 1689.9,
-              "booked_pnl": 0.0
+              "type": "CE",
+              "from": 84700,
+              "to": 84600,
+              "exit_ltp": 50.92,
+              "new_entry": 82.85,
+              "booked_pnl": 2055.0
             }
           ],
-          "net_booked_pnl": 0.0,
-          "realized_after": 0.0
+          "net_booked_pnl": -800.6,
+          "realized_after": -1269.6
         },
         {
           "roll_no": 3,
-          "time_ist": "09:42 AM IST",
-          "action": "PAIRED SHIFT UP",
-          "spot": 73805.35,
-          "trigger": "74000 CE @ Rs 10525.12 (Delta 0.23)",
-          "details": "74000 -> 74100 Paired Straddle Shift",
+          "time_ist": "09:49 AM IST",
+          "action": "PAIRED SHIFT DOWN",
+          "spot": 84482.3,
+          "trigger": "84600 PE @ Rs 189.85 (Delta -0.64)",
+          "details": "84600 -> 84500 Paired Straddle Shift",
+          "legs_moved": [
+            {
+              "type": "PE",
+              "from": 84600,
+              "to": 84500,
+              "exit_ltp": 189.85,
+              "new_entry": 131.72,
+              "booked_pnl": -170.0
+            },
+            {
+              "type": "CE",
+              "from": 84600,
+              "to": 84500,
+              "exit_ltp": 75.98,
+              "new_entry": 117.85,
+              "booked_pnl": 137.4
+            }
+          ],
+          "net_booked_pnl": -32.6,
+          "realized_after": -1302.2
+        },
+        {
+          "roll_no": "Trail-4",
+          "time_ist": "09:56 AM IST",
+          "action": "WINNING TRAIL DOWN",
+          "spot": 84374.65,
+          "trigger": "84500 CE winning trail (-100 pts)",
+          "details": "84500 CE -> 84400 CE",
           "legs_moved": [
             {
               "type": "CE",
-              "from": 74000,
-              "to": 74100,
-              "exit_ltp": 10525.12,
-              "new_entry": 1450.6,
-              "booked_pnl": 0.0
-            },
-            {
-              "type": "PE",
-              "from": 74000,
-              "to": 74100,
-              "exit_ltp": 1689.9,
-              "new_entry": 1743.0,
-              "booked_pnl": 0.0
+              "from": 84500,
+              "to": 84400,
+              "exit_ltp": 71.92,
+              "new_entry": 112.72,
+              "booked_pnl": 918.6
             }
           ],
-          "net_booked_pnl": 0.0,
-          "realized_after": 0.0
+          "net_booked_pnl": 918.6,
+          "realized_after": -383.6
+        },
+        {
+          "roll_no": "Trail-5",
+          "time_ist": "10:45 AM IST",
+          "action": "WINNING TRAIL DOWN",
+          "spot": 84296.65,
+          "trigger": "84400 CE winning trail (-100 pts)",
+          "details": "84400 CE -> 84300 CE",
+          "legs_moved": [
+            {
+              "type": "CE",
+              "from": 84400,
+              "to": 84300,
+              "exit_ltp": 70.64,
+              "new_entry": 113.63,
+              "booked_pnl": 841.6
+            }
+          ],
+          "net_booked_pnl": 841.6,
+          "realized_after": 458.0
+        },
+        {
+          "roll_no": "Trail-6",
+          "time_ist": "01:19 PM IST",
+          "action": "WINNING TRAIL DOWN",
+          "spot": 84170.0,
+          "trigger": "84300 CE winning trail (-100 pts)",
+          "details": "84300 CE -> 84200 CE",
+          "legs_moved": [
+            {
+              "type": "CE",
+              "from": 84300,
+              "to": 84200,
+              "exit_ltp": 29.23,
+              "new_entry": 63.56,
+              "booked_pnl": 1688.0
+            }
+          ],
+          "net_booked_pnl": 1688.0,
+          "realized_after": 2146.0
+        },
+        {
+          "roll_no": "Trail-7",
+          "time_ist": "01:54 PM IST",
+          "action": "WINNING TRAIL DOWN",
+          "spot": 84065.91,
+          "trigger": "84200 CE winning trail (-100 pts)",
+          "details": "84200 CE -> 84100 CE",
+          "legs_moved": [
+            {
+              "type": "CE",
+              "from": 84200,
+              "to": 84100,
+              "exit_ltp": 19.65,
+              "new_entry": 50.63,
+              "booked_pnl": 878.2
+            }
+          ],
+          "net_booked_pnl": 878.2,
+          "realized_after": 3024.2
         }
       ],
-      "cum_pnl": -146849.8
+      "cum_pnl": -3771.2
     },
     "latest_by_index": {
       "NIFTY": {
@@ -2809,74 +2892,77 @@
         "date": "2026-12-10",
         "index": "SENSEX",
         "dte_mode": "0-DTE",
-        "initial_atm": 73800,
+        "initial_atm": 84600,
         "capital": 1000000,
         "lot_size": 20,
         "lots": 1,
         "qty": 20,
-        "realized_pnl": -147631.8,
+        "realized_pnl": -4553.2,
         "unrealized_pnl": 0.0,
-        "net_pnl": -147631.8,
+        "net_pnl": -4553.2,
         "peak_mtm": 0.0,
         "trail_locked": false,
         "rolls_done": 3,
         "max_rolls": 3,
-        "ce_rolls": 3,
+        "ce_rolls": 7,
         "pe_rolls": 3,
         "status": "CLOSED",
-        "spot": 73805.35,
-        "feed_time": "Exp: 2026-12-10 | 15:35:44 IST",
-        "source": "Groww Live API",
-        "updated_at_ist": "2026-12-10 15:35:42 IST",
-        "email_subject": "DDC-Fly SENSEX (0-DTE) MTM | Spot: 73,805 | Net: Rs -147,632",
-        "action_alert": "",
+        "spot": 83949.47,
+        "feed_time": "Exp: 2026-12-10 | 14:15:00 IST",
+        "source": "BS Reconstructed (Yahoo ^BSESN 1m \u00b7 VIX 14.52%)",
+        "updated_at_ist": "2026-12-10 14:15:00 IST",
+        "email_subject": "ACTION: DDC-FLY 0-DTE EXIT SENSEX | Spot: 83,949 | Net: Rs -4,553 (Reconstructed)",
+        "action_alert": "CIRCUIT BREAKER HIT @ 02:15 PM IST (Reconstructed from ^BSESN 1m Spot 83,949.47 & VIX 14.52%):\nNet MTM Rs -4,553.20 <= Rs -4,200 stop. Position closed safely without stale-strike distortion.",
         "ai_summary": "",
-        "raw_summary": "Strategy: DDC-Fly Paired (SENSEX 0-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 10 Dec 2026, 03:35 PM IST (Feed: Exp: 2026-12-10 | 15:35:44 IST | Spot: 73,805.35)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: CLOSED | Peak: Rs +0\nRealized P&L: Rs -147,631.80 | Unrealized MTM: Rs +0.00 | NET P&L: Rs -147,631.80\n\nDDC-Fly position already closed for today.\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
-        "entry_time_ist": "",
-        "exit_time_ist": "",
+        "raw_summary": "Strategy: DDC-Fly Paired (SENSEX 0-DTE | 1 Lot) | Source: BS Reconstructed (Yahoo ^BSESN 1m \u00b7 VIX 14.52%)\nNote: Original live Groww feed lacked Spot and mis-picked stale 73800 deep-ITM quotes; reconstructed from true ^BSESN 1m spot.\nEntry: 09:21 IST @ Spot 84,573.77 (ATM 84600 | Wings 83400/85800)\nExit: 14:15 IST @ Spot 83,949.47 | Rolls: 3/3 (+ 4 winning trails)\nFinal Net P&L: Rs -4,553.20\n\nBUY  20x 83400 PE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: -0.00 | MTM: Rs +0.00\nBUY  20x 85800 CE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: +0.00 | MTM: Rs +0.00\nSELL 20x 84500 PE | Entry: Rs 131.72 -> LTP: Rs 549.69 | Delta: -1.00 | MTM: Rs -8,359.40\nSELL 20x 84100 CE | Entry: Rs 50.63 -> LTP: Rs 11.53 | Delta: +0.15 | MTM: Rs +782.00\n\nCIRCUIT BREAKER HIT @ 02:15 PM IST (Reconstructed from ^BSESN 1m Spot 83,949.47 & VIX 14.52%):\nNet MTM Rs -4,553.20 <= Rs -4,200 stop. Position closed safely without stale-strike distortion.",
+        "entry_time_ist": "09:21 IST",
+        "exit_time_ist": "14:15 IST",
         "leg_reports": [
-          "DDC-Fly position already closed for today."
+          "BUY  20x 83400 PE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: -0.00 | MTM: Rs +0.00",
+          "BUY  20x 85800 CE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: +0.00 | MTM: Rs +0.00",
+          "SELL 20x 84500 PE | Entry: Rs 131.72 -> LTP: Rs 549.69 | Delta: -1.00 | MTM: Rs -8,359.40",
+          "SELL 20x 84100 CE | Entry: Rs 50.63 -> LTP: Rs 11.53 | Delta: +0.15 | MTM: Rs +782.00"
         ],
         "legs": [
           {
-            "strike": 72600,
+            "strike": 83400,
             "type": "PE",
             "side": "BUY",
             "qty": 20,
-            "entry": 1049.9,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
+            "entry": 0.05,
+            "ltp": 0.05,
+            "delta": -0.0,
+            "mtm": 0.0
           },
           {
-            "strike": 75000,
+            "strike": 85800,
             "type": "CE",
             "side": "BUY",
             "qty": 20,
-            "entry": 9525.29,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
+            "entry": 0.05,
+            "ltp": 0.05,
+            "delta": 0.0,
+            "mtm": 0.0
           },
           {
-            "strike": 74100,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 20,
-            "entry": 1450.6,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
-          },
-          {
-            "strike": 74100,
+            "strike": 84500,
             "type": "PE",
             "side": "SELL",
             "qty": 20,
-            "entry": 1743.0,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
+            "entry": 131.72,
+            "ltp": 549.69,
+            "delta": -1.0,
+            "mtm": -8359.4
+          },
+          {
+            "strike": 84100,
+            "type": "CE",
+            "side": "SELL",
+            "qty": 20,
+            "entry": 50.63,
+            "ltp": 11.53,
+            "delta": 0.15,
+            "mtm": 782.0
           }
         ],
         "roll_history": [
@@ -2884,88 +2970,168 @@
             "roll_no": 1,
             "time_ist": "09:28 AM IST",
             "action": "PAIRED SHIFT UP",
-            "spot": 73805.35,
-            "trigger": "73800 CE @ Rs 1592.00 (Delta 0.51)",
-            "details": "73800 -> 73900 Paired Straddle Shift",
+            "spot": 84742.94,
+            "trigger": "84600 CE @ Rs 215.36 (Delta 0.68)",
+            "details": "84600 -> 84700 Paired Straddle Shift",
             "legs_moved": [
               {
                 "type": "CE",
-                "from": 73800,
-                "to": 73900,
-                "exit_ltp": 1592.0,
-                "new_entry": 1543.9,
-                "booked_pnl": 0.0
+                "from": 84600,
+                "to": 84700,
+                "exit_ltp": 215.36,
+                "new_entry": 153.67,
+                "booked_pnl": -1925.4
               },
               {
                 "type": "PE",
-                "from": 73800,
-                "to": 73900,
-                "exit_ltp": 1586.65,
-                "new_entry": 0.01,
-                "booked_pnl": 0.0
+                "from": 84600,
+                "to": 84700,
+                "exit_ltp": 68.34,
+                "new_entry": 106.64,
+                "booked_pnl": 1456.4
               }
             ],
-            "net_booked_pnl": 0.0,
-            "realized_after": 0.0
+            "net_booked_pnl": -469.0,
+            "realized_after": -469.0
           },
           {
             "roll_no": 2,
-            "time_ist": "09:35 AM IST",
-            "action": "PAIRED SHIFT UP",
-            "spot": 73805.35,
-            "trigger": "73900 CE @ Rs 1543.90 (Delta 0.36)",
-            "details": "73900 -> 74000 Paired Straddle Shift",
+            "time_ist": "09:42 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "spot": 84497.58,
+            "trigger": "84700 PE @ Rs 249.42 (Delta -0.73)",
+            "details": "84700 -> 84600 Paired Straddle Shift",
             "legs_moved": [
               {
-                "type": "CE",
-                "from": 73900,
-                "to": 74000,
-                "exit_ltp": 1543.9,
-                "new_entry": 10525.12,
-                "booked_pnl": 0.0
+                "type": "PE",
+                "from": 84700,
+                "to": 84600,
+                "exit_ltp": 249.42,
+                "new_entry": 181.35,
+                "booked_pnl": -2855.6
               },
               {
-                "type": "PE",
-                "from": 73900,
-                "to": 74000,
-                "exit_ltp": 0.01,
-                "new_entry": 1689.9,
-                "booked_pnl": 0.0
+                "type": "CE",
+                "from": 84700,
+                "to": 84600,
+                "exit_ltp": 50.92,
+                "new_entry": 82.85,
+                "booked_pnl": 2055.0
               }
             ],
-            "net_booked_pnl": 0.0,
-            "realized_after": 0.0
+            "net_booked_pnl": -800.6,
+            "realized_after": -1269.6
           },
           {
             "roll_no": 3,
-            "time_ist": "09:42 AM IST",
-            "action": "PAIRED SHIFT UP",
-            "spot": 73805.35,
-            "trigger": "74000 CE @ Rs 10525.12 (Delta 0.23)",
-            "details": "74000 -> 74100 Paired Straddle Shift",
+            "time_ist": "09:49 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "spot": 84482.3,
+            "trigger": "84600 PE @ Rs 189.85 (Delta -0.64)",
+            "details": "84600 -> 84500 Paired Straddle Shift",
+            "legs_moved": [
+              {
+                "type": "PE",
+                "from": 84600,
+                "to": 84500,
+                "exit_ltp": 189.85,
+                "new_entry": 131.72,
+                "booked_pnl": -170.0
+              },
+              {
+                "type": "CE",
+                "from": 84600,
+                "to": 84500,
+                "exit_ltp": 75.98,
+                "new_entry": 117.85,
+                "booked_pnl": 137.4
+              }
+            ],
+            "net_booked_pnl": -32.6,
+            "realized_after": -1302.2
+          },
+          {
+            "roll_no": "Trail-4",
+            "time_ist": "09:56 AM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84374.65,
+            "trigger": "84500 CE winning trail (-100 pts)",
+            "details": "84500 CE -> 84400 CE",
             "legs_moved": [
               {
                 "type": "CE",
-                "from": 74000,
-                "to": 74100,
-                "exit_ltp": 10525.12,
-                "new_entry": 1450.6,
-                "booked_pnl": 0.0
-              },
-              {
-                "type": "PE",
-                "from": 74000,
-                "to": 74100,
-                "exit_ltp": 1689.9,
-                "new_entry": 1743.0,
-                "booked_pnl": 0.0
+                "from": 84500,
+                "to": 84400,
+                "exit_ltp": 71.92,
+                "new_entry": 112.72,
+                "booked_pnl": 918.6
               }
             ],
-            "net_booked_pnl": 0.0,
-            "realized_after": 0.0
+            "net_booked_pnl": 918.6,
+            "realized_after": -383.6
+          },
+          {
+            "roll_no": "Trail-5",
+            "time_ist": "10:45 AM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84296.65,
+            "trigger": "84400 CE winning trail (-100 pts)",
+            "details": "84400 CE -> 84300 CE",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 84400,
+                "to": 84300,
+                "exit_ltp": 70.64,
+                "new_entry": 113.63,
+                "booked_pnl": 841.6
+              }
+            ],
+            "net_booked_pnl": 841.6,
+            "realized_after": 458.0
+          },
+          {
+            "roll_no": "Trail-6",
+            "time_ist": "01:19 PM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84170.0,
+            "trigger": "84300 CE winning trail (-100 pts)",
+            "details": "84300 CE -> 84200 CE",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 84300,
+                "to": 84200,
+                "exit_ltp": 29.23,
+                "new_entry": 63.56,
+                "booked_pnl": 1688.0
+              }
+            ],
+            "net_booked_pnl": 1688.0,
+            "realized_after": 2146.0
+          },
+          {
+            "roll_no": "Trail-7",
+            "time_ist": "01:54 PM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84065.91,
+            "trigger": "84200 CE winning trail (-100 pts)",
+            "details": "84200 CE -> 84100 CE",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 84200,
+                "to": 84100,
+                "exit_ltp": 19.65,
+                "new_entry": 50.63,
+                "booked_pnl": 878.2
+              }
+            ],
+            "net_booked_pnl": 878.2,
+            "realized_after": 3024.2
           }
         ],
-        "cum_pnl": -146849.8
+        "cum_pnl": -3771.2
       }
     },
     "equity_curve": [
@@ -2990,8 +3156,8 @@
       {
         "date": "2026-12-10",
         "index": "SENSEX",
-        "net_pnl": -147631.8,
-        "cum_pnl": -146849.8
+        "net_pnl": -4553.2,
+        "cum_pnl": -3771.2
       }
     ],
     "sessions": [
@@ -2999,74 +3165,77 @@
         "date": "2026-12-10",
         "index": "SENSEX",
         "dte_mode": "0-DTE",
-        "initial_atm": 73800,
+        "initial_atm": 84600,
         "capital": 1000000,
         "lot_size": 20,
         "lots": 1,
         "qty": 20,
-        "realized_pnl": -147631.8,
+        "realized_pnl": -4553.2,
         "unrealized_pnl": 0.0,
-        "net_pnl": -147631.8,
+        "net_pnl": -4553.2,
         "peak_mtm": 0.0,
         "trail_locked": false,
         "rolls_done": 3,
         "max_rolls": 3,
-        "ce_rolls": 3,
+        "ce_rolls": 7,
         "pe_rolls": 3,
         "status": "CLOSED",
-        "spot": 73805.35,
-        "feed_time": "Exp: 2026-12-10 | 15:35:44 IST",
-        "source": "Groww Live API",
-        "updated_at_ist": "2026-12-10 15:35:42 IST",
-        "email_subject": "DDC-Fly SENSEX (0-DTE) MTM | Spot: 73,805 | Net: Rs -147,632",
-        "action_alert": "",
+        "spot": 83949.47,
+        "feed_time": "Exp: 2026-12-10 | 14:15:00 IST",
+        "source": "BS Reconstructed (Yahoo ^BSESN 1m \u00b7 VIX 14.52%)",
+        "updated_at_ist": "2026-12-10 14:15:00 IST",
+        "email_subject": "ACTION: DDC-FLY 0-DTE EXIT SENSEX | Spot: 83,949 | Net: Rs -4,553 (Reconstructed)",
+        "action_alert": "CIRCUIT BREAKER HIT @ 02:15 PM IST (Reconstructed from ^BSESN 1m Spot 83,949.47 & VIX 14.52%):\nNet MTM Rs -4,553.20 <= Rs -4,200 stop. Position closed safely without stale-strike distortion.",
         "ai_summary": "",
-        "raw_summary": "Strategy: DDC-Fly Paired (SENSEX 0-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 10 Dec 2026, 03:35 PM IST (Feed: Exp: 2026-12-10 | 15:35:44 IST | Spot: 73,805.35)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: CLOSED | Peak: Rs +0\nRealized P&L: Rs -147,631.80 | Unrealized MTM: Rs +0.00 | NET P&L: Rs -147,631.80\n\nDDC-Fly position already closed for today.\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
-        "entry_time_ist": "",
-        "exit_time_ist": "",
+        "raw_summary": "Strategy: DDC-Fly Paired (SENSEX 0-DTE | 1 Lot) | Source: BS Reconstructed (Yahoo ^BSESN 1m \u00b7 VIX 14.52%)\nNote: Original live Groww feed lacked Spot and mis-picked stale 73800 deep-ITM quotes; reconstructed from true ^BSESN 1m spot.\nEntry: 09:21 IST @ Spot 84,573.77 (ATM 84600 | Wings 83400/85800)\nExit: 14:15 IST @ Spot 83,949.47 | Rolls: 3/3 (+ 4 winning trails)\nFinal Net P&L: Rs -4,553.20\n\nBUY  20x 83400 PE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: -0.00 | MTM: Rs +0.00\nBUY  20x 85800 CE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: +0.00 | MTM: Rs +0.00\nSELL 20x 84500 PE | Entry: Rs 131.72 -> LTP: Rs 549.69 | Delta: -1.00 | MTM: Rs -8,359.40\nSELL 20x 84100 CE | Entry: Rs 50.63 -> LTP: Rs 11.53 | Delta: +0.15 | MTM: Rs +782.00\n\nCIRCUIT BREAKER HIT @ 02:15 PM IST (Reconstructed from ^BSESN 1m Spot 83,949.47 & VIX 14.52%):\nNet MTM Rs -4,553.20 <= Rs -4,200 stop. Position closed safely without stale-strike distortion.",
+        "entry_time_ist": "09:21 IST",
+        "exit_time_ist": "14:15 IST",
         "leg_reports": [
-          "DDC-Fly position already closed for today."
+          "BUY  20x 83400 PE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: -0.00 | MTM: Rs +0.00",
+          "BUY  20x 85800 CE | Entry: Rs 0.05 -> LTP: Rs 0.05 | Delta: +0.00 | MTM: Rs +0.00",
+          "SELL 20x 84500 PE | Entry: Rs 131.72 -> LTP: Rs 549.69 | Delta: -1.00 | MTM: Rs -8,359.40",
+          "SELL 20x 84100 CE | Entry: Rs 50.63 -> LTP: Rs 11.53 | Delta: +0.15 | MTM: Rs +782.00"
         ],
         "legs": [
           {
-            "strike": 72600,
+            "strike": 83400,
             "type": "PE",
             "side": "BUY",
             "qty": 20,
-            "entry": 1049.9,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
+            "entry": 0.05,
+            "ltp": 0.05,
+            "delta": -0.0,
+            "mtm": 0.0
           },
           {
-            "strike": 75000,
+            "strike": 85800,
             "type": "CE",
             "side": "BUY",
             "qty": 20,
-            "entry": 9525.29,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
+            "entry": 0.05,
+            "ltp": 0.05,
+            "delta": 0.0,
+            "mtm": 0.0
           },
           {
-            "strike": 74100,
-            "type": "CE",
-            "side": "SELL",
-            "qty": 20,
-            "entry": 1450.6,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
-          },
-          {
-            "strike": 74100,
+            "strike": 84500,
             "type": "PE",
             "side": "SELL",
             "qty": 20,
-            "entry": 1743.0,
-            "ltp": null,
-            "delta": null,
-            "mtm": null
+            "entry": 131.72,
+            "ltp": 549.69,
+            "delta": -1.0,
+            "mtm": -8359.4
+          },
+          {
+            "strike": 84100,
+            "type": "CE",
+            "side": "SELL",
+            "qty": 20,
+            "entry": 50.63,
+            "ltp": 11.53,
+            "delta": 0.15,
+            "mtm": 782.0
           }
         ],
         "roll_history": [
@@ -3074,88 +3243,168 @@
             "roll_no": 1,
             "time_ist": "09:28 AM IST",
             "action": "PAIRED SHIFT UP",
-            "spot": 73805.35,
-            "trigger": "73800 CE @ Rs 1592.00 (Delta 0.51)",
-            "details": "73800 -> 73900 Paired Straddle Shift",
+            "spot": 84742.94,
+            "trigger": "84600 CE @ Rs 215.36 (Delta 0.68)",
+            "details": "84600 -> 84700 Paired Straddle Shift",
             "legs_moved": [
               {
                 "type": "CE",
-                "from": 73800,
-                "to": 73900,
-                "exit_ltp": 1592.0,
-                "new_entry": 1543.9,
-                "booked_pnl": 0.0
+                "from": 84600,
+                "to": 84700,
+                "exit_ltp": 215.36,
+                "new_entry": 153.67,
+                "booked_pnl": -1925.4
               },
               {
                 "type": "PE",
-                "from": 73800,
-                "to": 73900,
-                "exit_ltp": 1586.65,
-                "new_entry": 0.01,
-                "booked_pnl": 0.0
+                "from": 84600,
+                "to": 84700,
+                "exit_ltp": 68.34,
+                "new_entry": 106.64,
+                "booked_pnl": 1456.4
               }
             ],
-            "net_booked_pnl": 0.0,
-            "realized_after": 0.0
+            "net_booked_pnl": -469.0,
+            "realized_after": -469.0
           },
           {
             "roll_no": 2,
-            "time_ist": "09:35 AM IST",
-            "action": "PAIRED SHIFT UP",
-            "spot": 73805.35,
-            "trigger": "73900 CE @ Rs 1543.90 (Delta 0.36)",
-            "details": "73900 -> 74000 Paired Straddle Shift",
+            "time_ist": "09:42 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "spot": 84497.58,
+            "trigger": "84700 PE @ Rs 249.42 (Delta -0.73)",
+            "details": "84700 -> 84600 Paired Straddle Shift",
             "legs_moved": [
               {
-                "type": "CE",
-                "from": 73900,
-                "to": 74000,
-                "exit_ltp": 1543.9,
-                "new_entry": 10525.12,
-                "booked_pnl": 0.0
+                "type": "PE",
+                "from": 84700,
+                "to": 84600,
+                "exit_ltp": 249.42,
+                "new_entry": 181.35,
+                "booked_pnl": -2855.6
               },
               {
-                "type": "PE",
-                "from": 73900,
-                "to": 74000,
-                "exit_ltp": 0.01,
-                "new_entry": 1689.9,
-                "booked_pnl": 0.0
+                "type": "CE",
+                "from": 84700,
+                "to": 84600,
+                "exit_ltp": 50.92,
+                "new_entry": 82.85,
+                "booked_pnl": 2055.0
               }
             ],
-            "net_booked_pnl": 0.0,
-            "realized_after": 0.0
+            "net_booked_pnl": -800.6,
+            "realized_after": -1269.6
           },
           {
             "roll_no": 3,
-            "time_ist": "09:42 AM IST",
-            "action": "PAIRED SHIFT UP",
-            "spot": 73805.35,
-            "trigger": "74000 CE @ Rs 10525.12 (Delta 0.23)",
-            "details": "74000 -> 74100 Paired Straddle Shift",
+            "time_ist": "09:49 AM IST",
+            "action": "PAIRED SHIFT DOWN",
+            "spot": 84482.3,
+            "trigger": "84600 PE @ Rs 189.85 (Delta -0.64)",
+            "details": "84600 -> 84500 Paired Straddle Shift",
+            "legs_moved": [
+              {
+                "type": "PE",
+                "from": 84600,
+                "to": 84500,
+                "exit_ltp": 189.85,
+                "new_entry": 131.72,
+                "booked_pnl": -170.0
+              },
+              {
+                "type": "CE",
+                "from": 84600,
+                "to": 84500,
+                "exit_ltp": 75.98,
+                "new_entry": 117.85,
+                "booked_pnl": 137.4
+              }
+            ],
+            "net_booked_pnl": -32.6,
+            "realized_after": -1302.2
+          },
+          {
+            "roll_no": "Trail-4",
+            "time_ist": "09:56 AM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84374.65,
+            "trigger": "84500 CE winning trail (-100 pts)",
+            "details": "84500 CE -> 84400 CE",
             "legs_moved": [
               {
                 "type": "CE",
-                "from": 74000,
-                "to": 74100,
-                "exit_ltp": 10525.12,
-                "new_entry": 1450.6,
-                "booked_pnl": 0.0
-              },
-              {
-                "type": "PE",
-                "from": 74000,
-                "to": 74100,
-                "exit_ltp": 1689.9,
-                "new_entry": 1743.0,
-                "booked_pnl": 0.0
+                "from": 84500,
+                "to": 84400,
+                "exit_ltp": 71.92,
+                "new_entry": 112.72,
+                "booked_pnl": 918.6
               }
             ],
-            "net_booked_pnl": 0.0,
-            "realized_after": 0.0
+            "net_booked_pnl": 918.6,
+            "realized_after": -383.6
+          },
+          {
+            "roll_no": "Trail-5",
+            "time_ist": "10:45 AM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84296.65,
+            "trigger": "84400 CE winning trail (-100 pts)",
+            "details": "84400 CE -> 84300 CE",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 84400,
+                "to": 84300,
+                "exit_ltp": 70.64,
+                "new_entry": 113.63,
+                "booked_pnl": 841.6
+              }
+            ],
+            "net_booked_pnl": 841.6,
+            "realized_after": 458.0
+          },
+          {
+            "roll_no": "Trail-6",
+            "time_ist": "01:19 PM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84170.0,
+            "trigger": "84300 CE winning trail (-100 pts)",
+            "details": "84300 CE -> 84200 CE",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 84300,
+                "to": 84200,
+                "exit_ltp": 29.23,
+                "new_entry": 63.56,
+                "booked_pnl": 1688.0
+              }
+            ],
+            "net_booked_pnl": 1688.0,
+            "realized_after": 2146.0
+          },
+          {
+            "roll_no": "Trail-7",
+            "time_ist": "01:54 PM IST",
+            "action": "WINNING TRAIL DOWN",
+            "spot": 84065.91,
+            "trigger": "84200 CE winning trail (-100 pts)",
+            "details": "84200 CE -> 84100 CE",
+            "legs_moved": [
+              {
+                "type": "CE",
+                "from": 84200,
+                "to": 84100,
+                "exit_ltp": 19.65,
+                "new_entry": 50.63,
+                "booked_pnl": 878.2
+              }
+            ],
+            "net_booked_pnl": 878.2,
+            "realized_after": 3024.2
           }
         ],
-        "cum_pnl": -146849.8
+        "cum_pnl": -3771.2
       },
       {
         "date": "2026-12-09",
@@ -3176,7 +3425,7 @@
         "ce_rolls": 11,
         "pe_rolls": 3,
         "status": "CLOSED",
-        "spot": 73805.35,
+        "spot": 84512.45,
         "feed_time": "Exp: 2026-12-09 | 15:35:47 IST",
         "source": "Groww Live API",
         "updated_at_ist": "2026-12-09 15:35:46 IST",
