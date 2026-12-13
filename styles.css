@@ -359,8 +359,9 @@ body {
 
 .pick-sym-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 }
 
 .pick-rank {

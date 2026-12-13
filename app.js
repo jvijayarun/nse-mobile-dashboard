@@ -178,6 +178,15 @@ function renderEquityTab() {
   const picks = (opt2.picks || []).filter((p) => !q || p.symbol.toUpperCase().includes(q));
   const keepCnt = picks.filter((p) => (p.action || "KEEP") === "KEEP").length;
   const sellCnt = picks.filter((p) => p.action === "SELL").length;
+  const carryCnt = picks.filter((p) => p.origin === "CARRY").length;
+  const newCnt = picks.filter((p) => p.origin === "NEW").length;
+
+  const originBadgeHtml = (p) => {
+    if (p.origin === "NEW") return `<span class="badge badge-blue">NEW</span>`;
+    if (p.origin === "CARRY") return `<span class="badge badge-amber">CARRY-OVER</span>`;
+    if (p.origin === "HEDGE") return `<span class="badge badge-amber">HEDGE</span>`;
+    return "";
+  };
 
   // Mobile cards list
   const mobEl = document.getElementById("opt2MobileList");
@@ -196,6 +205,7 @@ function renderEquityTab() {
               <div class="pick-sym-wrap">
                 <span class="pick-rank mono">#${p.rank}</span>
                 <span class="pick-sym">${esc(p.symbol)}</span>
+                ${originBadgeHtml(p)}
                 <span class="badge ${actCls}">${esc(act)}</span>
                 <span class="badge badge-blue">${fmtPct(p.score_pct)}</span>
               </div>
@@ -219,7 +229,7 @@ function renderEquityTab() {
       }).join("") +
       `
       <div class="mobile-total-bar num">
-        <span>Total Option 2 P&amp;L (${keepCnt} Keep · ${sellCnt} Sell)</span>
+        <span>Total Option 2 P&amp;L (${keepCnt} Keep · ${sellCnt} Sell · ${carryCnt} Carry · ${newCnt} New)</span>
         <span class="${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</span>
       </div>`;
   }
@@ -231,7 +241,12 @@ function renderEquityTab() {
     return `
     <tr>
       <td class="mono muted">${p.rank}</td>
-      <td><strong>${esc(p.symbol)}</strong></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong>${esc(p.symbol)}</strong>
+          ${originBadgeHtml(p)}
+        </div>
+      </td>
       <td class="num">₹${esc(p.fri_close ?? p.rec_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(p.rec_date))})</span></td>
       <td class="num">₹${esc(p.rec_price)} <span class="muted" style="font-size:0.72rem;">(3 PM)</span></td>
       <td class="num">₹${esc(p.close)}${p.price_time_ist ? ` <span class="muted" style="font-size:0.71rem;">(${esc(p.price_time_ist)})</span>` : ""}</td>
@@ -249,7 +264,7 @@ function renderEquityTab() {
   document.getElementById("opt2TableFoot").innerHTML = `
     <tr>
       <td colspan="2">Total Portfolio P&amp;L (${fmtRs(opt2.total_alloc_rs)})</td>
-      <td class="num" colspan="3">Initiated: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM</td>
+      <td class="num" colspan="3">Initiated: ${esc(fmtDate(opt2.rec_date))} @ 3:00 PM · ${carryCnt} Carry · ${newCnt} New</td>
       <td class="num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} (${fmtPct(opt2.total_mtm_pct)})</td>
       <td style="font-size:0.74rem;">${keepCnt} Keep · ${sellCnt} Sell</td>
       <td colspan="2"></td>
