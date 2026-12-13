@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a0f1c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>NSE Mobile Desk · Cash-Equity & DDC-Fly</title>
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <header class="app-header">
@@ -45,7 +45,7 @@
 
       <div class="hero-card" id="opt2Hero"></div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>Option 2 · Top-15 Momentum Picks</h2>
@@ -56,7 +56,7 @@
 
         <div class="sub-tabs" id="opt2SubTabs">
           <button class="sub-tab active" data-opt2sub="open" id="opt2OpenTabBtn" type="button">Open Holdings (15)</button>
-          <button class="sub-tab" data-opt2sub="sold" id="opt2SoldTabBtn" type="button">Sold Stocks · Last Week (0)</button>
+          <button class="sub-tab" data-opt2sub="sold" id="opt2SoldTabBtn" type="button">Sold History (0)</button>
         </div>
 
         <div id="opt2OpenPane">
@@ -91,8 +91,9 @@
                 <tr>
                   <th>#</th>
                   <th>Symbol</th>
+                  <th class="num">Rec Price (Orig Fri)</th>
                   <th class="num">Initiated (Orig 3 PM)</th>
-                  <th class="num">Sold @ Rebalance (3 PM)</th>
+                  <th class="num">Sold @ Exit (3 PM)</th>
                   <th class="num">Alloc ₹</th>
                   <th class="num">Realized P&amp;L ₹ / %</th>
                 </tr>
@@ -104,7 +105,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>&#9889; ₹50,000 Buffer &middot; Mid-Week Momentum (3 PM)</h2>
@@ -114,7 +115,7 @@
         <div id="bufferContent"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>Option 3 · Half-1 Mom60 &amp; Half-2 Dip-Buy</h2>
@@ -124,7 +125,7 @@
         <div id="opt3Content"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>Option 2 Historical Backtest</h2>
@@ -150,7 +151,7 @@
     <section id="tab-ddcfly" class="tab-panel">
       <div class="kpi-grid" id="ddcSummaryKpis"></div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>Latest Index Sessions &amp; Email Alerts</h2>
@@ -160,7 +161,7 @@
         <div class="ddc-cards-grid" id="ddcLatestCards"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>DDC-Fly Cumulative P&amp;L Curve</h2>
@@ -170,7 +171,7 @@
         <div class="chart-box" id="ddcChartBox"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="opt2Card">
         <div class="card-head">
           <div>
             <h2>Daily DDC-Fly Trade Ledger</h2>
@@ -191,6 +192,6 @@
     <span>Synced via GitHub Actions &bull; Static mobile mirror &bull; Zero secrets stored</span>
   </footer>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

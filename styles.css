@@ -383,6 +383,8 @@ body {
 
 .pick-mtm-col {
   text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pick-mtm-rs {

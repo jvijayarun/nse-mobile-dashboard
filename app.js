@@ -155,10 +155,10 @@ function renderEquityTab() {
       <div class="hero-stat-val num ${mtmCls}">${fmtRs(opt2.total_mtm_rs, true)} <span style="font-size:0.86rem;">(${fmtPct(opt2.total_mtm_pct)})</span></div>
       <div class="hero-stat-sub">Original entry basis · ${allCarryCnt} Carry · ${allNewCnt} New</div>
     </div>
-    <div>
-      <div class="hero-stat-label">Last Week Sold P&amp;L (${soldSum.count} SELL Exits)</div>
+    <div id="heroSoldBox" role="button" tabindex="0" style="cursor:pointer;" title="Click to open Sold History">
+      <div class="hero-stat-label">Last Week Sold P&amp;L (${soldSum.count} SELL Exits) <span style="color:var(--accent);font-weight:700;">View &darr;</span></div>
       <div class="hero-stat-val num ${soldCls}">${fmtRs(soldSum.total_pnl_rs, true)} <span style="font-size:0.86rem;">(${fmtPct(soldSum.total_pnl_pct)})</span></div>
-      <div class="hero-stat-sub">Realized ${esc(fmtDate(soldSum.rebalance_date))} · Alloc ${fmtRs(soldSum.total_alloc_rs)}</div>
+      <div class="hero-stat-sub">Realized ${esc(fmtDate(soldSum.rebalance_date))} · Tap for prices &amp; history</div>
     </div>
     <div>
       <div class="hero-stat-label">Latest Rebalance / Next</div>
@@ -186,9 +186,28 @@ function renderEquityTab() {
   const newCnt = picks.filter((p) => p.origin === "NEW").length;
 
   document.getElementById("opt2OpenTabBtn").textContent = `Open Holdings (${allOpenPicks.length})`;
-  document.getElementById("opt2SoldTabBtn").textContent = `Sold Stocks (${soldAll.length})`;
+  document.getElementById("opt2SoldTabBtn").textContent = `Sold History (${soldAll.length})`;
+  document.querySelectorAll("#opt2SubTabs .sub-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.opt2sub === state.opt2Sub);
+  });
   document.getElementById("opt2OpenPane").style.display = state.opt2Sub === "open" ? "block" : "none";
   document.getElementById("opt2SoldPane").style.display = state.opt2Sub === "sold" ? "block" : "none";
+
+  const heroSoldBox = document.getElementById("heroSoldBox");
+  if (heroSoldBox) {
+    const openSold = () => {
+      state.opt2Sub = "sold";
+      renderEquityTab();
+      document.getElementById("opt2Card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    heroSoldBox.onclick = openSold;
+    heroSoldBox.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openSold();
+      }
+    };
+  }
 
   const originBadgeHtml = (p) => {
     const badges = [];
@@ -272,13 +291,17 @@ function renderEquityTab() {
     </tr>
   `;
 
-  // Sold Stocks Tab (Realized P&L for recommended SELL exits only)
+  // Sold History Tab (Realized P&L across all recommended SELL exits since 04-Dec-2026)
+  const cumSoldAlloc = soldAll.reduce((a, s) => a + Number(s.alloc_rs || 0), 0);
+  const cumSoldPnl = soldAll.reduce((a, s) => a + Number(s.pnl_rs || 0), 0);
+  const cumSoldPct = cumSoldAlloc > 0 ? (cumSoldPnl / cumSoldAlloc) * 100.0 : 0.0;
+  const cumSoldCls = signCls(cumSoldPnl);
   document.getElementById("opt2SoldMeta").textContent =
-    `Last week realized P&L (${fmtDate(soldSum.rebalance_date)}) considers only the ${soldSum.count} recommended SELL exit(s) · Total: ${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)})`;
+    `All closed SELL exits since 04-Dec-2026 · Last week (${fmtDate(soldSum.rebalance_date)}): ${soldSum.count} exits, ${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)}) · Cumulative: ${fmtRs(cumSoldPnl, true)} (${fmtPct(cumSoldPct)})`;
   const soldMobEl = document.getElementById("opt2SoldMobileList");
   if (!soldFiltered.length) {
     soldMobEl.innerHTML = `<div class="muted" style="padding:10px 0;">No sold exits recorded yet.</div>`;
-    document.getElementById("opt2SoldTableBody").innerHTML = `<tr><td colspan="6" class="muted">No sold exits recorded yet.</td></tr>`;
+    document.getElementById("opt2SoldTableBody").innerHTML = `<tr><td colspan="7" class="muted">No sold exits recorded yet.</td></tr>`;
     document.getElementById("opt2SoldTableFoot").innerHTML = "";
   } else {
     soldMobEl.innerHTML =
@@ -292,7 +315,7 @@ function renderEquityTab() {
                 <span class="badge badge-red">SOLD</span>
               </div>
               <div class="pick-prices num">
-                Init ₹${esc(s.entry_price)} (${esc(fmtDate(s.entry_date))}) &rarr; Sold ₹${esc(s.exit_price)} (${esc(fmtDate(s.exit_date))})
+                Rec ₹${esc(s.entry_fri_close ?? s.entry_price)} · Init ₹${esc(s.entry_price)} (${esc(fmtDate(s.entry_date))}) &rarr; Sold ₹${esc(s.exit_price)} (${esc(fmtDate(s.exit_date))})
               </div>
             </div>
             <div class="pick-mtm-col num">
@@ -304,7 +327,7 @@ function renderEquityTab() {
       `).join("") +
       `
       <div class="mobile-total-bar num">
-        <span>Last Week Realized P&amp;L (${soldSum.count} Sold Stocks)</span>
+        <span>Last Week Realized (${soldSum.count} Sold) · Cumul. (${soldAll.length})</span>
         <span class="${soldCls}">${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)})</span>
       </div>`;
 
@@ -312,6 +335,7 @@ function renderEquityTab() {
       <tr>
         <td class="mono muted">${i + 1}</td>
         <td><div style="display:flex;align-items:center;gap:6px;"><strong>${esc(s.symbol)}</strong><span class="badge badge-red">SOLD</span></div></td>
+        <td class="num">₹${esc(s.entry_fri_close ?? s.entry_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(s.entry_date))})</span></td>
         <td class="num">₹${esc(s.entry_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(s.entry_date))} 3 PM)</span></td>
         <td class="num">₹${esc(s.exit_price)} <span class="muted" style="font-size:0.72rem;">(${esc(fmtDate(s.exit_date))} 3 PM)</span></td>
         <td class="num">${fmtRs(s.alloc_rs)}</td>
@@ -321,10 +345,16 @@ function renderEquityTab() {
 
     document.getElementById("opt2SoldTableFoot").innerHTML = `
       <tr>
-        <td colspan="4">Last Week Realized P&amp;L (${soldSum.count} Recommended SELL Stocks on ${esc(fmtDate(soldSum.rebalance_date))})</td>
+        <td colspan="5">Last Week Realized P&amp;L (${soldSum.count} SELL Stocks on ${esc(fmtDate(soldSum.rebalance_date))})</td>
         <td class="num">${fmtRs(soldSum.total_alloc_rs)}</td>
         <td class="num ${soldCls}">${fmtRs(soldSum.total_pnl_rs, true)} (${fmtPct(soldSum.total_pnl_pct)})</td>
       </tr>
+      ${soldAll.length > soldSum.count ? `
+      <tr>
+        <td colspan="5">Cumulative All-Time Realized P&amp;L (${soldAll.length} Sold Exits since 04-Dec-2026)</td>
+        <td class="num">${fmtRs(cumSoldAlloc)}</td>
+        <td class="num ${cumSoldCls}">${fmtRs(cumSoldPnl, true)} (${fmtPct(cumSoldPct)})</td>
+      </tr>` : ""}
     `;
   }
 
