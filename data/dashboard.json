@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-18 15:56:47 IST",
+  "generated_at_ist": "2026-12-20 20:36:40 IST",
   "indices": [
     {
       "name": "NIFTY 50",
@@ -19,31 +19,31 @@
     },
     {
       "name": "SENSEX",
-      "price": 83912.12,
+      "price": 83654.4,
       "prev_close": 83586.55,
-      "change": 325.57,
-      "change_pct": 0.39,
-      "time_ist": "18-Dec 03:41 PM"
+      "change": 67.85,
+      "change_pct": 0.08,
+      "time_ist": "18-Dec 03:42 PM"
     },
     {
       "name": "GOLD 24K (CHN/g)",
-      "price": 12737.0,
-      "prev_close": 12764.0,
-      "change": -27.0,
-      "change_pct": -0.21,
+      "price": 12748.0,
+      "prev_close": 12748.0,
+      "change": 0.0,
+      "change_pct": 0.0,
       "prefix": "\u20b9",
       "unit": "/g",
-      "time_ist": "2026-12-18"
+      "time_ist": "2026-12-20"
     },
     {
       "name": "GOLD 22K (CHN/g)",
-      "price": 11676.0,
-      "prev_close": 11700.0,
-      "change": -24.0,
-      "change_pct": -0.21,
+      "price": 11686.0,
+      "prev_close": 11686.0,
+      "change": 0.0,
+      "change_pct": 0.0,
       "prefix": "\u20b9",
       "unit": "/g",
-      "time_ist": "2026-12-18"
+      "time_ist": "2026-12-20"
     },
     {
       "name": "SILVER (CHN/g)",
@@ -53,14 +53,14 @@
       "change_pct": 0.0,
       "prefix": "\u20b9",
       "unit": "/g",
-      "time_ist": "2026-12-18"
+      "time_ist": "2026-12-20"
     }
   ],
   "equity": {
     "as_of_date": "2026-12-18",
     "market_time_ist": "18-Dec-2026 03:41 PM IST",
-    "fetched_at_ist": "18-Dec-2026 03:56:50 PM IST",
-    "generated_at_ist": "2026-12-18 15:56:50 IST",
+    "fetched_at_ist": "20-Dec-2026 08:36:43 PM IST",
+    "generated_at_ist": "2026-12-20 20:36:43 IST",
     "loaded_symbols": 149,
     "regime": {
       "as_of_date": "2026-12-18",
@@ -69,8 +69,8 @@
       "nifty_sma200": 24012.68,
       "nifty_above_50dma": true,
       "nifty_above_200dma": true,
-      "gold_close": 102.39,
-      "gold_sma100": 117.7,
+      "gold_close": 102.54,
+      "gold_sma100": 117.71,
       "gold_above_100dma": false
     },
     "option2": {
@@ -79,8 +79,8 @@
       "next_rebalance_date": "2026-12-25",
       "allocation_pct_each": 6.67,
       "total_alloc_rs": 100005.0,
-      "total_mtm_rs": 2652.0,
-      "total_mtm_pct": 2.65,
+      "total_mtm_rs": 2615.0,
+      "total_mtm_pct": 2.61,
       "last_week_sold_summary": {
         "rebalance_date": "2026-12-18",
         "count": 2,
@@ -165,19 +165,19 @@
           "rec_time": "15:00 IST",
           "fri_close": 480.05,
           "rec_price": 476.45,
-          "close": 513.2,
+          "close": 513.75,
           "price_time_ist": "18-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 514.0,
-          "mtm_pct": 7.71,
+          "mtm_rs": 522.0,
+          "mtm_pct": 7.83,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
           "action_reason": "Since 04-Dec 3 PM",
-          "score_pct": 74.14,
-          "r20_pct": 39.8,
-          "r60_pct": 53.4,
-          "r120_pct": 184.31
+          "score_pct": 74.33,
+          "r20_pct": 39.95,
+          "r60_pct": 53.56,
+          "r120_pct": 184.61
         },
         {
           "rank": 2,
@@ -187,19 +187,19 @@
           "rec_time": "15:00 IST",
           "fri_close": 439.9,
           "rec_price": 439.15,
-          "close": 442.85,
+          "close": 441.75,
           "price_time_ist": "18-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 56.0,
-          "mtm_pct": 0.84,
+          "mtm_rs": 39.0,
+          "mtm_pct": 0.59,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
           "action_reason": "Since 04-Dec 3 PM",
-          "score_pct": 67.4,
-          "r20_pct": 21.01,
-          "r60_pct": 76.22,
-          "r120_pct": 142.51
+          "score_pct": 66.98,
+          "r20_pct": 20.71,
+          "r60_pct": 75.79,
+          "r120_pct": 141.91
         },
         {
           "rank": 3,
@@ -297,19 +297,19 @@
           "rec_time": "15:00 IST",
           "fri_close": 174.6,
           "rec_price": 174.6,
-          "close": 167.88,
+          "close": 167.01,
           "price_time_ist": "18-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -257.0,
-          "mtm_pct": -3.85,
+          "mtm_rs": -290.0,
+          "mtm_pct": -4.35,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
           "action_reason": "Since 04-Dec 3 PM",
-          "score_pct": 30.21,
-          "r20_pct": -1.35,
-          "r60_pct": 19.86,
-          "r120_pct": 114.02
+          "score_pct": 29.53,
+          "r20_pct": -1.86,
+          "r60_pct": 19.24,
+          "r120_pct": 112.91
         },
         {
           "rank": 8,
@@ -427,21 +427,21 @@
           "rec_date": "2026-12-18",
           "rebalance_date": "2026-12-18",
           "rec_time": "15:00 IST",
-          "fri_close": 246.12,
+          "fri_close": 246.0,
           "rec_price": 244.6,
-          "close": 246.12,
+          "close": 246.0,
           "price_time_ist": "18-Dec 03:30 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 41.0,
-          "mtm_pct": 0.62,
+          "mtm_rs": 38.0,
+          "mtm_pct": 0.57,
           "origin": "NEW",
           "origin_label": "New (18-Dec)",
           "action": "KEEP",
           "action_reason": "New @ 18-Dec 3 PM",
-          "score_pct": 20.86,
-          "r20_pct": 11.42,
-          "r60_pct": 29.14,
-          "r120_pct": 23.19
+          "score_pct": 20.8,
+          "r20_pct": 11.37,
+          "r60_pct": 29.07,
+          "r120_pct": 23.13
         },
         {
           "rank": 14,
@@ -473,19 +473,19 @@
           "rec_time": "15:00 IST",
           "fri_close": 268.7,
           "rec_price": 268.7,
-          "close": 269.65,
+          "close": 270.0,
           "price_time_ist": "18-Dec 03:29 PM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 24.0,
-          "mtm_pct": 0.35,
+          "mtm_rs": 32.0,
+          "mtm_pct": 0.48,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
           "action_reason": "Since 04-Dec 3 PM",
-          "score_pct": 19.81,
-          "r20_pct": 4.17,
-          "r60_pct": 23.04,
-          "r120_pct": 44.62
+          "score_pct": 19.97,
+          "r20_pct": 4.31,
+          "r60_pct": 23.2,
+          "r120_pct": 44.81
         }
       ]
     },
@@ -505,18 +505,13 @@
         "picks": [
           {
             "symbol": "CUPID",
-            "close": 442.85,
-            "r60_pct": 76.22
+            "close": 441.75,
+            "r60_pct": 75.79
           },
           {
             "symbol": "RATNAVEER",
-            "close": 513.2,
-            "r60_pct": 53.4
-          },
-          {
-            "symbol": "INDOMIM",
-            "close": 1609.4,
-            "r60_pct": 38.57
+            "close": 513.75,
+            "r60_pct": 53.56
           },
           {
             "symbol": "ATHERENERG",
@@ -527,6 +522,11 @@
             "symbol": "BSE",
             "close": 4317.1,
             "r60_pct": 36.57
+          },
+          {
+            "symbol": "INDOMIM",
+            "close": 1584.0,
+            "r60_pct": 36.38
           },
           {
             "symbol": "LAURUSLABS",
@@ -545,8 +545,8 @@
           },
           {
             "symbol": "GROWW",
-            "close": 246.12,
-            "r60_pct": 29.14
+            "close": 246.0,
+            "r60_pct": 29.07
           },
           {
             "symbol": "MCX",
@@ -564,11 +564,11 @@
     "backtests": {
       "10m": {
         "kpis": {
-          "total_return_pct": -2.46,
+          "total_return_pct": -2.49,
           "nifty_return_pct": 1.01,
-          "final_capital_rs": 97543.0,
-          "net_profit_rs": -2457.0,
-          "cagr_pct": -2.91,
+          "final_capital_rs": 97510.0,
+          "net_profit_rs": -2490.0,
+          "cagr_pct": -2.95,
           "max_dd_pct": -15.25,
           "win_weeks_pct": 59.1,
           "profitable_months": 6,
@@ -837,17 +837,17 @@
           },
           {
             "date": "2026-12-18",
-            "strategy": 97543.0,
+            "strategy": 97510.0,
             "nifty": 101011.0,
-            "dd_pct": -6.07
+            "dd_pct": -6.11
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 5.53,
+            "ret_pct": 5.5,
             "nifty_pct": 0.47,
-            "alpha_pct": 5.06,
+            "alpha_pct": 5.03,
             "weeks": 3,
             "main_regime": "STOCKS"
           },
@@ -943,8 +943,8 @@
               "LAURUSLABS",
               "DIVISLAB"
             ],
-            "ret_pct": 0.88,
-            "equity_rs": 97543.0
+            "ret_pct": 0.84,
+            "equity_rs": 97510.0
           },
           {
             "entry_date": "2026-12-04",
@@ -1230,11 +1230,11 @@
       },
       "3y": {
         "kpis": {
-          "total_return_pct": 69.33,
+          "total_return_pct": 69.27,
           "nifty_return_pct": 7.15,
-          "final_capital_rs": 169328.0,
-          "net_profit_rs": 69328.0,
-          "cagr_pct": 23.74,
+          "final_capital_rs": 169271.0,
+          "net_profit_rs": 69271.0,
+          "cagr_pct": 23.73,
           "max_dd_pct": -15.79,
           "win_weeks_pct": 61.2,
           "profitable_months": 19,
@@ -2013,17 +2013,17 @@
           },
           {
             "date": "2026-12-18",
-            "strategy": 169328.0,
+            "strategy": 169271.0,
             "nifty": 107155.0,
-            "dd_pct": -6.67
+            "dd_pct": -6.7
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 5.53,
+            "ret_pct": 5.5,
             "nifty_pct": 0.47,
-            "alpha_pct": 5.06,
+            "alpha_pct": 5.03,
             "weeks": 3,
             "main_regime": "STOCKS"
           },
@@ -2271,8 +2271,8 @@
               "LAURUSLABS",
               "DIVISLAB"
             ],
-            "ret_pct": 0.88,
-            "equity_rs": 169328.0
+            "ret_pct": 0.84,
+            "equity_rs": 169271.0
           },
           {
             "entry_date": "2026-12-04",
