@@ -1,29 +1,29 @@
 {
-  "generated_at_ist": "2026-12-21 10:14:49 IST",
+  "generated_at_ist": "2026-12-21 10:21:45 IST",
   "indices": [
     {
       "name": "NIFTY 50",
-      "price": 25572.4,
+      "price": 25568.0,
       "prev_close": 25728.55,
-      "change": -156.15,
-      "change_pct": -0.61,
-      "time_ist": "21-Dec 10:14 AM"
+      "change": -160.55,
+      "change_pct": -0.62,
+      "time_ist": "21-Dec 10:21 AM"
     },
     {
       "name": "BANK NIFTY",
-      "price": 63243.4,
+      "price": 63269.8,
       "prev_close": 63909.6,
-      "change": -666.2,
-      "change_pct": -1.04,
-      "time_ist": "21-Dec 10:14 AM"
+      "change": -639.8,
+      "change_pct": -1.0,
+      "time_ist": "21-Dec 10:21 AM"
     },
     {
       "name": "SENSEX",
-      "price": 83348.97,
+      "price": 83247.4,
       "prev_close": 83654.4,
-      "change": -305.43,
-      "change_pct": -0.37,
-      "time_ist": "21-Dec 09:59 AM"
+      "change": -407.0,
+      "change_pct": -0.49,
+      "time_ist": "21-Dec 10:06 AM"
     },
     {
       "name": "GOLD 24K (CHN/g)",
@@ -58,18 +58,18 @@
   ],
   "equity": {
     "as_of_date": "2026-12-21",
-    "market_time_ist": "21-Dec-2026 10:14 AM IST",
-    "fetched_at_ist": "21-Dec-2026 10:14:52 AM IST",
-    "generated_at_ist": "2026-12-21 10:14:52 IST",
+    "market_time_ist": "21-Dec-2026 10:21 AM IST",
+    "fetched_at_ist": "21-Dec-2026 10:21:48 AM IST",
+    "generated_at_ist": "2026-12-21 10:21:48 IST",
     "loaded_symbols": 149,
     "regime": {
       "as_of_date": "2026-12-21",
-      "nifty_close": 25570.75,
-      "nifty_sma50": 24563.37,
-      "nifty_sma200": 24013.12,
+      "nifty_close": 25568.8,
+      "nifty_sma50": 24563.33,
+      "nifty_sma200": 24013.11,
       "nifty_above_50dma": true,
       "nifty_above_200dma": true,
-      "gold_close": 102.77,
+      "gold_close": 102.81,
       "gold_sma100": 117.71,
       "gold_above_100dma": false
     },
@@ -79,8 +79,8 @@
       "next_rebalance_date": "2026-12-25",
       "allocation_pct_each": 6.67,
       "total_alloc_rs": 100005.0,
-      "total_mtm_rs": 1588.0,
-      "total_mtm_pct": 1.59,
+      "total_mtm_rs": 1525.0,
+      "total_mtm_pct": 1.52,
       "last_week_sold_summary": {
         "rebalance_date": "2026-12-18",
         "count": 2,
@@ -165,11 +165,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 480.05,
           "rec_price": 476.45,
-          "close": 514.9,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 515.15,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 538.0,
-          "mtm_pct": 8.07,
+          "mtm_rs": 542.0,
+          "mtm_pct": 8.12,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -187,11 +187,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 439.9,
           "rec_price": 439.15,
-          "close": 439.45,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 438.55,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 5.0,
-          "mtm_pct": 0.07,
+          "mtm_rs": -9.0,
+          "mtm_pct": -0.14,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -209,11 +209,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 1947.0,
           "rec_price": 1936.8,
-          "close": 2204.8,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 2207.0,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 923.0,
-          "mtm_pct": 13.84,
+          "mtm_rs": 930.0,
+          "mtm_pct": 13.95,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -231,11 +231,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 2592.0,
           "rec_price": 2576.4,
-          "close": 2707.6,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 2698.7,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 340.0,
-          "mtm_pct": 5.09,
+          "mtm_rs": 316.0,
+          "mtm_pct": 4.75,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -253,11 +253,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 12841.0,
           "rec_price": 12839.0,
-          "close": 12631.0,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 12615.0,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -108.0,
-          "mtm_pct": -1.62,
+          "mtm_rs": -116.0,
+          "mtm_pct": -1.74,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -275,11 +275,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 677.5,
           "rec_price": 676.0,
-          "close": 687.2,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 684.3,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 110.0,
-          "mtm_pct": 1.66,
+          "mtm_rs": 82.0,
+          "mtm_pct": 1.23,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -297,11 +297,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 174.6,
           "rec_price": 174.6,
-          "close": 168.8,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 168.88,
+          "price_time_ist": "21-Dec 10:20 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -221.0,
-          "mtm_pct": -3.32,
+          "mtm_rs": -218.0,
+          "mtm_pct": -3.28,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -319,11 +319,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 2269.0,
           "rec_price": 2261.3,
-          "close": 2280.3,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 2273.6,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 56.0,
-          "mtm_pct": 0.84,
+          "mtm_rs": 36.0,
+          "mtm_pct": 0.54,
           "origin": "CARRY",
           "origin_label": "Carried (11-Dec)",
           "action": "KEEP",
@@ -341,11 +341,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 4112.3,
           "rec_price": 4090.7,
-          "close": 4085.8,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 4082.9,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -8.0,
-          "mtm_pct": -0.12,
+          "mtm_rs": -13.0,
+          "mtm_pct": -0.19,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -363,11 +363,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 408.0,
           "rec_price": 406.5,
-          "close": 402.25,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 401.25,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -70.0,
-          "mtm_pct": -1.05,
+          "mtm_rs": -86.0,
+          "mtm_pct": -1.29,
           "origin": "CARRY",
           "origin_label": "Carried (11-Dec)",
           "action": "KEEP",
@@ -385,11 +385,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 958.5,
           "rec_price": 958.3,
-          "close": 987.5,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 988.25,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": 203.0,
-          "mtm_pct": 3.05,
+          "mtm_rs": 208.0,
+          "mtm_pct": 3.13,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
@@ -407,11 +407,11 @@
           "rec_time": "15:00 IST",
           "fri_close": 4317.1,
           "rec_price": 4308.0,
-          "close": 4295.1,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 4282.0,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -20.0,
-          "mtm_pct": -0.3,
+          "mtm_rs": -40.0,
+          "mtm_pct": -0.6,
           "origin": "NEW",
           "origin_label": "New (18-Dec)",
           "action": "KEEP",
@@ -429,15 +429,15 @@
           "rec_time": "15:00 IST",
           "fri_close": 246.12,
           "rec_price": 244.6,
-          "close": 244.06,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 245.41,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -15.0,
-          "mtm_pct": -0.22,
+          "mtm_rs": 22.0,
+          "mtm_pct": 0.33,
           "origin": "NEW",
           "origin_label": "New (18-Dec)",
-          "action": "SELL",
-          "action_reason": "Fell to #16",
+          "action": "KEEP",
+          "action_reason": "Live #15",
           "score_pct": 20.86,
           "r20_pct": 11.42,
           "r60_pct": 29.14,
@@ -451,15 +451,15 @@
           "rec_time": "15:00 IST",
           "fri_close": 955.5,
           "rec_price": 952.0,
-          "close": 951.25,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 950.75,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -5.0,
-          "mtm_pct": -0.08,
+          "mtm_rs": -9.0,
+          "mtm_pct": -0.13,
           "origin": "CARRY",
           "origin_label": "Carried (11-Dec)",
-          "action": "KEEP",
-          "action_reason": "Live #15",
+          "action": "SELL",
+          "action_reason": "Fell to #16",
           "score_pct": 20.67,
           "r20_pct": 11.53,
           "r60_pct": 23.3,
@@ -473,15 +473,15 @@
           "rec_time": "15:00 IST",
           "fri_close": 268.7,
           "rec_price": 268.7,
-          "close": 263.05,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 263.85,
+          "price_time_ist": "21-Dec 10:21 AM",
           "alloc_rs": 6667.0,
-          "mtm_rs": -140.0,
-          "mtm_pct": -2.1,
+          "mtm_rs": -120.0,
+          "mtm_pct": -1.8,
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "SELL",
-          "action_reason": "Fell to #31",
+          "action_reason": "Fell to #29",
           "score_pct": 19.81,
           "r20_pct": 4.17,
           "r60_pct": 23.04,
@@ -501,14 +501,14 @@
           "symbol": "HAL",
           "live_rank": 11,
           "fri_rank": 16,
-          "close": 5798.0,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 5796.5,
+          "price_time_ist": "21-Dec 10:21 AM",
           "fri_close": 5561.5,
-          "score_pct": 23.24,
+          "score_pct": 23.21,
           "fri_score_pct": 18.29,
-          "r20_pct": 20.57,
-          "r60_pct": 20.79,
-          "r120_pct": 33.51,
+          "r20_pct": 20.53,
+          "r60_pct": 20.76,
+          "r120_pct": 33.47,
           "alloc_rs": 10000.0,
           "qty": 1
         },
@@ -516,40 +516,40 @@
           "symbol": "DATAPATTNS",
           "live_rank": 13,
           "fri_rank": 18,
-          "close": 5282.0,
-          "price_time_ist": "21-Dec 10:14 AM",
+          "close": 5275.0,
+          "price_time_ist": "21-Dec 10:21 AM",
           "fri_close": 5095.0,
-          "score_pct": 20.86,
+          "score_pct": 20.7,
           "fri_score_pct": 17.33,
-          "r20_pct": 25.31,
-          "r60_pct": 17.77,
-          "r120_pct": 18.11,
+          "r20_pct": 25.15,
+          "r60_pct": 17.62,
+          "r120_pct": 17.95,
           "alloc_rs": 10000.0,
           "qty": 1
         }
       ],
       "exit_watches": [
         {
-          "symbol": "GROWW",
-          "fri_rank": 13,
+          "symbol": "TECHM",
+          "fri_rank": 14,
           "live_rank": 16,
-          "fri_close": 246.12,
-          "initiated_price": 244.6,
-          "close": 244.06,
-          "mtm_rs": -15.0,
-          "mtm_pct": -0.22,
-          "score_pct": 19.13
+          "fri_close": 960.8,
+          "initiated_price": 952.0,
+          "close": 950.75,
+          "mtm_rs": -9.0,
+          "mtm_pct": -0.13,
+          "score_pct": 19.1
         },
         {
           "symbol": "MEESHO",
           "fri_rank": 15,
-          "live_rank": 31,
+          "live_rank": 29,
           "fri_close": 269.65,
           "initiated_price": 268.7,
-          "close": 263.05,
-          "mtm_rs": -140.0,
-          "mtm_pct": -2.1,
-          "score_pct": 11.38
+          "close": 263.85,
+          "mtm_rs": -120.0,
+          "mtm_pct": -1.8,
+          "score_pct": 11.72
         }
       ]
     },
@@ -559,53 +559,53 @@
         "picks": [
           {
             "symbol": "CUPID",
-            "close": 439.45,
-            "r60_pct": 70.2
+            "close": 438.55,
+            "r60_pct": 69.85
           },
           {
             "symbol": "RATNAVEER",
-            "close": 514.9,
-            "r60_pct": 54.95
+            "close": 515.15,
+            "r60_pct": 55.03
           },
           {
             "symbol": "ATHERENERG",
-            "close": 2204.8,
-            "r60_pct": 42.82
+            "close": 2207.0,
+            "r60_pct": 42.96
           },
           {
             "symbol": "DIVISLAB",
-            "close": 12631.0,
-            "r60_pct": 35.06
+            "close": 12615.0,
+            "r60_pct": 34.89
           },
           {
             "symbol": "LAURUSLABS",
-            "close": 2707.6,
-            "r60_pct": 34.94
+            "close": 2698.7,
+            "r60_pct": 34.5
           },
           {
             "symbol": "BSE",
-            "close": 4295.1,
-            "r60_pct": 32.77
+            "close": 4282.0,
+            "r60_pct": 32.36
           },
           {
             "symbol": "GROWW",
-            "close": 244.06,
-            "r60_pct": 29.01
-          },
-          {
-            "symbol": "COFORGE",
-            "close": 2280.3,
-            "r60_pct": 26.47
+            "close": 245.41,
+            "r60_pct": 29.72
           },
           {
             "symbol": "KOTAKBANK",
-            "close": 521.35,
-            "r60_pct": 26.34
+            "close": 521.4,
+            "r60_pct": 26.35
           },
           {
-            "symbol": "INDOMIM",
-            "close": 1555.1,
-            "r60_pct": 26.09
+            "symbol": "COFORGE",
+            "close": 2273.6,
+            "r60_pct": 26.1
+          },
+          {
+            "symbol": "BANKBARODA",
+            "close": 295.25,
+            "r60_pct": 25.99
           }
         ]
       },
@@ -618,11 +618,11 @@
     "backtests": {
       "10m": {
         "kpis": {
-          "total_return_pct": -3.71,
-          "nifty_return_pct": 0.39,
-          "final_capital_rs": 96293.0,
-          "net_profit_rs": -3707.0,
-          "cagr_pct": -4.34,
+          "total_return_pct": -3.77,
+          "nifty_return_pct": 0.38,
+          "final_capital_rs": 96234.0,
+          "net_profit_rs": -3766.0,
+          "cagr_pct": -4.41,
           "max_dd_pct": -15.25,
           "win_weeks_pct": 57.8,
           "profitable_months": 6,
@@ -897,17 +897,17 @@
           },
           {
             "date": "2026-12-21",
-            "strategy": 96293.0,
-            "nifty": 100391.0,
-            "dd_pct": -7.28
+            "strategy": 96234.0,
+            "nifty": 100384.0,
+            "dd_pct": -7.33
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 4.18,
-            "nifty_pct": -0.14,
-            "alpha_pct": 4.32,
+            "ret_pct": 4.12,
+            "nifty_pct": -0.15,
+            "alpha_pct": 4.27,
             "weeks": 4,
             "main_regime": "STOCKS"
           },
@@ -965,7 +965,7 @@
             "nifty_pct": -1.87,
             "alpha_pct": 4.02,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2026-04",
@@ -1003,8 +1003,8 @@
               "ATHERENERG",
               "LAURUSLABS"
             ],
-            "ret_pct": -1.28,
-            "equity_rs": 96293.0
+            "ret_pct": -1.34,
+            "equity_rs": 96234.0
           },
           {
             "entry_date": "2026-12-11",
@@ -1290,11 +1290,11 @@
       },
       "3y": {
         "kpis": {
-          "total_return_pct": 67.16,
-          "nifty_return_pct": 6.5,
-          "final_capital_rs": 167157.0,
-          "net_profit_rs": 67157.0,
-          "cagr_pct": 23.01,
+          "total_return_pct": 67.06,
+          "nifty_return_pct": 6.49,
+          "final_capital_rs": 167056.0,
+          "net_profit_rs": 67056.0,
+          "cagr_pct": 22.98,
           "max_dd_pct": -15.79,
           "win_weeks_pct": 60.8,
           "profitable_months": 19,
@@ -2079,17 +2079,17 @@
           },
           {
             "date": "2026-12-21",
-            "strategy": 167157.0,
-            "nifty": 106498.0,
-            "dd_pct": -7.87
+            "strategy": 167056.0,
+            "nifty": 106490.0,
+            "dd_pct": -7.92
           }
         ],
         "monthly": [
           {
             "month": "2026-12",
-            "ret_pct": 4.18,
-            "nifty_pct": -0.14,
-            "alpha_pct": 4.32,
+            "ret_pct": 4.12,
+            "nifty_pct": -0.15,
+            "alpha_pct": 4.27,
             "weeks": 4,
             "main_regime": "STOCKS"
           },
@@ -2147,7 +2147,7 @@
             "nifty_pct": -1.87,
             "alpha_pct": 4.02,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2026-04",
@@ -2211,7 +2211,7 @@
             "nifty_pct": 0.93,
             "alpha_pct": 6.48,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2025-08",
@@ -2251,7 +2251,7 @@
             "nifty_pct": 2.21,
             "alpha_pct": -0.63,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2025-03",
@@ -2283,7 +2283,7 @@
             "nifty_pct": -1.32,
             "alpha_pct": 0.56,
             "weeks": 4,
-            "main_regime": "GOLDBEES"
+            "main_regime": "STOCKS"
           },
           {
             "month": "2024-11",
@@ -2337,8 +2337,8 @@
               "ATHERENERG",
               "LAURUSLABS"
             ],
-            "ret_pct": -1.28,
-            "equity_rs": 167157.0
+            "ret_pct": -1.34,
+            "equity_rs": 167056.0
           },
           {
             "entry_date": "2026-12-11",
@@ -2630,11 +2630,11 @@
       "win_sessions": 3,
       "loss_sessions": 6,
       "win_rate_pct": 33.3,
-      "total_net_pnl": -2994.2,
-      "nifty_pnl": 4056.0,
+      "total_net_pnl": -3231.45,
+      "nifty_pnl": 3818.75,
       "sensex_pnl": -7050.2,
       "latest_date": "2026-12-21",
-      "latest_net_pnl": -165.75
+      "latest_net_pnl": -403.0
     },
     "latest_overall": {
       "date": "2026-12-21",
@@ -2646,8 +2646,8 @@
       "lots": 1,
       "qty": 65,
       "realized_pnl": 35.75,
-      "unrealized_pnl": -201.5,
-      "net_pnl": -165.75,
+      "unrealized_pnl": -438.75,
+      "net_pnl": -403.0,
       "peak_mtm": 165.75,
       "trail_locked": false,
       "rolls_done": 3,
@@ -2655,21 +2655,21 @@
       "ce_rolls": 3,
       "pe_rolls": 3,
       "status": "ACTIVE",
-      "spot": 25571.5,
-      "feed_time": "Exp: 2026-12-21 | 10:14:45 IST",
+      "spot": 25569.25,
+      "feed_time": "Exp: 2026-12-21 | 10:21:41 IST",
       "source": "Groww Live API",
-      "updated_at_ist": "2026-12-21 10:14:44 IST",
-      "email_subject": "DDC-Fly NIFTY (1-DTE) MTM | Spot: 25,572 | Net: Rs -166",
+      "updated_at_ist": "2026-12-21 10:21:39 IST",
+      "email_subject": "DDC-Fly NIFTY (1-DTE) MTM | Spot: 25,569 | Net: Rs -403",
       "action_alert": "",
       "ai_summary": "",
-      "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 21 Dec 2026, 10:14 AM IST (Feed: Exp: 2026-12-21 | 10:14:45 IST | Spot: 25,571.50)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: ACTIVE | Peak: Rs +166\nRealized P&L: Rs +35.75 | Unrealized MTM: Rs -201.50 | NET P&L: Rs -165.75\n\nBUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00\nBUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 1.95 | Delta: +0.00 | MTM: Rs -3.25\nSELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 97.20 | Delta: -0.63 | MTM: Rs -1,407.25\nSELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 79.30 | Delta: +0.37 | MTM: Rs +1,209.00\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
+      "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 21 Dec 2026, 10:21 AM IST (Feed: Exp: 2026-12-21 | 10:21:41 IST | Spot: 25,569.25)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: ACTIVE | Peak: Rs +166\nRealized P&L: Rs +35.75 | Unrealized MTM: Rs -438.75 | NET P&L: Rs -403.00\n\nBUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00\nBUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 2.10 | Delta: +0.00 | MTM: Rs +6.50\nSELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 98.65 | Delta: -0.64 | MTM: Rs -1,501.50\nSELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 81.65 | Delta: +0.36 | MTM: Rs +1,056.25\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
       "entry_time_ist": "",
       "exit_time_ist": "",
       "leg_reports": [
         "BUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00",
-        "BUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 1.95 | Delta: +0.00 | MTM: Rs -3.25",
-        "SELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 97.20 | Delta: -0.63 | MTM: Rs -1,407.25",
-        "SELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 79.30 | Delta: +0.37 | MTM: Rs +1,209.00"
+        "BUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 2.10 | Delta: +0.00 | MTM: Rs +6.50",
+        "SELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 98.65 | Delta: -0.64 | MTM: Rs -1,501.50",
+        "SELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 81.65 | Delta: +0.36 | MTM: Rs +1,056.25"
       ],
       "legs": [
         {
@@ -2688,9 +2688,9 @@
           "side": "BUY",
           "qty": 65,
           "entry": 2.0,
-          "ltp": 1.95,
+          "ltp": 2.1,
           "delta": 0.0,
-          "mtm": -3.25
+          "mtm": 6.5
         },
         {
           "strike": 25600,
@@ -2698,9 +2698,9 @@
           "side": "SELL",
           "qty": 65,
           "entry": 75.55,
-          "ltp": 97.2,
-          "delta": -0.63,
-          "mtm": -1407.25
+          "ltp": 98.65,
+          "delta": -0.64,
+          "mtm": -1501.5
         },
         {
           "strike": 25600,
@@ -2708,9 +2708,9 @@
           "side": "SELL",
           "qty": 65,
           "entry": 97.9,
-          "ltp": 79.3,
-          "delta": 0.37,
-          "mtm": 1209.0
+          "ltp": 81.65,
+          "delta": 0.36,
+          "mtm": 1056.25
         }
       ],
       "roll_history": [
@@ -2799,7 +2799,7 @@
           "realized_after": 35.75
         }
       ],
-      "cum_pnl": -2994.2
+      "cum_pnl": -3231.45
     },
     "latest_by_index": {
       "NIFTY": {
@@ -2812,8 +2812,8 @@
         "lots": 1,
         "qty": 65,
         "realized_pnl": 35.75,
-        "unrealized_pnl": -201.5,
-        "net_pnl": -165.75,
+        "unrealized_pnl": -438.75,
+        "net_pnl": -403.0,
         "peak_mtm": 165.75,
         "trail_locked": false,
         "rolls_done": 3,
@@ -2821,21 +2821,21 @@
         "ce_rolls": 3,
         "pe_rolls": 3,
         "status": "ACTIVE",
-        "spot": 25571.5,
-        "feed_time": "Exp: 2026-12-21 | 10:14:45 IST",
+        "spot": 25569.25,
+        "feed_time": "Exp: 2026-12-21 | 10:21:41 IST",
         "source": "Groww Live API",
-        "updated_at_ist": "2026-12-21 10:14:44 IST",
-        "email_subject": "DDC-Fly NIFTY (1-DTE) MTM | Spot: 25,572 | Net: Rs -166",
+        "updated_at_ist": "2026-12-21 10:21:39 IST",
+        "email_subject": "DDC-Fly NIFTY (1-DTE) MTM | Spot: 25,569 | Net: Rs -403",
         "action_alert": "",
         "ai_summary": "",
-        "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 21 Dec 2026, 10:14 AM IST (Feed: Exp: 2026-12-21 | 10:14:45 IST | Spot: 25,571.50)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: ACTIVE | Peak: Rs +166\nRealized P&L: Rs +35.75 | Unrealized MTM: Rs -201.50 | NET P&L: Rs -165.75\n\nBUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00\nBUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 1.95 | Delta: +0.00 | MTM: Rs -3.25\nSELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 97.20 | Delta: -0.63 | MTM: Rs -1,407.25\nSELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 79.30 | Delta: +0.37 | MTM: Rs +1,209.00\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
+        "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 21 Dec 2026, 10:21 AM IST (Feed: Exp: 2026-12-21 | 10:21:41 IST | Spot: 25,569.25)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: ACTIVE | Peak: Rs +166\nRealized P&L: Rs +35.75 | Unrealized MTM: Rs -438.75 | NET P&L: Rs -403.00\n\nBUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00\nBUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 2.10 | Delta: +0.00 | MTM: Rs +6.50\nSELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 98.65 | Delta: -0.64 | MTM: Rs -1,501.50\nSELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 81.65 | Delta: +0.36 | MTM: Rs +1,056.25\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
         "entry_time_ist": "",
         "exit_time_ist": "",
         "leg_reports": [
           "BUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00",
-          "BUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 1.95 | Delta: +0.00 | MTM: Rs -3.25",
-          "SELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 97.20 | Delta: -0.63 | MTM: Rs -1,407.25",
-          "SELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 79.30 | Delta: +0.37 | MTM: Rs +1,209.00"
+          "BUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 2.10 | Delta: +0.00 | MTM: Rs +6.50",
+          "SELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 98.65 | Delta: -0.64 | MTM: Rs -1,501.50",
+          "SELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 81.65 | Delta: +0.36 | MTM: Rs +1,056.25"
         ],
         "legs": [
           {
@@ -2854,9 +2854,9 @@
             "side": "BUY",
             "qty": 65,
             "entry": 2.0,
-            "ltp": 1.95,
+            "ltp": 2.1,
             "delta": 0.0,
-            "mtm": -3.25
+            "mtm": 6.5
           },
           {
             "strike": 25600,
@@ -2864,9 +2864,9 @@
             "side": "SELL",
             "qty": 65,
             "entry": 75.55,
-            "ltp": 97.2,
-            "delta": -0.63,
-            "mtm": -1407.25
+            "ltp": 98.65,
+            "delta": -0.64,
+            "mtm": -1501.5
           },
           {
             "strike": 25600,
@@ -2874,9 +2874,9 @@
             "side": "SELL",
             "qty": 65,
             "entry": 97.9,
-            "ltp": 79.3,
-            "delta": 0.37,
-            "mtm": 1209.0
+            "ltp": 81.65,
+            "delta": 0.36,
+            "mtm": 1056.25
           }
         ],
         "roll_history": [
@@ -2965,7 +2965,7 @@
             "realized_after": 35.75
           }
         ],
-        "cum_pnl": -2994.2
+        "cum_pnl": -3231.45
       },
       "SENSEX": {
         "date": "2026-12-17",
@@ -3126,8 +3126,8 @@
       {
         "date": "2026-12-21",
         "index": "NIFTY",
-        "net_pnl": -165.75,
-        "cum_pnl": -2994.2
+        "net_pnl": -403.0,
+        "cum_pnl": -3231.45
       }
     ],
     "sessions": [
@@ -3141,8 +3141,8 @@
         "lots": 1,
         "qty": 65,
         "realized_pnl": 35.75,
-        "unrealized_pnl": -201.5,
-        "net_pnl": -165.75,
+        "unrealized_pnl": -438.75,
+        "net_pnl": -403.0,
         "peak_mtm": 165.75,
         "trail_locked": false,
         "rolls_done": 3,
@@ -3150,21 +3150,21 @@
         "ce_rolls": 3,
         "pe_rolls": 3,
         "status": "ACTIVE",
-        "spot": 25571.5,
-        "feed_time": "Exp: 2026-12-21 | 10:14:45 IST",
+        "spot": 25569.25,
+        "feed_time": "Exp: 2026-12-21 | 10:21:41 IST",
         "source": "Groww Live API",
-        "updated_at_ist": "2026-12-21 10:14:44 IST",
-        "email_subject": "DDC-Fly NIFTY (1-DTE) MTM | Spot: 25,572 | Net: Rs -166",
+        "updated_at_ist": "2026-12-21 10:21:39 IST",
+        "email_subject": "DDC-Fly NIFTY (1-DTE) MTM | Spot: 25,569 | Net: Rs -403",
         "action_alert": "",
         "ai_summary": "",
-        "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 21 Dec 2026, 10:14 AM IST (Feed: Exp: 2026-12-21 | 10:14:45 IST | Spot: 25,571.50)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: ACTIVE | Peak: Rs +166\nRealized P&L: Rs +35.75 | Unrealized MTM: Rs -201.50 | NET P&L: Rs -165.75\n\nBUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00\nBUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 1.95 | Delta: +0.00 | MTM: Rs -3.25\nSELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 97.20 | Delta: -0.63 | MTM: Rs -1,407.25\nSELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 79.30 | Delta: +0.37 | MTM: Rs +1,209.00\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
+        "raw_summary": "Strategy: DDC-Fly Paired (NIFTY 1-DTE | 1 Lot) | Source: Groww Live API\nIST Time: 21 Dec 2026, 10:21 AM IST (Feed: Exp: 2026-12-21 | 10:21:41 IST | Spot: 25,569.25)\nPaired Shifts: 3/3 (CE:3, PE:3) | Status: ACTIVE | Peak: Rs +166\nRealized P&L: Rs +35.75 | Unrealized MTM: Rs -438.75 | NET P&L: Rs -403.00\n\nBUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00\nBUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 2.10 | Delta: +0.00 | MTM: Rs +6.50\nSELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 98.65 | Delta: -0.64 | MTM: Rs -1,501.50\nSELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 81.65 | Delta: +0.36 | MTM: Rs +1,056.25\n\nSTATUS: HOLD - All DDC-Fly legs inside safe zone.",
         "entry_time_ist": "",
         "exit_time_ist": "",
         "leg_reports": [
           "BUY  65x 24850 PE | Entry: Rs 1.50 -> LTP: Rs 1.50 | Delta: +0.00 | MTM: Rs +0.00",
-          "BUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 1.95 | Delta: +0.00 | MTM: Rs -3.25",
-          "SELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 97.20 | Delta: -0.63 | MTM: Rs -1,407.25",
-          "SELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 79.30 | Delta: +0.37 | MTM: Rs +1,209.00"
+          "BUY  65x 26450 CE | Entry: Rs 2.00 -> LTP: Rs 2.10 | Delta: +0.00 | MTM: Rs +6.50",
+          "SELL 65x 25600 PE | Entry: Rs 75.55 -> LTP: Rs 98.65 | Delta: -0.64 | MTM: Rs -1,501.50",
+          "SELL 65x 25600 CE | Entry: Rs 97.90 -> LTP: Rs 81.65 | Delta: +0.36 | MTM: Rs +1,056.25"
         ],
         "legs": [
           {
@@ -3183,9 +3183,9 @@
             "side": "BUY",
             "qty": 65,
             "entry": 2.0,
-            "ltp": 1.95,
+            "ltp": 2.1,
             "delta": 0.0,
-            "mtm": -3.25
+            "mtm": 6.5
           },
           {
             "strike": 25600,
@@ -3193,9 +3193,9 @@
             "side": "SELL",
             "qty": 65,
             "entry": 75.55,
-            "ltp": 97.2,
-            "delta": -0.63,
-            "mtm": -1407.25
+            "ltp": 98.65,
+            "delta": -0.64,
+            "mtm": -1501.5
           },
           {
             "strike": 25600,
@@ -3203,9 +3203,9 @@
             "side": "SELL",
             "qty": 65,
             "entry": 97.9,
-            "ltp": 79.3,
-            "delta": 0.37,
-            "mtm": 1209.0
+            "ltp": 81.65,
+            "delta": 0.36,
+            "mtm": 1056.25
           }
         ],
         "roll_history": [
@@ -3294,7 +3294,7 @@
             "realized_after": 35.75
           }
         ],
-        "cum_pnl": -2994.2
+        "cum_pnl": -3231.45
       },
       {
         "date": "2026-12-17",
