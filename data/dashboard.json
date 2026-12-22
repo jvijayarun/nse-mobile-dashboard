@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-22 15:42:46 IST",
+  "generated_at_ist": "2026-12-22 15:49:47 IST",
   "indices": [
     {
       "name": "NIFTY 50",
@@ -19,11 +19,11 @@
     },
     {
       "name": "SENSEX",
-      "price": 83277.82,
+      "price": 82756.25,
       "prev_close": 83277.82,
-      "change": -0.0,
-      "change_pct": -0.0,
-      "time_ist": "22-Dec 03:27 PM"
+      "change": -521.57,
+      "change_pct": -0.63,
+      "time_ist": "22-Dec 03:34 PM"
     },
     {
       "name": "GOLD 24K (CHN/g)",
@@ -59,8 +59,8 @@
   "equity": {
     "as_of_date": "2026-12-22",
     "market_time_ist": "22-Dec-2026 03:41 PM IST",
-    "fetched_at_ist": "22-Dec-2026 03:42:55 PM IST",
-    "generated_at_ist": "2026-12-22 15:42:55 IST",
+    "fetched_at_ist": "22-Dec-2026 03:49:58 PM IST",
+    "generated_at_ist": "2026-12-22 15:49:58 IST",
     "loaded_symbols": 149,
     "regime": {
       "as_of_date": "2026-12-22",
@@ -217,7 +217,7 @@
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
-          "action_reason": "Live #4",
+          "action_reason": "Live #3",
           "score_pct": 45.02,
           "r20_pct": 14.3,
           "r60_pct": 38.11,
@@ -261,7 +261,7 @@
           "origin": "CARRY",
           "origin_label": "Carried (04-Dec)",
           "action": "KEEP",
-          "action_reason": "Live #3",
+          "action_reason": "Live #4",
           "score_pct": 36.78,
           "r20_pct": 13.21,
           "r60_pct": 34.48,
@@ -2294,7 +2294,7 @@
             "nifty_pct": 2.21,
             "alpha_pct": -0.63,
             "weeks": 4,
-            "main_regime": "STOCKS"
+            "main_regime": "GOLDBEES"
           },
           {
             "month": "2025-03",
