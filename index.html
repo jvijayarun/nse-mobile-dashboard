@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f1c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>NSE Mobile Desk · Cash-Equity & DDC-Fly</title>
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <title>NSE Mobile Desk · Cash-Equity &amp; NIFTY Paper F&amp;O</title>
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="app-header">
@@ -33,7 +33,7 @@
         📈 Cash-Equity <span class="tab-sub">Option 2</span>
       </button>
       <button class="tab-btn" data-tab="ddcfly" type="button" role="tab" aria-selected="false">
-        🦋 DDC-Fly <span class="tab-sub">Daily Trades</span>
+        🦋 NIFTY F&amp;O <span class="tab-sub">Paper (3)</span>
       </button>
     </nav>
   </header>
@@ -147,43 +147,98 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: DDC-FLY TRADES ==================== -->
+    <!-- ==================== TAB 2: NIFTY F&O PAPER STRATEGIES ==================== -->
     <section id="tab-ddcfly" class="tab-panel">
       <div class="kpi-grid" id="ddcSummaryKpis"></div>
 
-      <div class="card" id="opt2Card">
-        <div class="card-head">
-          <div>
-            <h2>Latest Index Sessions &amp; Email Alerts</h2>
-            <p class="card-meta">Live / most recent NIFTY &amp; SENSEX DDC-Fly positions</p>
-          </div>
-        </div>
-        <div class="ddc-cards-grid" id="ddcLatestCards"></div>
+      <div class="paper-note-strip" id="foPaperNote">
+        All 3 NIFTY F&amp;O strategies below are <strong>paper trades</strong> (SENSEX paused &amp; removed).
       </div>
 
-      <div class="card" id="opt2Card">
-        <div class="card-head">
-          <div>
-            <h2>DDC-Fly Cumulative P&amp;L Curve</h2>
-            <p class="card-meta" id="ddcCurveMeta">Session-by-session equity trajectory</p>
-          </div>
-        </div>
-        <div class="chart-box" id="ddcChartBox"></div>
+      <div class="pill-group pill-group-wrap" id="foStrategyGroup" role="tablist" aria-label="Filter F&amp;O strategy">
+        <button class="pill active" data-strategy="ALL" type="button">All (3)</button>
+        <button class="pill" data-strategy="DTE31" type="button">DTE 3&rarr;1 IF</button>
+        <button class="pill" data-strategy="SL30" type="button">0-DTE SL30%</button>
+        <button class="pill" data-strategy="DDC" type="button">DDC-Fly</button>
       </div>
 
-      <div class="card" id="opt2Card">
-        <div class="card-head">
-          <div>
-            <h2>Daily DDC-Fly Trade Ledger</h2>
-            <p class="card-meta">Tap any session to view 4-leg strikes &amp; daily email alert text</p>
+      <!-- Strategy 1: NIFTY DTE 3->1 Iron Fly (w500) -->
+      <div id="foSecDte31">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>NIFTY DTE 3&rarr;1 Iron Fly (w500) <span class="badge badge-amber">PAPER</span></h2>
+              <p class="card-meta" id="dte31Meta">Thu/Fri 09:20 &rarr; Mon/Tue 14:45 IST &middot; Net after Dec 2026 charges</p>
+            </div>
           </div>
-          <div class="pill-group" id="ddcFilterGroup">
-            <button class="pill active" data-idx="ALL" type="button">All</button>
-            <button class="pill" data-idx="NIFTY" type="button">NIFTY</button>
-            <button class="pill" data-idx="SENSEX" type="button">SENSEX</button>
-          </div>
+          <div id="dte31LatestCard"></div>
         </div>
-        <div id="ddcHistoryList" class="history-list"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>DTE 3&rarr;1 Trade Ledger</h2>
+              <p class="card-meta">Tap any trade to view 4-leg fills &amp; statutory charges breakdown</p>
+            </div>
+          </div>
+          <div id="dte31HistoryList" class="history-list"></div>
+        </div>
+      </div>
+
+      <!-- Strategy 2: NIFTY 0-DTE SL30%+CTC -->
+      <div id="foSecSl30">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>NIFTY 0-DTE SL30%+CTC <span class="badge badge-amber">PAPER</span></h2>
+              <p class="card-meta" id="sl30Meta">0-DTE 09:20 IST &middot; IF w600 (Primary) + Naked Straddle (Shadow) &middot; 1-min OHLC HIGH trigger</p>
+            </div>
+          </div>
+          <div id="sl30LatestCard"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>0-DTE SL30%+CTC Trade Ledger</h2>
+              <p class="card-meta">Tap any session to view SL/CTC triggers, legs &amp; IF w600 vs Naked comparison</p>
+            </div>
+          </div>
+          <div id="sl30HistoryList" class="history-list"></div>
+        </div>
+      </div>
+
+      <!-- Strategy 3: NIFTY DDC-Fly -->
+      <div id="foSecDdc">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>NIFTY DDC-Fly Session &amp; Alert <span class="badge badge-amber">PAPER</span></h2>
+              <p class="card-meta">Mon 1-DTE &amp; Tue 0-DTE &middot; Latest NIFTY position &amp; roll timeline (pre-charges MTM)</p>
+            </div>
+          </div>
+          <div class="ddc-cards-grid single" id="ddcLatestCards"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>NIFTY DDC-Fly Cumulative P&amp;L Curve</h2>
+              <p class="card-meta" id="ddcCurveMeta">Session-by-session NIFTY trajectory (from 07-Dec-2026)</p>
+            </div>
+          </div>
+          <div class="chart-box" id="ddcChartBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>NIFTY DDC-Fly Trade Ledger</h2>
+              <p class="card-meta">Tap any session to view rolls &amp; daily email alert text</p>
+            </div>
+          </div>
+          <div id="ddcHistoryList" class="history-list"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -192,6 +247,6 @@
     <span>Synced via GitHub Actions &bull; Static mobile mirror &bull; Zero secrets stored</span>
   </footer>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
