@@ -796,6 +796,106 @@ body {
   padding-top: 0;
 }
 
+.payoff-card {
+  margin: 10px 0;
+  background: rgba(8, 13, 24, 0.72);
+  border: 1px solid #2b3c5a;
+  border-radius: 10px;
+  padding: 10px 10px 8px;
+}
+
+.payoff-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.payoff-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.payoff-sub {
+  font-size: 0.71rem;
+  color: var(--muted);
+}
+
+.payoff-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.payoff-stat {
+  background: rgba(24, 34, 53, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+}
+
+.payoff-stat-label {
+  color: var(--muted);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.payoff-stat-val {
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-top: 1px;
+}
+
+.payoff-svg-wrap {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.payoff-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.payoff-tooltip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.71rem;
+  white-space: nowrap;
+  pointer-events: none;
+  display: none;
+  z-index: 4;
+}
+
+.payoff-tooltip.show {
+  display: block;
+}
+
+.payoff-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.69rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
 @media (min-width: 720px) {
   .desktop-only { display: block; }
   .picks-mobile-list { display: none; }
@@ -805,4 +905,5 @@ body {
   .ddc-cards-grid { grid-template-columns: 1fr 1fr; }
   .ddc-cards-grid.single { grid-template-columns: 1fr; }
   .sl30-compare-grid { grid-template-columns: 1fr 1fr; }
+  .payoff-stats { grid-template-columns: repeat(4, 1fr); }
 }
